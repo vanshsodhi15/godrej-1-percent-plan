@@ -47,6 +47,7 @@ function loadFaqs() {
 
 /** Decode the entity set React emits, then flatten whitespace. */
 function norm(s) {
+  if (s == null) return '';
   return s
     .replace(/&quot;/g, '"')
     .replace(/&#x27;|&#39;|&apos;/g, "'")
@@ -61,7 +62,93 @@ function norm(s) {
     .trim();
 }
 
+
+/**
+ * Parse STATE_RULES out of the content module by scanning balanced braces.
+ * Regex alone is too brittle for multi-line string fields.
+ */
+function loadStateRules() {
+  const src = fs.readFileSync(
+    path.join(root, 'src', 'data', 'transparency-delay-content.ts'),
+    'utf8',
+  );
+  const startIdx = src.indexOf('export const STATE_RULES: StateRule[] = [');
+  if (startIdx < 0) throw new Error('Could not locate STATE_RULES');
+  // Skip the '[' in the `StateRule[]` type annotation and take the one after '='.
+  const arrStart = src.indexOf('[', src.indexOf('=', startIdx));
+  let depth = 0;
+  let arrEnd = -1;
+  for (let i = arrStart; i < src.length; i++) {
+    if (src[i] === '[') depth++;
+    else if (src[i] === ']') {
+      depth--;
+      if (depth === 0) {
+        arrEnd = i;
+        break;
+      }
+    }
+  }
+  const body = src.slice(arrStart + 1, arrEnd);
+
+  // Split into top-level { ... } chunks.
+  const chunks = [];
+  let d = 0;
+  let start = -1;
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === '{') {
+      if (d === 0) start = i;
+      d++;
+    } else if (body[i] === '}') {
+      d--;
+      if (d === 0) chunks.push(body.slice(start, i + 1));
+    }
+  }
+
+  const field = (chunk, name) => {
+    const m = chunk.match(new RegExp(`\\b${name}:\\s*(null|'(?:\\\\.|[^'\\\\])*')`, 's'));
+    if (!m) return undefined;
+    if (m[1] === 'null') return null;
+    // eslint-disable-next-line no-eval
+    return eval(m[1]);
+  };
+
+  return chunks.map((c) => ({
+    state: field(c, 'state'),
+    cities: field(c, 'cities'),
+    portal: field(c, 'portal'),
+    verified: /\bverified:\s*true\b/.test(c),
+    rateRule: field(c, 'rateRule'),
+    rate: field(c, 'rate'),
+    refundRule: field(c, 'refundRule'),
+    refund: field(c, 'refund'),
+    sourceLabel: field(c, 'sourceLabel'),
+    sourceUrl: field(c, 'sourceUrl'),
+    note: field(c, 'note'),
+  }));
+}
+
 const faqs = loadFaqs();
+const states = loadStateRules();
+if (states.length < 8) fail(`Parsed only ${states.length} state rows; expected at least 8`);
+
+// Data-integrity rules for the state table.
+for (const r of states) {
+  if (!r.state) { fail('A state row has no state name'); continue; }
+  if (!/^https:\/\//.test(r.portal || '')) fail(`${r.state}: portal is not an https URL`);
+  if (!/^https:\/\//.test(r.sourceUrl || '')) fail(`${r.state}: sourceUrl is not an https URL`);
+  if (!r.sourceLabel) fail(`${r.state}: no sourceLabel`);
+  if (r.verified) {
+    if (!r.rateRule || !r.rate) fail(`${r.state}: marked verified but states no rate rule or rate`);
+    if (!r.refundRule || !r.refund) fail(`${r.state}: marked verified but states no refund timeline`);
+    if (!/\.pdf$/i.test(r.sourceUrl || '')) {
+      fail(`${r.state}: verified rows must cite the rules document itself, not a portal homepage`);
+    }
+  } else {
+    if (r.rate) fail(`${r.state}: not verified, so it must not state a rate`);
+    if (!r.note) fail(`${r.state}: not verified, so it must carry a note explaining why`);
+  }
+}
+
 if (faqs.length === 0) fail('Parsed zero FAQs from the content module');
 
 for (const [label, file] of [
@@ -205,6 +292,22 @@ for (const [label, file] of [
     }
   });
 
+  // --- the state table must render every row, with its quoted rule text ---
+  for (const r of states) {
+    if (!flat.includes(r.state)) fail(`${label}: state "${r.state}" is missing from the page`);
+    if (r.verified) {
+      if (!r.rate || !flat.includes(norm(r.rate))) {
+        fail(`${label}: ${r.state} rate text is not rendered on the page`);
+      }
+      if (!r.refund || !flat.includes(norm(r.refund))) {
+        fail(`${label}: ${r.state} refund text is not rendered on the page`);
+      }
+    }
+    if (!html.includes(r.sourceUrl)) {
+      fail(`${label}: ${r.state} source URL is not linked on the page`);
+    }
+  }
+
   // --- claims that must not appear without GPL legal approval ---
   const forbidden = [
     'guaranteed possession',
@@ -265,6 +368,9 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
+const verifiedCount = states.filter((r) => r.verified).length;
 console.log(
-  `Transparency page validation passed: canonical, single H1, draft noindex, @graph references, ${faqs.length} FAQs matched to visible HTML, and a JS-free package.`,
+  `Transparency page validation passed: canonical, single H1, draft noindex, @graph references, ` +
+    `${faqs.length} FAQs matched to visible HTML, ${verifiedCount}/${states.length} state rules sourced to a rules PDF, ` +
+    `and a JS-free package.`,
 );

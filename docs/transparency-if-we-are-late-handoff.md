@@ -48,8 +48,7 @@ part of what legal review is for.
 | Advertising must carry the registration number | RERA Act 2016 | s.11(2) |
 | Any aggrieved person may complain; an allottees' association counts | RERA Act 2016 | s.31(1) + explanation |
 | Compensation adjudged by an officer who is or has been a District Judge | RERA Act 2016 | s.71(1) |
-| Rate = SBI highest MCLR + 2% | Maharashtra Rules 2017 | Rule 18 |
-| Refund within thirty days; reported to the Authority within thirty days | Maharashtra Rules 2017 | Rule 19 |
+| Per-state rates and refund deadlines | Eight state rule sets | see the state table below |
 | Contractual monthly-delay interest | MahaRERA Model AFS | clause 4.1 |
 | Reasonable extension for war, civil commotion, act of God, government order | MahaRERA Model AFS | clause 6 |
 | Offer of possession within 7 days of receiving the OC | MahaRERA Model AFS | clause 7.1 |
@@ -77,10 +76,59 @@ aggregate cap. A Section 6 extension extends the *registration*; it does not by
 itself move the contractual date that Section 18 is measured against. Do not
 collapse these back together in editing.
 
-**Maharashtra is quoted as a worked example, and the page says so.** Rules 18 and 19
-bind Maharashtra projects. Other states prescribe their own rate and refund
-timeline, and the page tells the reader to check theirs. Do not generalise the MCLR
-+ 2% figure into a national claim.
+## State rules table
+
+The page carries a per-state table of the prescribed interest rate and refund
+deadline, covering the eight states where Godrej Properties projects on the 1%
+Plan page are registered. Each entry was extracted from that state's own rules
+document on 3 December 2026.
+
+| State | Rate | Refund deadline | Source |
+| --- | --- | --- | --- |
+| Maharashtra | Rule 18: SBI highest MCLR + 2% | Rule 19: 30 days from due | Gazette, April 2017 |
+| Tamil Nadu | Rule 18: SBI highest MCLR + 2% | Rule 19(1): 90 days from due | G.O.(Ms.)No.112, 22 Jun 2017 |
+| Telangana | Rule 15: highest MCLR of SBI + 2% | Rule 16: 90 days from due | G.O.Ms.No.202, 31 Jul 2017 |
+| Haryana | Rule 15: SBI highest MCLR +2% | Rule 16(1): 90 days **from the Authority's order** | Haryana Gazette, 12 Sep 2019 |
+| West Bengal | Rule 17: SBI **prime lending rate** + 2% | Rule 18: 45 days from due | Kolkata Gazette, 27 Jul 2021 |
+| Uttar Pradesh | **Not stated** — see below | Rule 16: 45 days from due | Notification 1438, 27 Oct 2016 |
+| Karnataka | **Not verified** | **Not verified** | K-RERA portal PDF |
+| Delhi | **Not verified** | **Not verified** | Delhi RERA portal |
+
+Three findings worth carrying into legal review:
+
+1. **West Bengal is a genuine outlier.** Its Rule 17 uses the State Bank of India
+   *prime lending rate* plus two per cent, not the Marginal Cost of Lending Rate
+   that the other verified states use. Do not "correct" it to MCLR.
+2. **Haryana's clock starts differently.** Rule 16(1) runs its ninety days from the
+   date the Authority *orders* the refund, not from the date the money fell due.
+   Every other verified state runs from the due date.
+3. **The published UP English text has a defect.** In the English translation on
+   `up-rera.in/pdf/rera.pdf` (page 12), the text printed under the Rule 15 heading
+   "Rate of interest payable by the promoter and the allottee" repeats the
+   preceding rule about website back-ups verbatim, so that document prescribes no
+   rate. This was confirmed by extracting the page's text with coordinates, not
+   inferred from a layout glitch: the body text sits in the rule column at the
+   Rule 15 position. Rule 16's forty-five day refund window is stated normally.
+   Confirm the operative UP rate with UP-RERA or the Hindi notification before
+   this page goes live.
+
+**Karnataka and Delhi are deliberately blank.** The K-RERA English rules PDF
+exceeded the size our retrieval could fetch, and the Kannada copy is the
+authoritative-language text, which does not extract. The Delhi RERA portal did not
+respond at all on 3 December 2026. Both rows say so on the page rather than
+repeating a secondary source.
+
+That caution earned its keep: widely republished summaries state the Tamil Nadu
+rate as the *prime lending rate* plus two per cent, and the gazette text shows it
+is the *Marginal Cost of Lending Rate* plus two per cent. Secondary sources are not
+good enough for this table. **Resolving Karnataka needs one authorised download of
+`https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf`**;
+Delhi needs the portal to come back up.
+
+The release gate enforces the discipline: a row marked verified must carry a rule
+number, quoted rule text, a quoted refund timeline and a source URL ending in
+`.pdf`, and its text must appear in the rendered HTML. A row not marked verified
+must not state a rate and must carry a note explaining why.
 
 ## Deliberate omissions
 

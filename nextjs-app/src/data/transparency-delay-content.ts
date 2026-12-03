@@ -60,17 +60,152 @@ export const SOURCES: SourceRef[] = [
   },
 ];
 
-/** State RERA portals. Each is the authority that holds the registered completion date. */
-export const RERA_PORTALS: { state: string; url: string }[] = [
-  { state: 'Maharashtra', url: 'https://maharera.maharashtra.gov.in' },
-  { state: 'Karnataka', url: 'https://rera.karnataka.gov.in' },
-  { state: 'Tamil Nadu', url: 'https://rera.tn.gov.in' },
-  { state: 'Telangana', url: 'https://rera.telangana.gov.in' },
-  { state: 'Haryana', url: 'https://haryanarera.gov.in' },
-  { state: 'Delhi', url: 'https://rera.delhi.gov.in' },
-  { state: 'Uttar Pradesh', url: 'https://www.up-rera.in' },
-  { state: 'West Bengal', url: 'https://rera.wb.gov.in' },
+/**
+ * Per-state prescribed interest rate and refund timeline.
+ *
+ * `verified: true` means the rule text in `rate` / `refund` was read in the
+ * official rules document at `sourceUrl`, extracted from that PDF on
+ * 3 December 2026. `verified: false` means we could NOT read the official text,
+ * and the row says so on the page rather than repeating a secondary source.
+ *
+ * Never flip a row to `verified: true` on the strength of a law-firm summary,
+ * a news article or another state's wording. Secondary sources were wrong about
+ * Tamil Nadu (one claimed prime lending rate; the gazette says MCLR), so they
+ * are not good enough here.
+ */
+export interface StateRule {
+  state: string;
+  cities: string;
+  portal: string;
+  verified: boolean;
+  /** Rule number prescribing the rate, e.g. 'Rule 18'. */
+  rateRule: string | null;
+  /** The operative wording, quoted. */
+  rate: string | null;
+  refundRule: string | null;
+  refund: string | null;
+  sourceLabel: string;
+  sourceUrl: string;
+  note?: string;
+}
+
+export const STATE_RULES: StateRule[] = [
+  {
+    state: 'Maharashtra',
+    cities: 'Mumbai, Pune',
+    portal: 'https://maharera.maharashtra.gov.in',
+    verified: true,
+    rateRule: 'Rule 18',
+    rate: 'State Bank of India highest Marginal Cost of Lending Rate plus two percent',
+    refundRule: 'Rule 19',
+    refund: 'Thirty days from the date the refund becomes due and payable',
+    sourceLabel: 'Maharashtra Rules, 2017 (Gazette, April 2017)',
+    sourceUrl:
+      'https://maharera.maharashtra.gov.in/sites/default/files/rules_grs_circulars/Maharashtra_Real_Estate_Regulation_and_Development_Registration_of_Real_Estate_Projects_Registration_of_Real_Estate_Agents_Rates_of_Interest_and_Disclosures_on_Website_Rules_2017.pdf',
+    note: 'The promoter must also report each refund to the Authority within thirty days.',
+  },
+  {
+    state: 'Tamil Nadu',
+    cities: 'Chennai',
+    portal: 'https://rera.tn.gov.in',
+    verified: true,
+    rateRule: 'Rule 18',
+    rate: 'State Bank of India highest Marginal Cost of Lending Rate plus two per cent',
+    refundRule: 'Rule 19(1)',
+    refund: 'Ninety days from the date the refund becomes due',
+    sourceLabel:
+      'Tamil Nadu Rules, 2017 (G.O.(Ms.)No.112, 22 June 2017; Gazette Extraordinary Issue No. 188)',
+    sourceUrl: 'https://rera.tn.gov.in/homePageFiles/Rules.pdf',
+  },
+  {
+    state: 'Telangana',
+    cities: 'Hyderabad',
+    portal: 'https://rera.telangana.gov.in',
+    verified: true,
+    rateRule: 'Rule 15',
+    rate: 'Highest Marginal Cost of Lending Rate of State Bank of India plus two per cent',
+    refundRule: 'Rule 16',
+    refund: 'Ninety days from the date the refund becomes due',
+    sourceLabel: 'Telangana Rules, 2017 (G.O.Ms.No.202, 31 July 2017)',
+    sourceUrl:
+      'https://rerait.telangana.gov.in/PDF/Telangana%20State%20Real%20Estate%20_Regulation%20and%20Development_%20Rules-2017.pdf',
+  },
+  {
+    state: 'Haryana',
+    cities: 'Gurugram, Panipat',
+    portal: 'https://haryanarera.gov.in',
+    verified: true,
+    rateRule: 'Rule 15',
+    rate: 'State Bank of India highest marginal cost of lending rate +2%',
+    refundRule: 'Rule 16(1)',
+    refund: 'Ninety days from the date the refund is ordered by the Authority',
+    sourceLabel: 'Haryana Amendment Rules (Haryana Government Gazette Extraordinary, 12 September 2019)',
+    sourceUrl:
+      'https://haryanarera.gov.in/regulations/haryana_Real_Estate_Regulation_and_Development_Amendment_gurugram.pdf',
+    note: 'Note the trigger: Haryana runs its ninety days from the Authority\u2019s order, not from the date the money fell due.',
+  },
+  {
+    state: 'West Bengal',
+    cities: 'Kolkata',
+    portal: 'https://rera.wb.gov.in',
+    verified: true,
+    rateRule: 'Rule 17',
+    rate: 'Prime lending rate of State Bank of India plus two percent',
+    refundRule: 'Rule 18',
+    refund: 'Forty-five days from the date the refund becomes due',
+    sourceLabel: 'West Bengal Rules (Kolkata Gazette Extraordinary, 27 July 2021)',
+    sourceUrl: 'https://rera.wb.gov.in/img/pdf/West-Bengal-Real-Estate-Rules.pdf',
+    note: 'West Bengal is the outlier: it uses the prime lending rate, not the Marginal Cost of Lending Rate.',
+  },
+  {
+    state: 'Uttar Pradesh',
+    cities: 'Noida',
+    portal: 'https://www.up-rera.in',
+    verified: false,
+    rateRule: 'Rule 15',
+    rate: null,
+    refundRule: 'Rule 16',
+    refund: 'Forty-five days from the date the refund becomes due',
+    sourceLabel: 'UP Rules, 2016 (English translation of Notification No. 1438/Eight-3-16-65Vividh/16, 27 October 2016)',
+    sourceUrl: 'https://www.up-rera.in/pdf/rera.pdf',
+    note:
+      'In the English translation published on the UP-RERA website, the text printed under the Rule 15 heading \u201cRate of interest payable by the promoter and the allottee\u201d repeats the preceding rule about website back-ups, so that document states no rate. Rule 16 and its forty-five day refund window are stated normally. Ask UP-RERA or check the Hindi notification for the operative rate.',
+  },
+  {
+    state: 'Karnataka',
+    cities: 'Bengaluru',
+    portal: 'https://rera.karnataka.gov.in',
+    verified: false,
+    rateRule: null,
+    rate: null,
+    refundRule: null,
+    refund: null,
+    sourceLabel: 'Karnataka Rules, 2017 (notified 10 July 2017)',
+    sourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf',
+    note:
+      'Not verified here. The English rules PDF on the K-RERA portal exceeded the size our retrieval could fetch, and the Kannada copy is the authoritative-language text. Secondary sources report a Marginal Cost of Lending Rate formula, but they were wrong about another state in this very table, so the rule is left unstated rather than guessed. Read it on the portal.',
+  },
+  {
+    state: 'Delhi',
+    cities: 'Delhi',
+    portal: 'https://rera.delhi.gov.in',
+    verified: false,
+    rateRule: null,
+    rate: null,
+    refundRule: null,
+    refund: null,
+    sourceLabel: 'NCT of Delhi Real Estate (Regulation and Development) (General) Rules, 2016',
+    sourceUrl: 'https://rera.delhi.gov.in',
+    note:
+      'Not verified here. The Delhi RERA portal did not respond on 3 December 2026, so the official rules text could not be read.',
+  },
 ];
+
+/** Portals only, for readers who just want the regulator. */
+export const RERA_PORTALS: { state: string; url: string }[] = STATE_RULES.map((r) => ({
+  state: r.state,
+  url: r.portal,
+}));
 
 export interface Faq {
   q: string;
@@ -94,7 +229,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'What interest rate applies to a delay?',
-    a: 'The Act does not fix one national rate; it says "such rate as may be prescribed", and each state prescribes its own through its RERA rules. In Maharashtra, Rule 18 of the 2017 Rules sets it as "the State Bank of India highest Marginal Cost of Lending Rate plus two percent". Check the rule for the state where your project is registered, and the rate named in your own agreement.',
+    a: 'The Act does not fix one national rate; it says "such rate as may be prescribed", and each state prescribes its own through its RERA rules. Maharashtra, Tamil Nadu, Telangana and Haryana all set it at the State Bank of India\'s highest Marginal Cost of Lending Rate plus two per cent. West Bengal is the outlier: Rule 17 of its 2021 Rules uses the State Bank of India prime lending rate plus two per cent instead. Check the rule for the state where your project is registered, and the rate named in your own agreement.',
   },
   {
     q: 'Is the interest rate the same for me and for the developer?',
@@ -102,7 +237,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How quickly must a refund be paid?',
-    a: 'In Maharashtra, Rule 19 of the 2017 Rules requires refund with applicable interest and compensation to be made within thirty days from the date it becomes due and payable, and requires the promoter to report every such instance to the Authority within thirty days. Refund timelines in other states are set by their own rules.',
+    a: 'That depends on the state, and the spread is wide. Maharashtra gives the promoter thirty days from the date the refund becomes due; West Bengal and Uttar Pradesh give forty-five; Tamil Nadu and Telangana give ninety. Haryana also gives ninety days, but counts them from the date the Authority orders the refund rather than from the date it fell due, which can be considerably later. Maharashtra additionally requires the promoter to report every refund to the Authority within thirty days.',
   },
   {
     q: 'What can legitimately extend the committed date?',

@@ -7,7 +7,7 @@ import {
   FAQS,
   SOURCES,
   QUOTES,
-  RERA_PORTALS,
+  STATE_RULES,
   PUBLICATION,
   PUBLISHER,
 } from '@/data/transparency-delay-content';
@@ -224,48 +224,115 @@ export default function IfWeAreLate() {
           <p>
             <strong>The Act does not fix one national rate.</strong> It repeatedly says &ldquo;such
             rate as may be prescribed&rdquo;, and the prescribing is done by the RERA rules of the
-            state where the project is registered. Rates and refund timelines therefore differ by
-            state, and you should read the rule for yours.
+            state where the project is registered. The differences are real: most states use the
+            State Bank of India&rsquo;s Marginal Cost of Lending Rate plus two per cent, but West
+            Bengal uses the prime lending rate instead, and the deadline for actually paying a
+            refund ranges from thirty days to ninety.
           </p>
 
           <div className="table-wrapper" style={{ marginTop: '2rem' }}>
             <table>
-              <caption style={{ captionSide: 'top', textAlign: 'left', paddingBottom: '0.75rem', color: 'var(--color-muted)', fontSize: '0.875rem' }}>
-                Maharashtra, as an example of how a state prescribes these. Other states set their
-                own.
+              <caption
+                style={{
+                  captionSide: 'top',
+                  textAlign: 'left',
+                  paddingBottom: '0.75rem',
+                  color: 'var(--color-muted)',
+                  fontSize: '0.875rem',
+                }}
+              >
+                Prescribed rate and refund deadline, by state, for the states where Godrej
+                Properties projects are registered. Quoted from each state&rsquo;s own rules; the
+                rule number is given so you can check it.
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Question</th>
-                  <th scope="col">Maharashtra Rules, 2017</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Prescribed rate of interest</th>
+                  <th scope="col">Refund deadline</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <th scope="row">Rate of interest</th>
-                  <td>
-                    Rule 18: &ldquo;{QUOTES.mh_rule18}&rdquo;, with a fallback benchmark if the MCLR
-                    is no longer in use.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Refund timeline</th>
-                  <td>
-                    Rule 19: within <strong>thirty days</strong> from the date the refund with
-                    interest and compensation becomes due and payable. The promoter must also report
-                    every such instance to the Authority within thirty days.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Does the rate cut both ways?</th>
-                  <td>
-                    Yes. The explanation to Section 2(za) of the Act: the rate chargeable from the
-                    allottee in default &ldquo;shall be equal to the rate of interest which the
-                    promoter shall be liable to pay the allottee, in case of default&rdquo;.
-                  </td>
-                </tr>
+                {STATE_RULES.map((r) => (
+                  <tr key={r.state}>
+                    <th scope="row" style={{ whiteSpace: 'nowrap' }}>
+                      {r.state}
+                      <br />
+                      <span style={{ fontWeight: 400, fontSize: '0.8125rem', opacity: 0.8 }}>
+                        {r.cities}
+                      </span>
+                    </th>
+                    <td>
+                      {r.verified && r.rate ? (
+                        <>
+                          <strong>{r.rateRule}:</strong> {r.rate}
+                        </>
+                      ) : (
+                        <em>Not verified here &mdash; see the note below</em>
+                      )}
+                    </td>
+                    <td>
+                      {r.verified && r.refund ? (
+                        <>
+                          <strong>{r.refundRule}:</strong> {r.refund}
+                        </>
+                      ) : r.refund ? (
+                        <>
+                          <strong>{r.refundRule}:</strong> {r.refund}
+                        </>
+                      ) : (
+                        <em>Not verified here</em>
+                      )}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
+          </div>
+
+          <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>Notes and sources, state by state</h3>
+          <ul style={{ marginTop: '1rem', paddingLeft: '1.25rem', lineHeight: 1.8 }}>
+            {STATE_RULES.map((r) => (
+              <li key={r.state} style={{ marginBottom: '0.9rem' }}>
+                <strong>{r.state}</strong> &mdash;{' '}
+                <a href={r.sourceUrl} rel="nofollow noopener" target="_blank">
+                  {r.sourceLabel}
+                </a>
+                . Regulator:{' '}
+                <a href={r.portal} rel="nofollow noopener" target="_blank">
+                  {r.portal.replace(/^https:\/\//, '')}
+                </a>
+                .{r.note ? ` ${r.note}` : ''}
+              </li>
+            ))}
+          </ul>
+
+          <div className="disclaimer" style={{ marginTop: '1.5rem' }}>
+            Two rows are marked unverified on purpose. Where the official rules text could not be
+            read on 3 December 2026, this page leaves the rate blank rather than repeating a
+            second-hand figure. That caution is not theoretical: widely republished summaries state
+            the wrong benchmark for Tamil Nadu, and the gazette text settles it the other way.
+          </div>
+
+          <div className="grid-container" style={{ marginTop: '2rem' }}>
+            <div className="card card-accent">
+              <h3>The rate cuts both ways</h3>
+              <p>
+                The explanation to Section 2(za) of the Act: the rate chargeable from the allottee
+                in default &ldquo;shall be equal to the rate of interest which the promoter shall be
+                liable to pay the allottee, in case of default&rdquo;. Clause 4.1 of the MahaRERA
+                model agreement applies the same rate in both directions.
+              </p>
+            </div>
+            <div className="card card-accent">
+              <h3>The benchmark moves</h3>
+              <p>
+                MCLR and prime lending rate are published by the State Bank of India and change over
+                time, so the figure applied to a claim depends on the date. Several state rules add
+                that if the MCLR falls out of use it is replaced by whatever benchmark the State
+                Bank of India then sets for lending to the general public.
+              </p>
+            </div>
           </div>
 
           <p style={{ marginTop: '1.5rem' }}>
@@ -352,21 +419,9 @@ export default function IfWeAreLate() {
             Your money is also ring-fenced by Section 4(2)(l)(D), which requires &ldquo;
             {QUOTES.s4_escrow}&rdquo;.
           </p>
-          <div className="grid-container" style={{ marginTop: '2rem' }}>
-            {RERA_PORTALS.map((p) => (
-              <div className="card" key={p.state}>
-                <h3 style={{ fontSize: '1rem' }}>{p.state}</h3>
-                <p style={{ wordBreak: 'break-word' }}>
-                  <a href={p.url} rel="nofollow noopener" target="_blank">
-                    {p.url.replace(/^https:\/\//, '')}
-                  </a>
-                </p>
-              </div>
-            ))}
-          </div>
           <p style={{ marginTop: '1.5rem', fontSize: '0.875rem', color: 'var(--color-muted)' }}>
-            These are the regulators&rsquo; own portals. Linking to a regulator is not evidence of any
-            particular approval &mdash; look up your own project&rsquo;s record.
+            Each state&rsquo;s regulator is linked in the table above. Linking to a regulator is not
+            evidence of any particular approval &mdash; look up your own project&rsquo;s record.
           </p>
         </div>
       </section>
