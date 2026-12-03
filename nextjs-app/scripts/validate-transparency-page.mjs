@@ -88,6 +88,16 @@ for (const [label, file] of [
   if (!ogUrl) fail(`${label}: no og:url`);
   else if (ogUrl[1] !== CANONICAL) fail(`${label}: og:url "${ogUrl[1]}" disagrees with canonical`);
 
+  // og:image must either be absent or point at a real raster image. The GPL
+  // wordmark SVG 404s on the production host and is not a usable social image.
+  const og = html.match(/<meta property="og:image" content="([^"]*)"/);
+  if (og) {
+    if (!og[1]) fail(`${label}: og:image is present but empty`);
+    else if (!/\.(jpg|jpeg|png|webp)$/i.test(og[1])) {
+      fail(`${label}: og:image "${og[1]}" is not a raster image`);
+    }
+  }
+
   // --- draft safeguard ---
   const statusSrc = fs.readFileSync(
     path.join(root, 'src', 'data', 'transparency-delay-content.ts'),

@@ -40,7 +40,7 @@ export const SOURCES: SourceRef[] = [
     id: 'act',
     label: 'The Real Estate (Regulation and Development) Act, 2016 (No. 16 of 2016)',
     url: 'https://maharera.maharashtra.gov.in/sites/default/files/acts/Real_Estate_Act_2016-26-03-2016.pdf',
-    note: 'Gazette of India Extraordinary text, dated 25 March 2016. Sections 2(za), 4, 6, 18, 19, 31 and 71 are quoted on this page. Checked 3 December 2026.',
+    note: 'Gazette of India Extraordinary text, dated 25 March 2016, as originally enacted. Sections 2(za), 4, 6, 11, 18, 19, 31 and 71 are quoted on this page. Read 3 December 2026; later central amendments were not checked.',
   },
   {
     id: 'mh-rules',
@@ -49,14 +49,14 @@ export const SOURCES: SourceRef[] = [
     url:
       'https://maharera.maharashtra.gov.in/sites/default/files/rules_grs_circulars/Maharashtra_Real_Estate_Regulation_and_Development_Registration_of_Real_Estate_Projects_Registration_of_Real_Estate_Agents_Rates_of_Interest_and_Disclosures_on_Website_Rules_2017.pdf',
     note:
-      'Maharashtra Government Gazette, April 2017. Rules 18 and 19 are quoted on this page. These are Maharashtra rules; other states prescribe their own. Checked 3 December 2026.',
+      'Maharashtra Government Gazette, April 2017. Rules 18 and 19 are quoted on this page. These are Maharashtra rules; other states prescribe their own. Read 3 December 2026, together with the Amendment Rules notified on 6 June 2019, which amend other provisions and leave rules 18 and 19 unchanged. Amendments after June 2019 were not checked.',
   },
   {
     id: 'afs',
     label: "MahaRERA Model Form of Agreement for Sale (Annexure 'A', see rule 10(1))",
     url: 'https://maharera.maharashtra.gov.in/sites/default/files/inline-files/afs.pdf',
     note:
-      'Clauses 4.1, 6 and 7.1 are quoted on this page. The explanatory note states that clauses which are mandatory under the Act must be retained in every agreement. Checked 3 December 2026.',
+      'Clauses 4.1, 6, 7.1, 7.2 and 7.3 are quoted or described on this page. The explanatory note states that clauses which are mandatory under the Act must be retained in every agreement, and that the form may be adapted case by case \u2014 so your executed agreement governs. Read 3 December 2026.',
   },
 ];
 
@@ -106,19 +106,15 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'What can legitimately extend the committed date?',
-    a: 'Section 6 of the Act allows the Authority to extend a project registration on a promoter\'s application due to force majeure, which that section defines as "a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project". Any such extension by the Authority "shall, in aggregate, not exceed a period of one year". An extension is granted by the regulator and appears on the public RERA record; it is not something a developer can declare on its own.',
+    a: 'Two separate things can move, and it is worth keeping them apart. Section 6 of the Act lets the Authority extend a project\'s registration on the promoter\'s application due to force majeure, which that section defines as "a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project". A proviso to the same section separately lets the Authority extend a registration "in reasonable circumstances, without default on the part of the promoter", for reasons recorded in writing, and that extension "shall, in aggregate, not exceed a period of one year". Section 6 extends the registration, not the date in your agreement. Clause 6 of the MahaRERA model agreement is the contractual counterpart: it entitles the promoter to a reasonable extension of the delivery date where completion is delayed by war, civil commotion, act of God, or a government or court order.',
   },
   {
-    q: 'Is the period after the Occupation Certificate part of the delay?',
-    a: 'No. Under clause 7.1 of the MahaRERA model agreement, once the promoter has obtained the occupancy certificate and payment has been made, the promoter offers possession in writing and you then have three months from the date of that notice to take possession. That window is yours to use, not a delay by the developer.',
+    q: 'What happens after the Occupation Certificate is issued?',
+    a: 'Under clause 7.1 of the MahaRERA model agreement the promoter must offer possession to the allottee in writing "within 7 days of receiving the occupancy certificate of the Project". The model form then sets a period for the allottee to take possession, and it states two different ones: clause 7.1 says possession is "to be taken within 3 (three) months from the date of issue of such notice", while clause 7.2 says the allottee "shall take possession of the Apartment within 15 days of the written notice". Read the period actually written into your own executed agreement. Under clause 7.3, an allottee who does not take possession in time remains liable for maintenance charges.',
   },
   {
     q: 'Where do I raise a delay claim?',
     a: 'Raise it with Godrej Properties first, in writing, using the grievance address for your project so the claim is on record. If it is not resolved, Section 31(1) of the Act lets any aggrieved person file a complaint with the Authority or the adjudicating officer for your state. Compensation under Sections 12, 14, 18 and 19 is adjudged by an adjudicating officer appointed under Section 71(1), who must be or have been a District Judge.',
-  },
-  {
-    q: 'Does a payment plan change my delay rights?',
-    a: 'No. Delay rights under Section 18 attach to the agreement for sale and the amounts you have actually paid. Restructuring when instalments fall due does not reduce, waive or postpone them.',
   },
 ];
 
@@ -134,6 +130,19 @@ export const QUOTES = {
     'The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale',
   s2za_explanation:
     'the rate of interest chargeable from the allottee by the promoter, in case of default, shall be equal to the rate of interest which the promoter shall be liable to pay the allottee, in case of default',
+  s6_main:
+    'The registration granted under section 5 may be extended by the Authority on an application made by the promoter due to force majeure, in such form and on payment of such fee as may be specified by regulations made by the Authority',
+  s6_proviso:
+    'Provided that the Authority may in reasonable circumstances, without default on the part of the promoter, based on the facts of each case, and for reasons to be recorded in writing, extend the registration granted to a project for such time as it considers necessary, which shall, in aggregate, not exceed a period of one year',
+  s11_1_e: 'quarterly up-to-date status of the project',
+  s11_2:
+    'The advertisement or prospectus issued or published by the promoter shall mention prominently the website address of the Authority, wherein all details of the registered project have been entered and include the registration number obtained from the Authority and such other matters incidental thereto.',
+  s2za_refund_window:
+    'the interest payable by the promoter to the allottee shall be from the date the promoter received the amount or any part thereof till the date the amount or part thereof and interest thereon is refunded',
+  afs_7_1_offer:
+    'The Promoter on its behalf shall offer the possession to the Allottee in writing within 7 days of receiving the occupancy certificate of the Project.',
+  afs_7_2:
+    'The Allottee shall take possession of the Apartment within 15 days of the written notice from the promotor to the Allottee intimating that the said Apartments are ready for use and occupancy',
   s6_forcemajeure:
     'For the purpose of this section, the expression "force majeure" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.',
   s6_cap:

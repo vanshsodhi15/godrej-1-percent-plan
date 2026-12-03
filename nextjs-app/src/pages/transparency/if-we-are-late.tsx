@@ -95,7 +95,7 @@ export default function IfWeAreLate() {
         title={`${TITLE} | Godrej Properties`}
         description={DESC}
         canonical={CANONICAL}
-        ogImage={`${SITE}/assets/godrej_properties_logo.svg`}
+        ogImage=""
         schema={[ld(graph)]}
       />
       <Head>
@@ -269,8 +269,10 @@ export default function IfWeAreLate() {
           </div>
 
           <p style={{ marginTop: '1.5rem' }}>
-            Interest under the Act runs from the date the promoter received the money until the date
-            it is repaid &mdash; not from the date you complain.
+            For the withdraw-and-refund route, the explanation to Section 2(za) sets the accrual
+            window: &ldquo;{QUOTES.s2za_refund_window}&rdquo; &mdash; so it runs from payment, not
+            from the date you complain. If you stay in the project, the proviso to Section 18(1)
+            runs interest for every month of delay until possession is handed over.
           </p>
         </div>
       </section>
@@ -280,34 +282,57 @@ export default function IfWeAreLate() {
         <div className="content-container" style={{ paddingTop: 0, paddingBottom: 0 }}>
           <h2 className="section-title">What can legitimately move the date</h2>
           <p>
-            <strong>An extension is granted by the regulator, not declared by the developer.</strong>{' '}
-            Section 6 lets the Authority extend a project registration on the promoter&rsquo;s
-            application due to force majeure, and any extension &ldquo;{QUOTES.s6_cap}&rdquo;.
-          </p>
-          <p style={{ marginTop: '1rem' }}>
-            Section 6 defines the term narrowly: &ldquo;{QUOTES.s6_forcemajeure}&rdquo; Market
-            conditions, funding, contractor disputes and sales pace are not in that list.
-          </p>
-          <p style={{ marginTop: '1rem' }}>
-            Clause 6 of the model agreement separately allows a reasonable extension where completion
-            is delayed by &ldquo;war, civil commotion or act of God&rdquo; or by &ldquo;any notice,
-            order, rule, notification of the Government and/or other public or competent
-            authority/court&rdquo;. Any extension actually granted appears on the project&rsquo;s
-            public RERA record, where you can check it yourself.
+            <strong>
+              Two different things can move, and they are worth keeping apart: the project&rsquo;s
+              registration with the regulator, and the delivery date in your contract.
+            </strong>
           </p>
 
-          <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>What is not a delay</h3>
-          <ul style={{ marginTop: '1rem', paddingLeft: '1.25rem', color: 'var(--color-body)', lineHeight: 1.8 }}>
-            <li>
-              <strong>The handover window after the Occupation Certificate.</strong> Under clause 7.1
-              of the model agreement, once the OC is obtained and payment is made, possession is
-              offered in writing and you have three months from that notice to take it.
-            </li>
-            <li>
-              <strong>Time attributable to your own outstanding payments.</strong> The same clause
-              ties the offer of possession to payment having been made under the agreement.
-            </li>
-          </ul>
+          <h3 style={{ marginTop: '2rem', fontSize: '1.25rem' }}>
+            Extending the registration &mdash; Section 6
+          </h3>
+          <p style={{ marginTop: '0.75rem' }}>
+            The main limb: &ldquo;{QUOTES.s6_main}&rdquo;. Section 6 defines that term narrowly:
+            &ldquo;{QUOTES.s6_forcemajeure}&rdquo;
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            A proviso adds a second, separate ground, which is not force majeure and is capped:
+            &ldquo;{QUOTES.s6_proviso}&rdquo;. So the one-year aggregate limit attaches to that
+            discretionary ground, and the decision in either case is the Authority&rsquo;s, on a
+            written application, with reasons recorded.
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            A longer registration is not automatically a later contractual possession date. Section
+            18 is still measured against the date in your agreement for sale.
+          </p>
+
+          <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>
+            Extending the contractual date &mdash; model agreement clause 6
+          </h3>
+          <p style={{ marginTop: '0.75rem' }}>
+            The contract has its own, narrower carve-out: &ldquo;{QUOTES.afs_6_extension}&rdquo;
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            Whether a particular cause fits either list, and what counts as a reasonable extension,
+            is a question for the Authority or the adjudicating officer on the facts &mdash; not
+            something either side settles by asserting it.
+          </p>
+
+          <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>
+            After the Occupation Certificate
+          </h3>
+          <p style={{ marginTop: '0.75rem' }}>
+            Clause 7.1 of the model agreement requires the promoter to act quickly once the OC is in
+            hand: &ldquo;{QUOTES.afs_7_1_offer}&rdquo;
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            The period you then have to take possession is stated inconsistently in the model form
+            itself &mdash; clause 7.1 says possession is &ldquo;to be taken within 3 (three) months
+            from the date of issue of such notice&rdquo;, while clause 7.2 says &ldquo;
+            {QUOTES.afs_7_2}&rdquo;. Go by the period written into your own executed agreement.
+            Under clause 7.3, an allottee who does not take possession in time stays liable for
+            maintenance charges.
+          </p>
         </div>
       </section>
 
@@ -316,10 +341,12 @@ export default function IfWeAreLate() {
         <div className="content-container" style={{ paddingTop: 0, paddingBottom: 0 }}>
           <h2 className="section-title">Check your project yourself</h2>
           <p>
-            Every Godrej Properties project is registered with the RERA authority for its state, and
-            each registration carries a completion date, quarterly progress updates and any extension
-            the Authority has granted. Look your project up by its registration number &mdash; it is
-            printed on your agreement and in the project&rsquo;s advertising.
+            You do not have to take any of this on trust. Section 11(1) requires the promoter to
+            maintain a page for the project on the Authority&rsquo;s own website carrying the
+            details filed under Section 4(2), including &ldquo;{QUOTES.s11_1_e}&rdquo; and quarterly
+            updates on bookings and approvals. Section 11(2) requires that advertising carry the
+            registration number: &ldquo;{QUOTES.s11_2}&rdquo; So you can look the project up on the
+            regulator&rsquo;s portal using the number from your agreement or from the advertisement.
           </p>
           <p style={{ marginTop: '1rem' }}>
             Your money is also ring-fenced by Section 4(2)(l)(D), which requires &ldquo;

@@ -6,6 +6,8 @@ interface SEOProps {
   description: string;
   canonical?: string;
   schema?: string[]; // Array of JSON stringified schema objects
+  /** Absolute URL of a social image. Pass '' to emit no og:image/twitter:image
+   *  — better than shipping a tag that 404s on the production host. */
   ogImage?: string;
 }
 
@@ -19,15 +21,15 @@ export default function SEO({ title, description, canonical, schema, ogImage = '
       {/* Open Graph / Social Media */}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={ogImage} />
+      {ogImage ? <meta property="og:image" content={ogImage} /> : null}
       <meta property="og:type" content="website" />
       {canonical && <meta property="og:url" content={canonical} />}
 
       {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
+      {ogImage ? <meta name="twitter:image" content={ogImage} /> : null}
 
       {canonical && <link rel="canonical" href={canonical} />}
       

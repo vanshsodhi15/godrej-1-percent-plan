@@ -23,9 +23,13 @@ validate:transparency` runs the gate alone.
 
 ## Evidence ledger
 
-Every legal statement on the page is traceable to one of three primary documents,
-each read in full on 3 December 2026, not summarised from memory or from
-commentary sites.
+Every legal statement on the page is traceable to one of three primary documents.
+Each was downloaded from an official portal on 3 December 2026 and its text
+extracted locally; the specific sections and clauses in the table below were then
+read in that extracted text. Nothing here is summarised from memory or from
+commentary sites. The documents were not read cover to cover, so a provision
+elsewhere in them that qualifies one of these could have been missed — that is
+part of what legal review is for.
 
 | Claim on the page | Source | Locator |
 | --- | --- | --- |
@@ -37,19 +41,41 @@ commentary sites.
 | Promoter and allottee pay the same rate | RERA Act 2016 | s.2(za), explanation |
 | Interest runs from receipt of money to repayment | RERA Act 2016 | s.2(za), explanation (ii) |
 | 70% of realisations in a separate scheduled-bank account | RERA Act 2016 | s.4(2)(l)(D) |
-| Extensions are granted by the Authority, capped at one year in aggregate | RERA Act 2016 | s.6, first proviso |
+| Registration may be extended by the Authority for force majeure | RERA Act 2016 | s.6, main limb |
+| A separate discretionary ground, capped at one year in aggregate | RERA Act 2016 | s.6, first proviso |
 | Force majeure is war, flood, drought, fire, cyclone, earthquake or other natural calamity | RERA Act 2016 | s.6, explanation |
+| Project page on the Authority's website with quarterly status | RERA Act 2016 | s.11(1), incl. (e) |
+| Advertising must carry the registration number | RERA Act 2016 | s.11(2) |
 | Any aggrieved person may complain; an allottees' association counts | RERA Act 2016 | s.31(1) + explanation |
 | Compensation adjudged by an officer who is or has been a District Judge | RERA Act 2016 | s.71(1) |
 | Rate = SBI highest MCLR + 2% | Maharashtra Rules 2017 | Rule 18 |
 | Refund within thirty days; reported to the Authority within thirty days | Maharashtra Rules 2017 | Rule 19 |
 | Contractual monthly-delay interest | MahaRERA Model AFS | clause 4.1 |
 | Reasonable extension for war, civil commotion, act of God, government order | MahaRERA Model AFS | clause 6 |
-| Three months to take possession after the written offer | MahaRERA Model AFS | clause 7.1 |
+| Offer of possession within 7 days of receiving the OC | MahaRERA Model AFS | clause 7.1 |
+| Conflicting periods to take possession (3 months vs 15 days) | MahaRERA Model AFS | clauses 7.1 and 7.2 |
+| Allottee who does not take possession stays liable for maintenance | MahaRERA Model AFS | clause 7.3 |
 | Publisher identity, CIN, address, enquiry email | `docs/sourced-facts.md` | live site, 18 April 2026 |
 
 Source URLs and their "checked" dates are printed on the page itself and stored in
 `SOURCES` in the content module.
+
+**Currency of the sources.** The Act text is the Gazette of India version as
+originally enacted (its s.1 still excludes Jammu and Kashmir); later central
+amendments were not checked. The Maharashtra Amendment Rules notified on 6 June
+2019 were extracted and checked: they amend Annexure A's conveyance, brokerage,
+fee and development-cost provisions and leave rules 18 and 19 untouched.
+Amendments after June 2019 were not checked, and the model agreement on the
+MahaRERA site may not reflect every later amendment. Confirm all of this during
+legal review.
+
+**Section 6 has two limbs, and the page keeps them apart.** The main limb allows
+extension for force majeure as defined in that section; the first proviso is a
+separate discretionary ground ("in reasonable circumstances, without default on
+the part of the promoter") and it is that ground which carries the one-year
+aggregate cap. A Section 6 extension extends the *registration*; it does not by
+itself move the contractual date that Section 18 is measured against. Do not
+collapse these back together in editing.
 
 **Maharashtra is quoted as a worked example, and the page says so.** Rules 18 and 19
 bind Maharashtra projects. Other states prescribe their own rate and refund
@@ -70,6 +96,9 @@ approval recorded in the table at the end of this document:
   deliberately not copied here.
 - Any phone number. The page routes to the project grievance address and the
   general enquiry email only.
+- Any assurance that a payment plan does not affect delay rights. That reads as a
+  Godrej statement about its own products and had no source, so it was cut from
+  the FAQ set.
 - A `datePublished` in the JSON-LD. The page is a draft; it gets one when approved.
 
 ## Draft safeguards
@@ -98,8 +127,18 @@ reference and any asset reference with no matching file in the package.
 
 **No JavaScript.** The Next.js runtime is stripped. The FAQ accordion is a native
 `<details>`/`<summary>`, and every answer is in the raw HTML whether or not it is
-expanded. The gate fails if any `<script src>` survives. Verified by serving the
-package locally at the extensionless path with and without JavaScript.
+expanded. The gate fails if any `<script src>` survives. The package was served
+locally at the extensionless path `/transparency/if-we-are-late` and rendered
+correctly; because the package contains no script at all, disabling JavaScript
+cannot change it. The trailing-slash and `index.html` URL forms were not
+separately exercised in a browser — do that against staging.
+
+**Social image.** `og:image` is deliberately absent: the only brand asset
+available is the GPL wordmark SVG, which 404s at
+`https://www.godrejproperties.com/assets/godrej_properties_logo.svg` and is not a
+usable social image anyway. `SEO.tsx` now omits the tag when `ogImage` is `''`,
+and the gate fails if an `og:image` appears that is empty or not a raster file.
+Supply an approved 1200x630 image during review.
 
 **Schema.** One `@graph` block with `Organization`, `WebSite`, `WebPage`,
 `FAQPage` and `BreadcrumbList`. The visible FAQs and the `FAQPage` entries are
