@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/package-deliverables.js",
-    "postbuild": "node scripts/flatten-deliverables.js && node scripts/validate-campaign-deliverables.js && node scripts/package-diwali-blog.mjs && node scripts/validate-diwali-blog.mjs",
+    "postbuild": "node scripts/flatten-deliverables.js && node scripts/validate-campaign-deliverables.js && node scripts/package-diwali-blog.mjs && node scripts/validate-diwali-blog.mjs && node scripts/package-transparency-page.mjs && node scripts/validate-transparency-page.mjs",
     "validate:diwali": "node scripts/validate-diwali-blog.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:transparency": "node scripts/validate-transparency-page.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.71.0",
