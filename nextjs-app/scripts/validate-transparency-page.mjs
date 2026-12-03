@@ -123,6 +123,8 @@ function loadStateRules() {
     refund: field(c, 'refund'),
     sourceLabel: field(c, 'sourceLabel'),
     sourceUrl: field(c, 'sourceUrl'),
+    extraSourceLabel: field(c, 'extraSourceLabel'),
+    extraSourceUrl: field(c, 'extraSourceUrl'),
     note: field(c, 'note'),
   }));
 }
@@ -146,6 +148,15 @@ for (const r of states) {
   } else {
     if (r.rate) fail(`${r.state}: not verified, so it must not state a rate`);
     if (!r.note) fail(`${r.state}: not verified, so it must carry a note explaining why`);
+    // A note that asserts a rate is still a claim, so it needs a document behind it.
+    if (/MCLR|Marginal Cost|lending rate|\+\s*\d\s*%|\d\s*per cent/i.test(r.note || '')) {
+      const docs = [r.sourceUrl, r.extraSourceUrl].filter(Boolean);
+      if (!docs.some((u) => /\.pdf$/i.test(u))) {
+        fail(
+          `${r.state}: the note states a rate but the row cites no official document (PDF) to support it`,
+        );
+      }
+    }
   }
 }
 
@@ -305,6 +316,12 @@ for (const [label, file] of [
     }
     if (!html.includes(r.sourceUrl)) {
       fail(`${label}: ${r.state} source URL is not linked on the page`);
+    }
+    if (r.extraSourceUrl && !html.includes(r.extraSourceUrl)) {
+      fail(`${label}: ${r.state} secondary source URL is not linked on the page`);
+    }
+    if (r.note && !flat.includes(norm(r.note))) {
+      fail(`${label}: ${r.state} note is not rendered on the page`);
     }
   }
 

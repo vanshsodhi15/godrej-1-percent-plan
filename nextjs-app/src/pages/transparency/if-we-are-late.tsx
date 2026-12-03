@@ -224,10 +224,10 @@ export default function IfWeAreLate() {
           <p>
             <strong>The Act does not fix one national rate.</strong> It repeatedly says &ldquo;such
             rate as may be prescribed&rdquo;, and the prescribing is done by the RERA rules of the
-            state where the project is registered. The differences are real: most states use the
-            State Bank of India&rsquo;s Marginal Cost of Lending Rate plus two per cent, but West
-            Bengal uses the prime lending rate instead, and the deadline for actually paying a
-            refund ranges from thirty days to ninety.
+            state where the project is registered. The differences are real: four of the five
+            states verified below use the State Bank of India&rsquo;s Marginal Cost of Lending Rate
+            plus two per cent, while West Bengal uses the prime lending rate instead, and the
+            deadline for actually paying a refund ranges from thirty days to ninety.
           </p>
 
           <div className="table-wrapper" style={{ marginTop: '2rem' }}>
@@ -241,9 +241,10 @@ export default function IfWeAreLate() {
                   fontSize: '0.875rem',
                 }}
               >
-                Prescribed rate and refund deadline, by state, for the states where Godrej
-                Properties projects are registered. Quoted from each state&rsquo;s own rules; the
-                rule number is given so you can check it.
+                Prescribed rate and refund deadline for the states covering the projects listed
+                on the Godrej 1% Plan page. Godrej Properties builds elsewhere too, and those
+                states are not covered here. The rate column quotes each state&rsquo;s own rule;
+                the deadline column summarises it. Rule numbers are given so you can check both.
               </caption>
               <thead>
                 <tr>
@@ -303,15 +304,26 @@ export default function IfWeAreLate() {
                   {r.portal.replace(/^https:\/\//, '')}
                 </a>
                 .{r.note ? ` ${r.note}` : ''}
+                {r.extraSourceUrl ? (
+                  <>
+                    {' '}
+                    Also:{' '}
+                    <a href={r.extraSourceUrl} rel="nofollow noopener" target="_blank">
+                      {r.extraSourceLabel}
+                    </a>
+                    .
+                  </>
+                ) : null}
               </li>
             ))}
           </ul>
 
           <div className="disclaimer" style={{ marginTop: '1.5rem' }}>
-            Two rows are marked unverified on purpose. Where the official rules text could not be
-            read on 3 December 2026, this page leaves the rate blank rather than repeating a
-            second-hand figure. That caution is not theoretical: widely republished summaries state
-            the wrong benchmark for Tamil Nadu, and the gazette text settles it the other way.
+            Three rate cells are marked unverified on purpose. Where the official rules text could
+            not be read on 3 December 2026, this page leaves the rate blank rather than repeating a
+            second-hand figure. That caution is not theoretical: at least one published summary
+            gives Tamil Nadu&rsquo;s benchmark as the prime lending rate, and the gazette text
+            settles it the other way.
           </div>
 
           <div className="grid-container" style={{ marginTop: '2rem' }}>
@@ -374,10 +386,13 @@ export default function IfWeAreLate() {
           </p>
 
           <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>
-            Extending the contractual date &mdash; model agreement clause 6
+            Extending the contractual date &mdash; model agreement clause 6 (Maharashtra)
           </h3>
           <p style={{ marginTop: '0.75rem' }}>
-            The contract has its own, narrower carve-out: &ldquo;{QUOTES.afs_6_extension}&rdquo;
+            The contract has its own, narrower carve-out. In the MahaRERA model form &mdash;
+            Maharashtra&rsquo;s prescribed agreement, quoted here because it is the one published
+            as a model; other states prescribe their own, and your executed agreement governs
+            &mdash; clause 6 reads: &ldquo;{QUOTES.afs_6_extension}&rdquo;
           </p>
           <p style={{ marginTop: '1rem' }}>
             Whether a particular cause fits either list, and what counts as a reasonable extension,
@@ -386,10 +401,10 @@ export default function IfWeAreLate() {
           </p>
 
           <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>
-            After the Occupation Certificate
+            After the Occupation Certificate (Maharashtra model form)
           </h3>
           <p style={{ marginTop: '0.75rem' }}>
-            Clause 7.1 of the model agreement requires the promoter to act quickly once the OC is in
+            Clause 7.1 of the MahaRERA model agreement requires the promoter to act quickly once the OC is in
             hand: &ldquo;{QUOTES.afs_7_1_offer}&rdquo;
           </p>
           <p style={{ marginTop: '1rem' }}>

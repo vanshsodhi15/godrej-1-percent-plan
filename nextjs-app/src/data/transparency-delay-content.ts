@@ -86,6 +86,9 @@ export interface StateRule {
   refund: string | null;
   sourceLabel: string;
   sourceUrl: string;
+  /** A second official document this row's note quotes from. */
+  extraSourceLabel?: string;
+  extraSourceUrl?: string;
   note?: string;
 }
 
@@ -102,7 +105,8 @@ export const STATE_RULES: StateRule[] = [
     sourceLabel: 'Maharashtra Rules, 2017 (Gazette, April 2017)',
     sourceUrl:
       'https://maharera.maharashtra.gov.in/sites/default/files/rules_grs_circulars/Maharashtra_Real_Estate_Regulation_and_Development_Registration_of_Real_Estate_Projects_Registration_of_Real_Estate_Agents_Rates_of_Interest_and_Disclosures_on_Website_Rules_2017.pdf',
-    note: 'The promoter must also report each refund to the Authority within thirty days.',
+    note:
+      'The promoter must also report each refund to the Authority within thirty days. The Amendment Rules of 6 June 2019 were checked and do not touch rules 18 or 19; amendments after that date were not checked.',
   },
   {
     state: 'Tamil Nadu',
@@ -116,6 +120,7 @@ export const STATE_RULES: StateRule[] = [
     sourceLabel:
       'Tamil Nadu Rules, 2017 (G.O.(Ms.)No.112, 22 June 2017; Gazette Extraordinary Issue No. 188)',
     sourceUrl: 'https://rera.tn.gov.in/homePageFiles/Rules.pdf',
+    note: 'As notified in 2017; later amendments were not checked.',
   },
   {
     state: 'Telangana',
@@ -129,6 +134,8 @@ export const STATE_RULES: StateRule[] = [
     sourceLabel: 'Telangana Rules, 2017 (G.O.Ms.No.202, 31 July 2017)',
     sourceUrl:
       'https://rerait.telangana.gov.in/PDF/Telangana%20State%20Real%20Estate%20_Regulation%20and%20Development_%20Rules-2017.pdf',
+    note:
+      'As notified in 2017. A later order, G.O.Ms.No.60 of 2025 dated 4 March 2025, is published only as a scanned image and could not be read, so whether it affects these rules is unconfirmed.',
   },
   {
     state: 'Haryana',
@@ -142,7 +149,8 @@ export const STATE_RULES: StateRule[] = [
     sourceLabel: 'Haryana Amendment Rules (Haryana Government Gazette Extraordinary, 12 September 2019)',
     sourceUrl:
       'https://haryanarera.gov.in/regulations/haryana_Real_Estate_Regulation_and_Development_Amendment_gurugram.pdf',
-    note: 'Note the trigger: Haryana runs its ninety days from the Authority\u2019s order, not from the date the money fell due.',
+    note:
+      'Note the trigger: Haryana runs its ninety days from the Authority\u2019s order, not from the date the money fell due. Rule 16(2) adds that for an allottee who stays in the project, arrears of delay interest accrued at the date of the order are payable within ninety days of it, and ongoing monthly delay interest is payable before the tenth day of the following month. As amended to September 2019; later amendments were not checked.',
   },
   {
     state: 'West Bengal',
@@ -155,7 +163,8 @@ export const STATE_RULES: StateRule[] = [
     refund: 'Forty-five days from the date the refund becomes due',
     sourceLabel: 'West Bengal Rules (Kolkata Gazette Extraordinary, 27 July 2021)',
     sourceUrl: 'https://rera.wb.gov.in/img/pdf/West-Bengal-Real-Estate-Rules.pdf',
-    note: 'West Bengal is the outlier: it uses the prime lending rate, not the Marginal Cost of Lending Rate.',
+    note:
+      'West Bengal is the outlier: it uses the prime lending rate, not the Marginal Cost of Lending Rate. As notified in 2021; later amendments were not checked.',
   },
   {
     state: 'Uttar Pradesh',
@@ -168,8 +177,11 @@ export const STATE_RULES: StateRule[] = [
     refund: 'Forty-five days from the date the refund becomes due',
     sourceLabel: 'UP Rules, 2016 (English translation of Notification No. 1438/Eight-3-16-65Vividh/16, 27 October 2016)',
     sourceUrl: 'https://www.up-rera.in/pdf/rera.pdf',
+    extraSourceLabel:
+      'UP Real Estate (Regulation and Development) (Agreement for Sale/Lease) Rules, 2018 (notification dated 17 August 2018)',
+    extraSourceUrl: 'https://www.up-rera.in/pdf/UPRERA_ATS_2018.pdf',
     note:
-      'In the English translation published on the UP-RERA website, the text printed under the Rule 15 heading \u201cRate of interest payable by the promoter and the allottee\u201d repeats the preceding rule about website back-ups, so that document states no rate. Rule 16 and its forty-five day refund window are stated normally. Ask UP-RERA or check the Hindi notification for the operative rate.',
+      'In the English translation published on the UP-RERA website, the text printed under the Rule 15 heading \u201cRate of interest payable by the promoter and the allottee\u201d repeats the preceding rule about website back-ups, so that document states no rate. The separate 2018 model agreement does name one: on termination by the allottee it requires refund with \u201cinterest at the rate equal to MCLR (Marginal Cost of Lending Rate) on home loan of State Bank of India +1% unless provided otherwise under the Rules\u201d within forty-five days, and for an allottee who does not withdraw it defers to \u201cthe rate prescribed in the Rules\u201d, payable within forty-five days of becoming due. Confirm the operative rate with UP-RERA.',
   },
   {
     state: 'Karnataka',
@@ -183,7 +195,7 @@ export const STATE_RULES: StateRule[] = [
     sourceLabel: 'Karnataka Rules, 2017 (notified 10 July 2017)',
     sourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf',
     note:
-      'Not verified here. The English rules PDF on the K-RERA portal exceeded the size our retrieval could fetch, and the Kannada copy is the authoritative-language text. Secondary sources report a Marginal Cost of Lending Rate formula, but they were wrong about another state in this very table, so the rule is left unstated rather than guessed. Read it on the portal.',
+      'Not verified for this page. Read the rule in the Karnataka Rules, 2017 on the K-RERA portal, linked here.',
   },
   {
     state: 'Delhi',
@@ -197,7 +209,7 @@ export const STATE_RULES: StateRule[] = [
     sourceLabel: 'NCT of Delhi Real Estate (Regulation and Development) (General) Rules, 2016',
     sourceUrl: 'https://rera.delhi.gov.in',
     note:
-      'Not verified here. The Delhi RERA portal did not respond on 3 December 2026, so the official rules text could not be read.',
+      'Not verified for this page. The Delhi RERA portal did not respond on 3 December 2026. Read the rule on the portal.',
   },
 ];
 

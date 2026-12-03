@@ -90,7 +90,7 @@ document on 3 December 2026.
 | Telangana | Rule 15: highest MCLR of SBI + 2% | Rule 16: 90 days from due | G.O.Ms.No.202, 31 Jul 2017 |
 | Haryana | Rule 15: SBI highest MCLR +2% | Rule 16(1): 90 days **from the Authority's order** | Haryana Gazette, 12 Sep 2019 |
 | West Bengal | Rule 17: SBI **prime lending rate** + 2% | Rule 18: 45 days from due | Kolkata Gazette, 27 Jul 2021 |
-| Uttar Pradesh | **Not stated** — see below | Rule 16: 45 days from due | Notification 1438, 27 Oct 2016 |
+| Uttar Pradesh | **Not stated in the rules** — see below | Rule 16: 45 days from due | Notification 1438, 27 Oct 2016 |
 | Karnataka | **Not verified** | **Not verified** | K-RERA portal PDF |
 | Delhi | **Not verified** | **Not verified** | Delhi RERA portal |
 
@@ -106,24 +106,51 @@ Three findings worth carrying into legal review:
    `up-rera.in/pdf/rera.pdf` (page 12), the text printed under the Rule 15 heading
    "Rate of interest payable by the promoter and the allottee" repeats the
    preceding rule about website back-ups verbatim, so that document prescribes no
-   rate. This was confirmed by extracting the page's text with coordinates, not
-   inferred from a layout glitch: the body text sits in the rule column at the
-   Rule 15 position. Rule 16's forty-five day refund window is stated normally.
-   Confirm the operative UP rate with UP-RERA or the Hindi notification before
-   this page goes live.
+   rate. This was confirmed by extracting the page's text with per-item
+   coordinates, not inferred from a layout glitch: the body text sits in the rule
+   column at the Rule 15 position. Rule 16's forty-five day refund window is
+   stated normally.
 
-**Karnataka and Delhi are deliberately blank.** The K-RERA English rules PDF
-exceeded the size our retrieval could fetch, and the Kannada copy is the
-authoritative-language text, which does not extract. The Delhi RERA portal did not
-respond at all on 3 December 2026. Both rows say so on the page rather than
-repeating a secondary source.
+   UP's separate model agreement does name a rate. The UP Real Estate
+   (Regulation and Development) (Agreement for Sale/Lease) Rules, 2018
+   (`up-rera.in/pdf/UPRERA_ATS_2018.pdf`, notification dated 17 August 2018),
+   clause 9.2, requires refund on termination with "interest at the rate equal to
+   MCLR (Marginal Cost of Lending Rate) on home loan of State Bank of India +1%
+   unless provided otherwise under the Rules" within forty-five days, and for an
+   allottee who does not withdraw defers to "the rate prescribed in the Rules",
+   payable within forty-five days of becoming due. Note the **+1%**, against +2%
+   in the four verified MCLR states — and note that the clause defers back to the
+   Rules, which is where the gap is.
 
-That caution earned its keep: widely republished summaries state the Tamil Nadu
+   **This paragraph is a developer publicly identifying a defect in its
+   regulator's published document.** It is accurate and anyone can check it, but
+   whether Godrej wants to say it is a legal and relations question, not a
+   drafting one. A neutral alternative is to drop the diagnosis and say only that
+   the rate prescribed for Uttar Pradesh should be confirmed with UP-RERA.
+
+4. **Telangana may have moved.** G.O.Ms.No.60 of 2025, dated 4 March 2025, is
+   listed on the TGRERA rules page but is published as a scanned image with no
+   extractable text, so whether it touches rules 15 or 16 is unconfirmed. The page
+   says so.
+
+5. **Haryana sets a payment rhythm, not just a deadline.** Rule 16(2) provides
+   that for an allottee who stays in the project, arrears of delay interest
+   accrued at the date of the Authority's order are payable within ninety days of
+   the order, and ongoing monthly delay interest is payable before the tenth day
+   of the following month.
+
+**Karnataka and Delhi are deliberately blank.** The K-RERA English rules PDF was
+not retrieved in this session, and the Kannada copy on the portal is the
+authoritative-language text, which does not yield extractable English. The Delhi
+RERA portal did not respond at all on 3 December 2026. Both rows say so on the
+page and link to the regulator rather than repeating a secondary source.
+
+That caution earned its keep: at least one published summary states the Tamil Nadu
 rate as the *prime lending rate* plus two per cent, and the gazette text shows it
 is the *Marginal Cost of Lending Rate* plus two per cent. Secondary sources are not
-good enough for this table. **Resolving Karnataka needs one authorised download of
-`https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf`**;
-Delhi needs the portal to come back up.
+good enough for this table. **Resolving Karnataka needs
+`https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf`
+downloaded into the project folder**; Delhi needs the portal to come back up.
 
 The release gate enforces the discipline: a row marked verified must carry a rule
 number, quoted rule text, a quoted refund timeline and a source URL ending in
@@ -203,9 +230,10 @@ it. Valid FAQ schema does not guarantee FAQ rich results or AI citations.
 3. Should the page name project-specific grievance addresses, or keep routing
    through a single brand address? `docs/sourced-facts.md` records three
    project-specific grievance emails observed live; none is used on the page.
-4. Should the state table be expanded beyond Maharashtra with each state's own
-   prescribed rate? That is accurate and more useful, but multiplies the
-   verification burden and the refresh cadence.
+4. The state table covers the eight states behind the projects listed on the 1%
+   Plan page. Godrej builds elsewhere — the Diwali handoff lists an Ahmedabad
+   project — so decide whether to extend the table to every state Godrej operates
+   in, and who owns re-checking it when a state amends its rules.
 5. Is there an approved brand photograph or illustration for the hero? The page
    currently uses type and the GPL wordmark only.
 

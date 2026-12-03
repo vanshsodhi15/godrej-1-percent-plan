@@ -116,9 +116,12 @@ and rebuild.
 ## What this is
 
 A standalone static page restating a buyer's rights when possession is delayed,
-built from the Real Estate (Regulation and Development) Act, 2016, the
-Maharashtra RERA Rules 2017 and the MahaRERA model Agreement for Sale. Sources
-are listed on the page itself.
+built from the Real Estate (Regulation and Development) Act, 2016 and the
+MahaRERA model Agreement for Sale, plus a per-state table of the prescribed
+interest rate and refund deadline drawn from each state's own RERA rules
+(Maharashtra, Tamil Nadu, Telangana, Haryana, West Bengal verified; Uttar
+Pradesh, Karnataka and Delhi shown as unverified, with the reason). Every
+source is listed on the page itself with the date it was read.
 
 It has **not** been reviewed by Godrej Properties' legal team.
 
@@ -161,7 +164,10 @@ robots tags so the page emits exactly one of each.
 - [ ] Confirm \`${ROUTE}\` is the approved final URL, and whether a
       \`/transparency\` hub will exist (it currently 404s, so the page's
       breadcrumb deliberately goes Home → this page)
-- [ ] Re-verify each cited source URL and its "checked" date
+- [ ] Re-verify each cited source URL and its "read on" date
+- [ ] Resolve the three unverified state rows, or confirm they ship as unverified
+- [ ] Legal sign-off specifically on the Uttar Pradesh note, which states that the
+      English rules text published by UP-RERA prescribes no rate
 - [ ] Confirm the grievance routing described in "How to raise a delay claim"
 - [ ] Flip \`PUBLICATION.status\` to \`approved\`, record approver and date, rebuild
 - [ ] Add the canonical to the sitemap with a truthful lastmod
