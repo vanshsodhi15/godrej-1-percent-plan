@@ -155,6 +155,7 @@ function loadStateRules() {
     cities: field(c, 'cities'),
     portal: field(c, 'portal'),
     verified: /\bverified:\s*true\b/.test(c),
+    rateNotPrescribed: /\brateNotPrescribed:\s*true\b/.test(c),
     rateRule: field(c, 'rateRule'),
     rate: field(c, 'rate'),
     refundRule: field(c, 'refundRule'),
@@ -178,11 +179,22 @@ for (const r of states) {
   if (!/^https:\/\//.test(r.portal || '')) fail(`${r.state}: portal is not an https URL`);
   if (!/^https:\/\//.test(r.sourceUrl || '')) fail(`${r.state}: sourceUrl is not an https URL`);
   if (!r.sourceLabel) fail(`${r.state}: no sourceLabel`);
+  if (r.verified && r.rateNotPrescribed) {
+    fail(`${r.state}: cannot be both verified and marked as prescribing no rate`);
+  }
   if (r.verified) {
     if (!r.rateRule || !r.rate) fail(`${r.state}: marked verified but states no rate rule or rate`);
     if (!r.refundRule || !r.refund) fail(`${r.state}: marked verified but states no refund timeline`);
     if (!/\.pdf$/i.test(r.sourceUrl || '')) {
       fail(`${r.state}: verified rows must cite the rules document itself, not a portal homepage`);
+    }
+  } else if (r.rateNotPrescribed) {
+    // A rate that is verifiably absent is a finding, not a gap: it needs the
+    // document it was read in, and a note saying what the text says instead.
+    if (r.rate) fail(`${r.state}: marked as prescribing no rate, yet states one`);
+    if (!r.note) fail(`${r.state}: marked as prescribing no rate, so it must carry a note`);
+    if (!/\.pdf$/i.test(r.sourceUrl || '')) {
+      fail(`${r.state}: a finding that no rate is prescribed must cite the document it was read in`);
     }
   } else {
     if (r.rate) fail(`${r.state}: not verified, so it must not state a rate`);
@@ -364,6 +376,11 @@ for (const [label, file] of [
     }
   }
 
+  // --- a verifiably absent rate must not read like an unread one ---
+  if (states.some((r) => r.rateNotPrescribed) && !flat.includes('Not stated in these rules')) {
+    fail(`${label}: a state prescribing no rate is not distinguished from one not yet read`);
+  }
+
   // --- claims that must not appear without GPL legal approval ---
   const forbidden = [
     'guaranteed possession',
@@ -450,8 +467,11 @@ if (failures.length > 0) {
 }
 
 const verifiedCount = states.filter((r) => r.verified).length;
+const noRateCount = states.filter((r) => r.rateNotPrescribed).length;
+const unreadCount = states.length - verifiedCount - noRateCount;
 console.log(
   `Transparency page validation passed: canonical, single H1, draft noindex, @graph references, ` +
-    `${faqs.length} FAQs matched to visible HTML, ${verifiedCount}/${states.length} state rules sourced to a rules PDF, ` +
+    `${faqs.length} FAQs matched to visible HTML, ${verifiedCount}/${states.length} state rules sourced to a rules PDF ` +
+    `(${noRateCount} prescribing no rate, ${unreadCount} not read), ` +
     `no em dashes outside the verbatim quotes, and a JS-free package.`,
 );

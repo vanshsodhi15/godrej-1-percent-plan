@@ -81,7 +81,7 @@ collapse these back together in editing.
 The page carries a per-state table of the prescribed interest rate and refund
 deadline, covering the eight states where Godrej Properties projects on the 1%
 Plan page are registered. Each entry was extracted from that state's own rules
-document on 3 December 2026.
+document on 3 December 2026, and the Delhi row on 4 December 2026.
 
 | State | Rate | Refund deadline | Source |
 | --- | --- | --- | --- |
@@ -91,10 +91,10 @@ document on 3 December 2026.
 | Haryana | Rule 15: SBI highest MCLR +2% | Rule 16(1): 90 days **from the Authority's order** | Haryana Gazette, 12 Sep 2019 |
 | West Bengal | Rule 17: SBI **prime lending rate** + 2% | Rule 18: 45 days from due | Kolkata Gazette, 27 Jul 2021 |
 | Uttar Pradesh | **Not stated in the rules** — see below | Rule 16: 45 days from due | Notification 1438, 27 Oct 2016 |
-| Karnataka | **Not verified** | **Not verified** | K-RERA portal PDF |
-| Delhi | **Not verified** | **Not verified** | Delhi RERA portal |
+| Karnataka | **Not read** | **Not read** | K-RERA portal PDF, see below |
+| Delhi | Rule 15: SBI highest **Marginal Cost of Funds based** Lending Rate + 2% | Rule 16: 45 days from due | G.S.R. 1085(E), 24 Nov 2016 |
 
-Three findings worth carrying into legal review:
+Findings worth carrying into legal review:
 
 1. **West Bengal is a genuine outlier.** Its Rule 17 uses the State Bank of India
    *prime lending rate* plus two per cent, not the Marginal Cost of Lending Rate
@@ -139,23 +139,53 @@ Three findings worth carrying into legal review:
    the order, and ongoing monthly delay interest is payable before the tenth day
    of the following month.
 
-**Karnataka and Delhi are deliberately blank.** The K-RERA English rules PDF was
-not retrieved in this session, and the Kannada copy on the portal is the
-authoritative-language text, which does not yield extractable English. The Delhi
-RERA portal did not respond at all on 3 December 2026. Both rows say so on the
-page and link to the regulator rather than repeating a secondary source.
+**Delhi is now verified, from the Centre's own gazette.** Delhi's rules are made
+by the Central Government, not by a state government, and the Delhi RERA portal
+never answered. The text came instead from the Ministry of Housing and Urban
+Affairs RERA portal, which hosts the gazette notification at
+`rera.mohua.gov.in/images/rules-under-rera-pdf/Delhi RERA Rules.pdf`: G.S.R.
+1085(E) of 24 November 2016, rules 15 and 16. Two points for review. Rule 15 names
+the benchmark as the "Marginal Cost of **Funds** based Lending Rate", where the
+other verified states say "Marginal Cost of Lending Rate", and it adds a proviso
+naming a replacement benchmark if the State Bank of India stops using that one,
+which the page now quotes. The Amendment Rules of 1 July 2026 (G.S.R. 553(E)) were
+read in full: they omit one row from the penalty table in rule 32 and leave rules
+15 and 16 untouched. The same gazette also prescribes Delhi's own Agreement for
+Sale (G.S.R. 1086(E)), which this page does not yet use.
+
+**Karnataka is the one row still blank.** The only English rules PDF on the K-RERA
+portal is 10 MB or larger, above what the fetch path in this session can retrieve,
+and the Kannada copy is the authoritative-language text, which does not yield
+extractable English. The Karnataka Department of Parliamentary Affairs and
+Legislation publishes a clean English copy together with four amendment
+notifications, but that site's TLS chain is incomplete, so the fetch path rejects
+it; a browser opens it without complaint. The row therefore stays unread and links
+to the regulator.
+
+What the row does carry is the Department of Housing's own published FAQ on these
+rules, quoted in the note: "The rate of interest payable by the promoter to the
+allottee or by the allottee to the promoter, as the case may be, shall be the State
+Bank of India highest marginal cost of lending rate plus two percent." That is
+labelled as guidance rather than as the rule, because the FAQ carries its own
+disclaimer that it is for general information and is not a legal interpretation, it
+gives no rule number, and it says nothing about the refund deadline.
 
 That caution earned its keep: at least one published summary states the Tamil Nadu
 rate as the *prime lending rate* plus two per cent, and the gazette text shows it
 is the *Marginal Cost of Lending Rate* plus two per cent. Secondary sources are not
-good enough for this table. **Resolving Karnataka needs
-`https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf`
-downloaded into the project folder**; Delhi needs the portal to come back up.
+good enough for this table. **Resolving Karnataka needs these five files from
+`dpal.karnataka.gov.in` downloaded by hand**, into an empty folder outside this
+repository: the Karnataka Rules, 2017 (Eng), and the First Amendment Rules 2020,
+the Amendment Rules 2021 and the two Amendment Rules 2022, so that the rate can be
+read and then checked against every amendment.
 
 The release gate enforces the discipline: a row marked verified must carry a rule
 number, quoted rule text, a quoted refund timeline and a source URL ending in
 `.pdf`, and its text must appear in the rendered HTML. A row not marked verified
-must not state a rate and must carry a note explaining why.
+must not state a rate and must carry a note explaining why. A row marked
+`rateNotPrescribed`, which is Uttar Pradesh, must also cite the document the
+finding was read in, and the gate checks that the page renders it as "Not stated in
+these rules" rather than as a row nobody has read yet.
 
 ## Deliberate omissions
 

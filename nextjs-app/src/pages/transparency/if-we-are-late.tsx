@@ -224,8 +224,8 @@ export default function IfWeAreLate() {
           <p>
             <strong>The Act does not fix one national rate.</strong> It repeatedly says &ldquo;such
             rate as may be prescribed&rdquo;, and the prescribing is done by the RERA rules of the
-            state where the project is registered. The differences are real: four of the five
-            states verified below use the State Bank of India&rsquo;s Marginal Cost of Lending Rate
+            state where the project is registered. The differences are real: five of the six states
+            verified below tie the rate to a State Bank of India marginal-cost lending benchmark
             plus two per cent, while West Bengal uses the prime lending rate instead, and the
             deadline for actually paying a refund ranges from thirty days to ninety.
           </p>
@@ -269,7 +269,11 @@ export default function IfWeAreLate() {
                           <strong>{r.rateRule}:</strong> {r.rate}
                         </>
                       ) : (
-                        <em>Not verified here. See the note below.</em>
+                        <em>
+                          {r.rateNotPrescribed
+                            ? 'Not stated in these rules. See the note below.'
+                            : 'Not verified here. See the note below.'}
+                        </em>
                       )}
                     </td>
                     <td>
@@ -319,11 +323,13 @@ export default function IfWeAreLate() {
           </ul>
 
           <div className="disclaimer" style={{ marginTop: '1.5rem' }}>
-            Three rate cells are marked unverified on purpose. Where the official rules text could
-            not be read on 3 December 2026, this page leaves the rate blank rather than repeating a
-            second-hand figure. That caution is not theoretical: at least one published summary
-            gives Tamil Nadu&rsquo;s benchmark as the prime lending rate, and the gazette text
-            settles it the other way.
+Karnataka&rsquo;s two cells are blank on purpose. Its rules document could not be read
+            for this page, so the cells stay empty rather than carry a second-hand figure. That
+            caution is not theoretical: at least one published summary gives Tamil
+            Nadu&rsquo;s benchmark as the prime lending rate, and the gazette text settles it the
+            other way. Uttar Pradesh is a different case. There the rules document was read, and
+            the text printed under the rate heading is not a rate at all, which is a finding rather
+            than a gap.
           </div>
 
           <div className="grid-container" style={{ marginTop: '2rem' }}>
@@ -340,9 +346,9 @@ export default function IfWeAreLate() {
               <h3>The benchmark moves</h3>
               <p>
                 MCLR and prime lending rate are published by the State Bank of India and change over
-                time, so the figure applied to a claim depends on the date. Several state rules add
-                that if the MCLR falls out of use it is replaced by whatever benchmark the State
-                Bank of India then sets for lending to the general public.
+                time, so the figure applied to a claim depends on the date. Some rules say what
+                happens if the benchmark itself goes away. Delhi&rsquo;s rule 15 carries this
+                proviso: &ldquo;{QUOTES.dl_rule15_proviso}&rdquo;
               </p>
             </div>
           </div>

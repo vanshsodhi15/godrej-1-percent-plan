@@ -52,6 +52,14 @@ export const SOURCES: SourceRef[] = [
       'Maharashtra Government Gazette, April 2017. Rules 18 and 19 are quoted on this page. These are Maharashtra rules; other states prescribe their own. Read 3 December 2026, together with the Amendment Rules notified on 6 June 2019, which amend other provisions and leave rules 18 and 19 unchanged. Amendments after June 2019 were not checked.',
   },
   {
+    id: 'dl-rules',
+    label:
+      'National Capital Territory of Delhi Real Estate (Regulation and Development) (General) Rules, 2016',
+    url: 'https://rera.mohua.gov.in/images/rules-under-rera-pdf/Delhi%20RERA%20Rules.pdf',
+    note:
+      'Gazette of India Extraordinary, G.S.R. 1085(E), dated 24 November 2016, as hosted by the Ministry of Housing and Urban Affairs. Rules 15 and 16 are quoted on this page. Read 4 December 2026, together with the Amendment Rules of 1 July 2026 (G.S.R. 553(E)), which leave both rules unchanged.',
+  },
+  {
     id: 'afs',
     label: "MahaRERA Model Form of Agreement for Sale (Annexure 'A', see rule 10(1))",
     url: 'https://maharera.maharashtra.gov.in/sites/default/files/inline-files/afs.pdf',
@@ -84,6 +92,11 @@ export interface StateRule {
   rate: string | null;
   refundRule: string | null;
   refund: string | null;
+  /**
+   * True where the rules document was read and prescribes no rate at all. That
+   * is a finding, not a gap: no further reading will fill the cell.
+   */
+  rateNotPrescribed?: boolean;
   sourceLabel: string;
   sourceUrl: string;
   /** A second official document this row's note quotes from. */
@@ -171,6 +184,7 @@ export const STATE_RULES: StateRule[] = [
     cities: 'Noida',
     portal: 'https://www.up-rera.in',
     verified: false,
+    rateNotPrescribed: true,
     rateRule: 'Rule 15',
     rate: null,
     refundRule: 'Rule 16',
@@ -194,22 +208,28 @@ export const STATE_RULES: StateRule[] = [
     refund: null,
     sourceLabel: 'Karnataka Rules, 2017 (notified 10 July 2017)',
     sourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf',
+    extraSourceLabel:
+      'Department of Housing, Government of Karnataka, Frequently Asked Questions on the Karnataka Rules, 2017',
+    extraSourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/KARNATKA_FAQs.pdf',
     note:
-      'Not verified for this page. Read the rule in the Karnataka Rules, 2017 on the K-RERA portal, linked here.',
+      'The rules document itself has not been read for this page. The Department of Housing\u2019s published FAQ on these rules answers the question directly: \u201cThe rate of interest payable by the promoter to the allottee or by the allottee to the promoter, as the case may be, shall be the State Bank of India highest marginal cost of lending rate plus two percent.\u201d That is guidance, not the rule: the FAQ carries its own disclaimer that it is for general information and is not a legal interpretation, it gives no rule number, and it says nothing about the refund deadline. Read the rules document, or ask K-RERA, before relying on it.',
   },
   {
     state: 'Delhi',
     cities: 'Delhi',
     portal: 'https://rera.delhi.gov.in',
-    verified: false,
-    rateRule: null,
-    rate: null,
-    refundRule: null,
-    refund: null,
-    sourceLabel: 'NCT of Delhi Real Estate (Regulation and Development) (General) Rules, 2016',
-    sourceUrl: 'https://rera.delhi.gov.in',
+    verified: true,
+    rateRule: 'Rule 15',
+    rate: 'Highest Marginal Cost of Funds based Lending Rate of the State Bank of India plus two per cent',
+    refundRule: 'Rule 16',
+    refund: 'Forty-five days from the date the refund becomes due',
+    sourceLabel:
+      'NCT of Delhi General Rules, 2016 (G.S.R. 1085(E), 24 November 2016, Gazette of India Extraordinary)',
+    sourceUrl: 'https://rera.mohua.gov.in/images/rules-under-rera-pdf/Delhi%20RERA%20Rules.pdf',
+    extraSourceLabel: 'NCT of Delhi General Amendment Rules, 2026 (G.S.R. 553(E), 1 July 2026)',
+    extraSourceUrl: 'https://rera.mohua.gov.in/images/rules-under-rera-pdf/NCT%20of%20Delhi.pdf',
     note:
-      'Not verified for this page. The Delhi RERA portal did not respond on 3 December 2026. Read the rule on the portal.',
+      'These rules were made by the Central Government rather than by a state government. Rule 15 names the benchmark as the \u201cMarginal Cost of Funds based Lending Rate\u201d, where the other states verified here say \u201cMarginal Cost of Lending Rate\u201d, and it adds a proviso for a replacement benchmark if the State Bank of India stops using that one. The 2026 Amendment Rules were checked: they omit one row from the penalty table in rule 32 and leave rules 15 and 16 untouched.',
   },
 ];
 
@@ -308,6 +328,10 @@ export const QUOTES = {
     'Provided that the Promoter shall be entitled to reasonable extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which the Apartment is to be situated is delayed on account of - (i) war, civil commotion or act of God; (ii) any notice, order, rule, notification of the Government and/or other public or competent authority/court.',
   afs_7_1:
     'The Promoter, upon obtaining the occupancy certificate from the competent authority and the payment made by the Allottee as per the agreement shall offer in writing the possession of the [Apartment/Plot], to the Allottee in terms of this Agreement to be taken within 3 (three) months from the date of issue of such notice',
+
+  // --- Delhi's General Rules, G.S.R. 1085(E), 24 November 2016 ---
+  dl_rule15_proviso:
+    'Provided that in case the State Bank of India Marginal Cost of Funds based Lending Rate is not in use it would be replaced by such benchmark lending rates which the State Bank of India may fix from time to time for lending to the general public.',
 };
 
 /** From docs/sourced-facts.md, read off the live godrejproperties.com pages. */
