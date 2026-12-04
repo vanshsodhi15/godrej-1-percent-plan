@@ -56,7 +56,7 @@ export const SOURCES: SourceRef[] = [
     label: "MahaRERA Model Form of Agreement for Sale (Annexure 'A', see rule 10(1))",
     url: 'https://maharera.maharashtra.gov.in/sites/default/files/inline-files/afs.pdf',
     note:
-      'Clauses 4.1, 6, 7.1, 7.2 and 7.3 are quoted or described on this page. The explanatory note states that clauses which are mandatory under the Act must be retained in every agreement, and that the form may be adapted case by case \u2014 so your executed agreement governs. Read 3 December 2026.',
+      'Clauses 4.1, 6, 7.1, 7.2 and 7.3 are quoted or described on this page. The explanatory note states that clauses which are mandatory under the Act must be retained in every agreement, and that the form may be adapted case by case, so your executed agreement governs. Read 3 December 2026.',
   },
 ];
 
@@ -310,7 +310,7 @@ export const QUOTES = {
     'The Promoter, upon obtaining the occupancy certificate from the competent authority and the payment made by the Allottee as per the agreement shall offer in writing the possession of the [Apartment/Plot], to the Allottee in terms of this Agreement to be taken within 3 (three) months from the date of issue of such notice',
 };
 
-/** From docs/sourced-facts.md — read off the live godrejproperties.com pages. */
+/** From docs/sourced-facts.md, read off the live godrejproperties.com pages. */
 export const PUBLISHER = {
   legalName: 'Godrej Properties Limited',
   cin: 'L74120MH1985PLC035308',

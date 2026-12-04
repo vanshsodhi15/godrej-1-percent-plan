@@ -16,7 +16,7 @@ const TITLE = 'If we are late: your rights when possession is delayed';
 const DESC =
   'What a buyer is owed when a Godrej Properties home is handed over late: the two options under Section 18 of RERA, the prescribed interest rate, refund timelines, and how to raise a claim.';
 
-/** Safe JSON for a <script> block — escapes the sequences that could close it. */
+/** Safe JSON for a <script> block. Escapes the sequences that could close it. */
 function ld(obj: unknown): string {
   return JSON.stringify(obj)
     .replace(/</g, '\\u003c')
@@ -122,7 +122,7 @@ export default function IfWeAreLate() {
             maxWidth: 'var(--content-max)',
           }}
         >
-          <strong>Editorial review draft — not approved for publication.</strong> This page is
+          <strong>Editorial review draft. Not approved for publication.</strong> This page is
           marked <code>noindex, nofollow</code>. The legal restatements below are drawn from the
           primary sources listed at the foot of the page and have not yet been reviewed by Godrej
           Properties&rsquo; legal team. Drafted {PUBLICATION.draftedOn}.
@@ -174,8 +174,8 @@ export default function IfWeAreLate() {
           <p style={{ marginTop: '1rem' }}>
             A brochure, a launch advertisement, a sales conversation, a construction-progress
             estimate or a customer-portal tracker is not that date. Neither is the registered
-            completion date on the RERA portal, although the two should agree &mdash; if they do not,
-            that gap is itself worth raising before you sign.
+            completion date on the RERA portal, although the two should agree. If they do not, that gap
+            is itself worth raising before you sign.
           </p>
         </div>
       </section>
@@ -190,7 +190,7 @@ export default function IfWeAreLate() {
 
           <div className="grid-container" style={{ marginTop: '2rem' }}>
             <div className="card card-accent">
-              <h3>Option 1 &mdash; Withdraw</h3>
+              <h3>Option 1: Withdraw</h3>
               <p>
                 The promoter is &ldquo;liable on demand&rdquo; to return the amount received for
                 that apartment &ldquo;with interest at such rate as may be prescribed in this behalf
@@ -198,7 +198,7 @@ export default function IfWeAreLate() {
               </p>
             </div>
             <div className="card card-accent">
-              <h3>Option 2 &mdash; Stay and claim interest</h3>
+              <h3>Option 2: Stay and claim interest</h3>
               <p>
                 The proviso to Section 18(1): &ldquo;{QUOTES.s18_1_proviso}&rdquo;
               </p>
@@ -269,7 +269,7 @@ export default function IfWeAreLate() {
                           <strong>{r.rateRule}:</strong> {r.rate}
                         </>
                       ) : (
-                        <em>Not verified here &mdash; see the note below</em>
+                        <em>Not verified here. See the note below.</em>
                       )}
                     </td>
                     <td>
@@ -295,7 +295,7 @@ export default function IfWeAreLate() {
           <ul style={{ marginTop: '1rem', paddingLeft: '1.25rem', lineHeight: 1.8 }}>
             {STATE_RULES.map((r) => (
               <li key={r.state} style={{ marginBottom: '0.9rem' }}>
-                <strong>{r.state}</strong> &mdash;{' '}
+                <strong>{r.state}:</strong>{' '}
                 <a href={r.sourceUrl} rel="nofollow noopener" target="_blank">
                   {r.sourceLabel}
                 </a>
@@ -349,8 +349,8 @@ export default function IfWeAreLate() {
 
           <p style={{ marginTop: '1.5rem' }}>
             For the withdraw-and-refund route, the explanation to Section 2(za) sets the accrual
-            window: &ldquo;{QUOTES.s2za_refund_window}&rdquo; &mdash; so it runs from payment, not
-            from the date you complain. If you stay in the project, the proviso to Section 18(1)
+            window: &ldquo;{QUOTES.s2za_refund_window}&rdquo; So it runs from payment, not from the date
+            you complain. If you stay in the project, the proviso to Section 18(1)
             runs interest for every month of delay until possession is handed over.
           </p>
         </div>
@@ -368,7 +368,7 @@ export default function IfWeAreLate() {
           </p>
 
           <h3 style={{ marginTop: '2rem', fontSize: '1.25rem' }}>
-            Extending the registration &mdash; Section 6
+            Extending the registration under Section 6
           </h3>
           <p style={{ marginTop: '0.75rem' }}>
             The main limb: &ldquo;{QUOTES.s6_main}&rdquo;. Section 6 defines that term narrowly:
@@ -386,18 +386,18 @@ export default function IfWeAreLate() {
           </p>
 
           <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>
-            Extending the contractual date &mdash; model agreement clause 6 (Maharashtra)
+            Extending the contractual date under model agreement clause 6 (Maharashtra)
           </h3>
           <p style={{ marginTop: '0.75rem' }}>
-            The contract has its own, narrower carve-out. In the MahaRERA model form &mdash;
-            Maharashtra&rsquo;s prescribed agreement, quoted here because it is the one published
-            as a model; other states prescribe their own, and your executed agreement governs
-            &mdash; clause 6 reads: &ldquo;{QUOTES.afs_6_extension}&rdquo;
+            The contract has its own, narrower carve-out. Clause 6 of the MahaRERA model form reads:
+            &ldquo;{QUOTES.afs_6_extension}&rdquo; That form is Maharashtra&rsquo;s prescribed
+            agreement, quoted here because it is the one published as a model. Other states
+            prescribe their own, and your executed agreement governs.
           </p>
           <p style={{ marginTop: '1rem' }}>
             Whether a particular cause fits either list, and what counts as a reasonable extension,
-            is a question for the Authority or the adjudicating officer on the facts &mdash; not
-            something either side settles by asserting it.
+            is a question for the Authority or the adjudicating officer on the facts, not something
+            either side settles by asserting it.
           </p>
 
           <h3 style={{ marginTop: '2.5rem', fontSize: '1.25rem' }}>
@@ -409,8 +409,8 @@ export default function IfWeAreLate() {
           </p>
           <p style={{ marginTop: '1rem' }}>
             The period you then have to take possession is stated inconsistently in the model form
-            itself &mdash; clause 7.1 says possession is &ldquo;to be taken within 3 (three) months
-            from the date of issue of such notice&rdquo;, while clause 7.2 says &ldquo;
+            itself. Clause 7.1 says possession is &ldquo;to be taken within 3 (three) months from the
+            date of issue of such notice&rdquo;, while clause 7.2 says &ldquo;
             {QUOTES.afs_7_2}&rdquo;. Go by the period written into your own executed agreement.
             Under clause 7.3, an allottee who does not take possession in time stays liable for
             maintenance charges.
@@ -436,7 +436,7 @@ export default function IfWeAreLate() {
           </p>
           <p style={{ marginTop: '1.5rem', fontSize: '0.875rem', color: 'var(--color-muted)' }}>
             Each state&rsquo;s regulator is linked in the table above. Linking to a regulator is not
-            evidence of any particular approval &mdash; look up your own project&rsquo;s record.
+            evidence of any particular approval, so look up your own project&rsquo;s record.
           </p>
         </div>
       </section>

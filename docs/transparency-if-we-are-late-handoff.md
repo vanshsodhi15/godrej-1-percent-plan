@@ -215,6 +215,17 @@ usable social image anyway. `SEO.tsx` now omits the tag when `ogImage` is `''`,
 and the gate fails if an `og:image` appears that is empty or not a raster file.
 Supply an approved 1200x630 image during review.
 
+**House style: no em dashes.** The page uses none. They read as machine-written,
+and the dash was doing work that a full stop, a colon or a comma does more plainly,
+so every one was rewritten rather than swapped for a substitute character. The one
+exemption is a verbatim quote: Section 18(1) of the Act itself reads "apartment,
+plot or building,—", and a quote is quoted as written. The gate enforces this. It
+strips the inlined CSS, the scripts and the tags, removes every string in the
+`QUOTES` module from what is left, and fails if an em dash survives anywhere in the
+remaining prose, in either the exported or the packaged HTML. Both directions were
+tested: injecting a dash into a sentence fails the build, and a verbatim quote
+carrying one still passes.
+
 **Schema.** One `@graph` block with `Organization`, `WebSite`, `WebPage`,
 `FAQPage` and `BreadcrumbList`. The visible FAQs and the `FAQPage` entries are
 rendered from the same `FAQS` array, and the gate re-parses the built HTML to

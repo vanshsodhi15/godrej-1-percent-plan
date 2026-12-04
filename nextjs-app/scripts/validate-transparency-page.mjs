@@ -45,6 +45,26 @@ function loadFaqs() {
   return faqs;
 }
 
+/**
+ * The verbatim statute and model-agreement quotes. These are the only places an
+ * em dash may legitimately appear on the page: Section 18(1) of the Act itself
+ * reads "apartment, plot or building,\u2014", and a quote is quoted as written.
+ */
+function loadQuotes() {
+  const src = fs.readFileSync(
+    path.join(root, 'src', 'data', 'transparency-delay-content.ts'),
+    'utf8',
+  );
+  const block = src.match(/export const QUOTES = \{([\s\S]*?)\n\};/);
+  if (!block) throw new Error('Could not locate QUOTES in transparency-delay-content.ts');
+  const values = [];
+  for (const m of block[1].matchAll(/:\s*('(?:\\.|[^'\\])*')/g)) {
+    // eslint-disable-next-line no-eval
+    values.push(eval(m[1]));
+  }
+  return values;
+}
+
 /** Decode the entity set React emits, then flatten whitespace. */
 function norm(s) {
   if (s == null) return '';
@@ -62,6 +82,17 @@ function norm(s) {
     .trim();
 }
 
+
+/** Only what a reader sees: no scripts, no inlined CSS, no comments, no tags. */
+function visibleText(html) {
+  return norm(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' '),
+  );
+}
 
 /**
  * Parse STATE_RULES out of the content module by scanning balanced braces.
@@ -131,6 +162,7 @@ function loadStateRules() {
 
 const faqs = loadFaqs();
 const states = loadStateRules();
+const quotes = loadQuotes();
 if (states.length < 8) fail(`Parsed only ${states.length} state rows; expected at least 8`);
 
 // Data-integrity rules for the state table.
@@ -340,6 +372,25 @@ for (const [label, file] of [
     }
   }
 
+  // --- house style: no em dashes outside a verbatim quote ---
+  // They read as machine-written, and the brand voice does not use them. The
+  // verbatim statute quotes are exempt, because a quote is quoted as written.
+  if (/&mdash;|&#8212;|&#x2014;/i.test(html)) {
+    fail(`${label}: contains an em dash entity; rewrite the sentence instead`);
+  }
+  let residue = visibleText(html);
+  for (const q of quotes) {
+    const n = norm(q);
+    if (n) residue = residue.split(n).join(' ');
+  }
+  if (residue.includes('\u2014')) {
+    const i = residue.indexOf('\u2014');
+    fail(
+      `${label}: em dash in prose outside a verbatim quote, near ` +
+        `"...${residue.slice(Math.max(0, i - 60), i + 60)}..."`,
+    );
+  }
+
   // --- sources must be cited ---
   for (const must of [
     'Real Estate (Regulation and Development) Act, 2016',
@@ -389,5 +440,5 @@ const verifiedCount = states.filter((r) => r.verified).length;
 console.log(
   `Transparency page validation passed: canonical, single H1, draft noindex, @graph references, ` +
     `${faqs.length} FAQs matched to visible HTML, ${verifiedCount}/${states.length} state rules sourced to a rules PDF, ` +
-    `and a JS-free package.`,
+    `no em dashes outside the verbatim quotes, and a JS-free package.`,
 );
