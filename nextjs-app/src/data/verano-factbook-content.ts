@@ -442,6 +442,57 @@ export const DISTANCES: { place: string; distance: string; drive: string | null 
 /* Delivery record                                                            */
 /* ------------------------------------------------------------------------- */
 
+/**
+ * Every Godrej Properties residential project listed for Gurugram on
+ * godrejproperties.com, with the possession date that project page publishes.
+ * Read 4 December 2026 from the project pages themselves, which is the only
+ * source used: no portal, no broker, no listing site.
+ *
+ * Read what this is carefully, because it is easy to overclaim. A possession
+ * date in the past is the date Godrej PUBLISHED for that project, not a record
+ * that handover happened on it. Committed against actual is precisely the
+ * dataset the business has not yet supplied, and the page says so rather than
+ * letting a passed date imply a delivery it cannot evidence.
+ */
+export interface NcrProject {
+  name: string;
+  slug: string;
+  sector: string;
+  /** As published on that project's page. Null where the page shows none. */
+  possession: string | null;
+  /** Sort key, first of the month, so the table can order by date. */
+  possessionIso: string | null;
+}
+
+export const GURUGRAM_PROJECTS: NcrProject[] = [
+  { name: 'Godrej Summit', slug: 'godrej-summit', sector: 'Sector 104', possession: 'March 2019', possessionIso: '2019-03-01' },
+  { name: 'Godrej Aria', slug: 'godrej-aria', sector: 'Sector 79', possession: 'December 2022', possessionIso: '2022-12-01' },
+  { name: 'Godrej Oasis', slug: 'godrej-oasis', sector: 'Sector 88A', possession: 'December 2022', possessionIso: '2022-12-01' },
+  { name: 'Godrej Icon', slug: 'godrej-icon', sector: 'Sector 88A', possession: 'January 2023', possessionIso: '2023-01-01' },
+  { name: 'Godrej Air', slug: 'godrej-air', sector: 'Sector 85', possession: 'October 2024', possessionIso: '2024-10-01' },
+  { name: 'Godrej Meridien', slug: 'godrej-meridien', sector: 'Sector 106', possession: 'January 2025', possessionIso: '2025-01-01' },
+  { name: 'Godrej Nature Plus', slug: 'godrej-nature-plus', sector: 'Sector 33, Sohna', possession: 'January 2026', possessionIso: '2026-01-01' },
+  { name: 'Godrej Miraya', slug: 'godrej-miraya', sector: 'Sector 43', possession: 'May 2028', possessionIso: '2028-05-01' },
+  { name: 'Godrej Alira', slug: 'godrej-alira', sector: 'Sector 39', possession: 'January 2030', possessionIso: '2030-01-01' },
+  { name: 'Godrej 101', slug: 'godrej-101', sector: 'Sector 79', possession: 'September 2030', possessionIso: '2030-09-01' },
+  { name: 'Godrej Aristocrat', slug: 'godrej-aristocrat', sector: 'Sector 49', possession: 'December 2030', possessionIso: '2030-12-01' },
+  { name: 'Godrej Zenith', slug: 'godrej-zenith', sector: 'Sector 89', possession: 'December 2030', possessionIso: '2030-12-01' },
+  { name: 'Godrej Astra', slug: 'godrej-astra', sector: 'Sector 54', possession: 'January 2031', possessionIso: '2031-01-01' },
+  { name: 'Godrej Vrikshya', slug: 'godrej-vrikshya', sector: 'Sector 103', possession: 'June 2031', possessionIso: '2031-06-01' },
+  { name: 'Godrej Sora', slug: 'godrej-sora', sector: 'Sector 53', possession: 'September 2032', possessionIso: '2032-09-01' },
+  { name: 'Godrej Verano', slug: 'godrej-verano', sector: 'Sector 60 and 63A', possession: '31 August 2033', possessionIso: '2033-08-31' },
+  { name: 'Godrej Habitat', slug: 'godrej-habitat', sector: 'Sector 3', possession: null, possessionIso: null },
+  { name: 'Godrej Samaris', slug: 'godrej-samaris', sector: 'Sector 53', possession: null, possessionIso: null },
+];
+
+/** The page states its own scope rather than implying it covers all of NCR. */
+export const DELIVERY_SCOPE = {
+  city: 'Gurugram',
+  asAt: '2026-12-04',
+  note:
+    'This record covers the Gurugram projects listed on godrejproperties.com. Godrej Properties also builds elsewhere in the National Capital Region, and those projects are not compiled here yet.',
+};
+
 /** The one handover figure the business supplied. It is company-wide, not NCR,
  *  and not per project, which is exactly the limitation the delivery-record
  *  page has to state rather than paper over. */
@@ -575,20 +626,24 @@ export const FACT_BOOK_FAQS: Faq[] = [
 
 export const DELIVERY_FAQS: Faq[] = [
   {
-    q: 'Has Godrej Properties actually handed over homes, and how many?',
-    a: 'Yes. The business reports more than 5,600 homes handed over across all Godrej Properties projects in the last three and a half financial years, including close to 1,600 in the first half of FY27. That figure is company-wide rather than Gurugram or NCR alone, and a project-by-project table for NCR has not yet been released.',
+    q: 'Has Godrej Properties actually handed over homes?',
+    a: 'Yes. The business reports more than 5,600 homes handed over across all Godrej Properties projects in the last three and a half financial years, including close to 1,600 in the first half of FY27. Separately, of the eighteen Gurugram projects listed on godrejproperties.com, seven carry a published possession date that has already passed, the earliest being Godrej Summit in Sector 104 at March 2019.',
   },
   {
-    q: 'What is the construction status of each Godrej Verano tower today?',
-    a: 'Not published. Construction was recorded as likely to start on 1 September 2026 in the RERA filing, and at the hearing of 3 August 2026 only boundary wall work was under way. A tower-by-tower status with a date has been requested from the Projects team and is not available on this page yet.',
+    q: 'Which Godrej projects in Gurugram are finished, and which are still being built?',
+    a: 'Seven of the eighteen Gurugram projects published on godrejproperties.com have a possession date in the past: Summit, Aria, Oasis, Icon, Air, Meridien and Nature Plus. Nine have possession dates still ahead, running from Godrej Miraya in May 2028 to Godrej Verano in August 2033. Two, Habitat and Samaris, publish no possession date on their project page. The full table is on this page.',
   },
   {
-    q: 'When is the occupancy certificate for Godrej Verano expected?',
-    a: 'No occupancy certificate date is published. The only dated indicators are the RERA completion date of 31 August 2033 and the payment plan, which places twenty per cent of the base price on application for the occupancy certificate. A stage-wise expected date has been requested from the Projects team.',
+    q: 'Did Godrej hand these projects over on the date it promised?',
+    a: 'This page does not claim that. The dates here are the possession dates Godrej Properties publishes for each project, not a record of the date each one was actually handed over. A committed-against-actual table, with occupancy certificate dates and the projects that ran late, is the dataset this page has asked the Projects team for and does not yet have. It will be added here when it is supplied, rather than estimated.',
   },
   {
-    q: 'What can a buyer do if possession of a Godrej home is delayed?',
-    a: 'Under section 18 of the Real Estate (Regulation and Development) Act, 2016, a buyer whose home is not handed over by the date in the agreement for sale can either withdraw and claim a refund with interest, or stay in the project and claim interest for every month of delay. Haryana prescribes the rate and the refund window in its own RERA rules. Godrej Properties sets out the general position, with the rules for each state, on its page about delayed possession.',
+    q: 'What is a buyer protected by if a Godrej project is late?',
+    a: 'Under section 18 of the Real Estate (Regulation and Development) Act, 2016, a buyer whose home is not handed over by the date in the agreement for sale can either withdraw and claim a refund with interest, or stay in the project and claim interest for every month of delay. Each state prescribes the rate and the refund window in its own rules, and Haryana is one of them. Godrej Properties sets out the position state by state on its page about delayed possession.',
+  },
+  {
+    q: 'Where can a buyer verify a Godrej project independently?',
+    a: 'Every registered project has a public record with its state regulator, which carries the promoter, the land area, the approvals, the unit schedule and the filed completion date. For Gurugram that is the Haryana Real Estate Regulatory Authority. Each project page on godrejproperties.com carries its own registration number in the disclaimer at the foot of the page.',
   },
 ];
 

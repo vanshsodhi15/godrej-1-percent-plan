@@ -286,6 +286,221 @@ if (fs.existsSync(PACKAGED)) {
   }
 }
 
+/* --- 10. fact book 02, the delivery record -------------------------------
+   The combat strategy asks for two pages because they answer two different
+   questions. This section checks the second page on its own terms, and then
+   checks that it has not quietly become a copy of the first. */
+
+const D_ROUTE = '/gurugram/residential/godrej-verano/delivery-record';
+const D_CANONICAL = `https://www.godrejproperties.com${D_ROUTE}`;
+const D_EXPORTED = path.join(root, 'out', 'gurugram', 'residential', 'godrej-verano', 'delivery-record.html');
+const D_PACKAGED = path.join(
+  PKG_DIR, 'site-root', 'gurugram', 'residential', 'godrej-verano', 'delivery-record', 'index.html',
+);
+
+/* The 18 Gurugram projects, held here rather than read back from the data
+   module, so that dropping one from the list fails the build. Read from
+   godrejproperties.com on 4 December 2026. */
+const GURUGRAM = [
+  'Godrej Summit', 'Godrej Aria', 'Godrej Oasis', 'Godrej Icon', 'Godrej Air',
+  'Godrej Meridien', 'Godrej Nature Plus', 'Godrej Miraya', 'Godrej Alira',
+  'Godrej 101', 'Godrej Aristocrat', 'Godrej Zenith', 'Godrej Astra',
+  'Godrej Vrikshya', 'Godrej Sora', 'Godrej Verano', 'Godrej Habitat',
+  'Godrej Samaris',
+];
+
+if (!fs.existsSync(D_EXPORTED)) {
+  fail(`the delivery record was not exported to ${path.relative(root, D_EXPORTED)}`);
+} else {
+  const dHtml = fs.readFileSync(D_EXPORTED, 'utf8');
+  const dText = visible(dHtml);
+
+  const dCanon = [...dHtml.matchAll(/rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
+  if (dCanon.length !== 1) fail(`delivery: expected one canonical, found ${dCanon.length}`);
+  if (dCanon[0] !== D_CANONICAL) fail(`delivery: canonical is ${dCanon[0]}, expected ${D_CANONICAL}`);
+
+  const dH1 = [...dHtml.matchAll(/<h1\b/g)].length;
+  if (dH1 !== 1) fail(`delivery: expected one h1, found ${dH1}`);
+
+  if (isDraft && !/name="robots" content="noindex, nofollow"/.test(dHtml)) {
+    fail('delivery: PUBLICATION.status is draft but the page does not emit noindex, nofollow');
+  }
+  if (!isDraft && /name="robots" content="noindex/.test(dHtml)) {
+    fail('delivery: PUBLICATION.status is approved but the page still emits noindex');
+  }
+
+  if (/&mdash;|&#8212;|&#x2014;/i.test(dHtml)) fail('delivery: contains an em dash entity');
+  if (dHtml.includes('—')) fail('delivery: contains an em dash character');
+
+  /* Every Gurugram project has to be on the page. A delivery record that
+     silently omits a project is the thing it is supposed to prevent. */
+  for (const name of GURUGRAM) {
+    if (!dText.includes(name)) fail(`delivery: ${name} is missing from the record`);
+  }
+
+  /* The honesty constraint. A published possession date in the past is not a
+     record that handover happened on it, and the page has to say so. */
+  if (!/not a record of the day it was actually\s+handed over|published possession dates, not recorded handover dates/i.test(dText)) {
+    fail('delivery: the page does not distinguish a published possession date from a recorded handover');
+  }
+  if (!/This page does not claim that/i.test(dText)) {
+    fail('delivery: the FAQ no longer states plainly that on-time handover is not claimed here');
+  }
+  for (const p of forbidden) {
+    if (dText.toLowerCase().includes(p.toLowerCase())) {
+      fail(`delivery: forbidden phrase "${p}" appears in the visible text`);
+    }
+  }
+  /* Claims the page is not entitled to make on the data it has. */
+  for (const re of [
+    /delivered (?:every|all) (?:project|home)/i,
+    /(?:always|never) (?:late|delayed|on time)/i,
+    /handed over on time/i,
+    /zero delays?/i,
+  ]) {
+    if (re.test(dText)) fail(`delivery: makes an unevidenced delivery claim matching ${re}`);
+  }
+
+  /* The gaps section is the page's credibility. It must still be there. */
+  if (!/What this page does not yet tell you/i.test(dText)) {
+    fail('delivery: the section listing what is still missing has been removed');
+  }
+
+  const dLd = [...dHtml.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((m) => m[1]);
+  if (dLd.length !== 1) fail(`delivery: expected one JSON-LD block, found ${dLd.length}`);
+  else {
+    let dGraph = null;
+    try {
+      dGraph = JSON.parse(dLd[0].replace(/\\u003c/g, '<').replace(/\\u003e/g, '>').replace(/\\u0026/g, '&'));
+    } catch (e) {
+      fail(`delivery: JSON-LD does not parse: ${e.message}`);
+    }
+    if (dGraph) {
+      const nodes = dGraph['@graph'] || [];
+      const types = nodes.map((n) => n['@type']);
+      for (const t of ['Organization', 'WebSite', 'WebPage', 'ItemList', 'FAQPage', 'BreadcrumbList']) {
+        if (!types.includes(t)) fail(`delivery: JSON-LD is missing a ${t} node`);
+      }
+      const ids = new Set(nodes.map((n) => n['@id']).filter(Boolean));
+      const refs = [...JSON.stringify(nodes).matchAll(/\{"@id":"([^"]+)"\}/g)].map((m) => m[1]);
+      for (const r of refs) {
+        if (r.includes('#') && !ids.has(r)) fail(`delivery: JSON-LD reference ${r} resolves to no node`);
+      }
+      const page = nodes.find((n) => n['@type'] === 'WebPage');
+      if (page?.url !== D_CANONICAL) fail('delivery: the WebPage node url disagrees with the canonical');
+
+      const list = nodes.find((n) => n['@type'] === 'ItemList');
+      if ((list?.itemListElement || []).length !== GURUGRAM.length) {
+        fail(`delivery: ItemList carries ${(list?.itemListElement || []).length} projects, expected ${GURUGRAM.length}`);
+      }
+      if (list?.numberOfItems !== GURUGRAM.length) {
+        fail(`delivery: ItemList numberOfItems is ${list?.numberOfItems}, expected ${GURUGRAM.length}`);
+      }
+
+      const dCrumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement || [];
+      if (dCrumbs.at(-1)?.item !== D_CANONICAL) fail('delivery: the last breadcrumb item is not this page');
+      dCrumbs.forEach((it, i) => {
+        if (it.position !== i + 1) fail(`delivery: breadcrumb position ${it.position} is out of sequence`);
+      });
+
+      const dFaq = nodes.find((n) => n['@type'] === 'FAQPage');
+      const dQs = dFaq?.mainEntity || [];
+      if (dQs.length < 4) fail(`delivery: only ${dQs.length} FAQs`);
+      for (const q of dQs) {
+        const question = visible(q.name);
+        const answer = visible(q.acceptedAnswer?.text || '');
+        if (!dText.includes(question)) fail(`delivery: FAQ question not in visible HTML: "${question.slice(0, 70)}"`);
+        if (!dText.includes(answer)) fail(`delivery: FAQ answer not in visible HTML: "${question.slice(0, 70)}"`);
+      }
+      const dDetails = [...dHtml.matchAll(/<details\b/g)].length;
+      if (dDetails !== dQs.length) fail(`delivery: ${dQs.length} FAQs in schema but ${dDetails} accordions`);
+    }
+  }
+
+  /* Links out, including the cross-reference the two pages owe each other. */
+  for (const [href, what] of [
+    [`https://www.godrejproperties.com${ROUTE}`, 'the fact book'],
+    ['https://www.godrejproperties.com/gurugram/residential/godrej-verano', 'the project page'],
+    ['https://www.godrejproperties.com/flats-in-golf-course-extension-road-gurugram', 'the corridor page'],
+    ['https://www.godrejproperties.com/transparency/if-we-are-late', 'the delayed-possession page'],
+  ]) {
+    if (!dHtml.includes(`href="${href}"`)) fail(`delivery: no link to ${what} (${href})`);
+  }
+  if (!html.includes(`href="${D_CANONICAL}"`)) {
+    fail(`fact book: no link to the delivery record (${D_CANONICAL}); the two pages must cross-reference`);
+  }
+
+  /* --- the no-overlap rule ---------------------------------------------
+     Two pages exist because they answer two questions. Shared chrome is
+     unavoidable: breadcrumbs, the draft banner, the footer, the registered
+     office. Shared substance is not. Measured as 8-word runs appearing in
+     both, against the shorter page. */
+  const shingles = (t, n = 8) => {
+    const w = t.split(/\s+/).filter(Boolean);
+    const out = new Set();
+    for (let i = 0; i + n <= w.length; i += 1) out.add(w.slice(i, i + n).join(' '));
+    return out;
+  };
+  const sa = shingles(text);
+  const sb = shingles(dText);
+  let shared = 0;
+  for (const sh of sb) if (sa.has(sh)) shared += 1;
+  const ratio = sb.size === 0 ? 1 : shared / sb.size;
+  if (ratio > 0.14) {
+    fail(
+      `delivery: ${(ratio * 100).toFixed(1)}% of its 8-word runs also appear on the fact book ` +
+        `(limit 14%); the two pages are converging`,
+    );
+  }
+
+  /* Verano's registered detail belongs to the fact book alone. */
+  const FACT_BOOK_ONLY = [
+    [FILING.projectSqm, 'the land area'],
+    [FILING.permissibleFar, 'the permissible FAR'],
+    [FILING.proposedFar, 'the proposed FAR'],
+    [FILING.dtcpLicence, 'the DTCP licence'],
+    [SUPPLIED.clubTotalSqft, 'the club area'],
+    ['39,065', 'the land area'],
+    [`${FILING.scheduleEntries} `, 'the unit schedule entry count'],
+  ];
+  for (const [needle, what] of FACT_BOOK_ONLY) {
+    if (dText.includes(String(needle))) {
+      fail(`delivery: repeats ${what} (${needle}), which belongs on the fact book only`);
+    }
+  }
+  if (/carpet area/i.test(dText)) fail('delivery: repeats the unit schedule, which belongs on the fact book');
+  if (/payment (?:plan|milestone)/i.test(dText)) fail('delivery: repeats the payment plan');
+
+  if (fs.existsSync(D_PACKAGED)) {
+    const dPkg = fs.readFileSync(D_PACKAGED, 'utf8');
+    if (/\/_next\//.test(dPkg)) fail('delivery packaged: still references /_next/ paths');
+    if (/<script[^>]*src=/.test(dPkg)) fail('delivery packaged: still loads a script');
+    if (/&mdash;|&#8212;|&#x2014;/i.test(dPkg) || dPkg.includes('—')) {
+      fail('delivery packaged: contains an em dash');
+    }
+    const SITE_ROOT = path.join(PKG_DIR, 'site-root');
+    const D_ASSET_PREFIX = `${D_ROUTE}/assets/`;
+    const RES = /<(?:link|img|script|source|iframe|video|audio|embed)\b[^>]*>/gi;
+    const dRefs = new Set();
+    for (const tag of dPkg.match(RES) || []) {
+      for (const m of tag.matchAll(/(?:href|src)="(\/[^"]*)"/g)) dRefs.add(m[1]);
+    }
+    for (const m of dPkg.matchAll(/url\((['"]?)(\/[^)'"]+)\1\)/g)) dRefs.add(m[2]);
+    for (const ref of dRefs) {
+      if (!ref.startsWith(D_ASSET_PREFIX)) {
+        fail(`delivery packaged: reference ${ref} points outside ${D_ASSET_PREFIX}`);
+        continue;
+      }
+      if (!fs.existsSync(path.join(SITE_ROOT, ref))) {
+        fail(`delivery packaged: asset reference ${ref} has no file in the package`);
+      }
+    }
+  } else {
+    fail(`delivery: the package is missing ${path.relative(root, D_PACKAGED)}`);
+  }
+}
+
 if (failures.length > 0) {
   console.error('Verano fact book validation failed:');
   for (const f of failures) console.error(`- ${f}`);
@@ -293,8 +508,10 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Verano fact book validation passed: canonical, single H1, draft noindex, ` +
+  `Verano pages validation passed. Fact book: canonical, single H1, draft noindex, ` +
     `${FILING.totalUnits} units and ${FILING.projectSqm} sq m reconciled against the HRERA filing, ` +
     `${forbidden.length} forbidden phrases absent, ${mustQualify.length} figures named only with a qualifier, ` +
-    `FAQ parity across 8 accordions, a resolved @graph, and no em dashes.`,
+    `FAQ parity, a resolved @graph, no em dashes. Delivery record: all ${GURUGRAM.length} Gurugram ` +
+    `projects present, published dates not passed off as handovers, no unevidenced delivery claim, ` +
+    `both pages cross-linked, and overlap inside the 14% chrome allowance.`,
 );

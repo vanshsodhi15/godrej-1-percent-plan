@@ -9,6 +9,7 @@ import {
   OPEN_ITEMS,
   CORRIDOR_PAGE,
   DELAY_RIGHTS_PAGE,
+  DELIVERY_RECORD,
   DESIGN_TEAM,
   DISTANCES,
   EXTERNAL_SERVICES,
@@ -348,15 +349,16 @@ export default function VeranoFactBook() {
           </p>
           <div className="card card-accent">
             <p style={{ margin: 0 }}>
-              <strong>If possession does slip.</strong> Section 18 of the Real Estate (Regulation and
-              Development) Act, 2016 gives a buyer two options: withdraw and claim a refund with
-              interest, or stay in the project and claim interest for every month of delay. Haryana
-              prescribes the rate and the refund window in its own rules. The general position, with
-              the rules for each state Godrej Properties builds in, is set out on{' '}
+              <strong>Two questions this page deliberately does not answer.</strong> Whether Godrej
+              Properties has handed over its other Gurugram projects on the dates it published, and
+              what a buyer is entitled to if possession does slip. Both are answered separately: the{' '}
+              <a href={DELIVERY_RECORD}>Gurugram delivery record</a> lists every Godrej project in
+              the city with the possession date published for it and says plainly which handover
+              data has not yet been released, and{' '}
               <a href={DELAY_RIGHTS_PAGE}>
                 what a buyer is entitled to when possession is delayed
-              </a>
-              .
+              </a>{' '}
+              sets out the statutory position state by state.
             </p>
           </div>
 
