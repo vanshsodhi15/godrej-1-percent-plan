@@ -52,6 +52,14 @@ export const SOURCES: SourceRef[] = [
       'Maharashtra Government Gazette, April 2017. Rules 18 and 19 are quoted on this page. These are Maharashtra rules; other states prescribe their own. Read 3 December 2026, together with the Amendment Rules notified on 6 June 2019, which amend other provisions and leave rules 18 and 19 unchanged. Amendments after June 2019 were not checked.',
   },
   {
+    id: 'ka-rules',
+    label: 'The Karnataka Real Estate (Regulation and Development) Rules, 2017',
+    url:
+      'http://dpal.karnataka.gov.in/storage/pdf-files/Kanunu%20padakosha%20PDF%20Files/The%20Karnataka%20Real%20Estate%20(Regulation%20and%20Development)%20Rules,%202017%20(Eng).pdf',
+    note:
+      'Karnataka Gazette Extraordinary, Part IVA, No. 662, 11 July 2017, carrying Notification No. DOH 109 KHB 2017 dated 10 July 2017. Rules 16 and 17 are quoted on this page. Read 4 December 2026 in the English copy published by the Karnataka Department of Parliamentary Affairs and Legislation, together with the amendment notifications of 2020, 2021 and 2022, none of which touches either rule.',
+  },
+  {
     id: 'dl-rules',
     label:
       'National Capital Territory of Delhi Real Estate (Regulation and Development) (General) Rules, 2016',
@@ -201,18 +209,19 @@ export const STATE_RULES: StateRule[] = [
     state: 'Karnataka',
     cities: 'Bengaluru',
     portal: 'https://rera.karnataka.gov.in',
-    verified: false,
-    rateRule: null,
-    rate: null,
-    refundRule: null,
-    refund: null,
-    sourceLabel: 'Karnataka Rules, 2017 (notified 10 July 2017)',
-    sourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf',
-    extraSourceLabel:
-      'Department of Housing, Government of Karnataka, Frequently Asked Questions on the Karnataka Rules, 2017',
-    extraSourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/KARNATKA_FAQs.pdf',
+    verified: true,
+    rateRule: 'Rule 16',
+    rate: 'Highest marginal cost of lending rate of the State Bank of India plus two percent',
+    refundRule: 'Rule 17',
+    refund: 'Sixty days from the date the refund becomes due',
+    sourceLabel:
+      'Karnataka Rules, 2017 (Karnataka Gazette Extraordinary Part IVA No. 662, 11 July 2017; Notification No. DOH 109 KHB 2017 dated 10 July 2017)',
+    sourceUrl:
+      'http://dpal.karnataka.gov.in/storage/pdf-files/Kanunu%20padakosha%20PDF%20Files/The%20Karnataka%20Real%20Estate%20(Regulation%20and%20Development)%20Rules,%202017%20(Eng).pdf',
+    extraSourceLabel: 'The same rules on the K-RERA portal',
+    extraSourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf',
     note:
-      'The rules document itself has not been read for this page. The Department of Housing\u2019s published FAQ on these rules answers the question directly: \u201cThe rate of interest payable by the promoter to the allottee or by the allottee to the promoter, as the case may be, shall be the State Bank of India highest marginal cost of lending rate plus two percent.\u201d That is guidance, not the rule: the FAQ carries its own disclaimer that it is for general information and is not a legal interpretation, it gives no rule number, and it says nothing about the refund deadline. Read the rules document, or ask K-RERA, before relying on it.',
+      'The text quoted is from the English copy published by the Karnataka Department of Parliamentary Affairs and Legislation, which is the gazette notification itself; the K-RERA portal hosts the same rules as a larger bilingual file. All four amendment notifications were read: the First Amendment Rules, 2020 insert rule 8A and Annexure A on the agreement for sale, the Amendment Rules, 2021 add a registration-fee exemption to rule 3, and the Amendment Rules, 2022 substitute a clause in rule 19 on the pay of Members. None of them touches rule 16 or rule 17.',
   },
   {
     state: 'Delhi',

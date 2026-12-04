@@ -224,7 +224,7 @@ export default function IfWeAreLate() {
           <p>
             <strong>The Act does not fix one national rate.</strong> It repeatedly says &ldquo;such
             rate as may be prescribed&rdquo;, and the prescribing is done by the RERA rules of the
-            state where the project is registered. The differences are real: five of the six states
+            state where the project is registered. The differences are real: six of the seven states
             verified below tie the rate to a State Bank of India marginal-cost lending benchmark
             plus two per cent, while West Bengal uses the prime lending rate instead, and the
             deadline for actually paying a refund ranges from thirty days to ninety.
@@ -323,13 +323,12 @@ export default function IfWeAreLate() {
           </ul>
 
           <div className="disclaimer" style={{ marginTop: '1.5rem' }}>
-Karnataka&rsquo;s two cells are blank on purpose. Its rules document could not be read
-            for this page, so the cells stay empty rather than carry a second-hand figure. That
-            caution is not theoretical: at least one published summary gives Tamil
-            Nadu&rsquo;s benchmark as the prime lending rate, and the gazette text settles it the
-            other way. Uttar Pradesh is a different case. There the rules document was read, and
-            the text printed under the rate heading is not a rate at all, which is a finding rather
-            than a gap.
+Every figure in this table was read in the state&rsquo;s own rules document, not in a
+            summary of it. That matters: at least one published summary gives Tamil Nadu&rsquo;s
+            benchmark as the prime lending rate, and the gazette text settles it the other way.
+            One cell is empty, and it is empty for a reason rather than for want of looking. In
+            Uttar Pradesh the rules document was read and the text printed under the rate heading
+            is not a rate at all, so there is nothing to quote.
           </div>
 
           <div className="grid-container" style={{ marginTop: '2rem' }}>

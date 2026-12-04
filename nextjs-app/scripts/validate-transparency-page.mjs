@@ -177,7 +177,10 @@ if (states.length < 8) fail(`Parsed only ${states.length} state rows; expected a
 for (const r of states) {
   if (!r.state) { fail('A state row has no state name'); continue; }
   if (!/^https:\/\//.test(r.portal || '')) fail(`${r.state}: portal is not an https URL`);
-  if (!/^https:\/\//.test(r.sourceUrl || '')) fail(`${r.state}: sourceUrl is not an https URL`);
+  // The source must be a real document URL. http is allowed only here, because some
+  // state legislation departments publish the gazette text over http and a cited
+  // document is not worth downgrading to a second-hand copy that happens to be https.
+  if (!/^https?:\/\//.test(r.sourceUrl || '')) fail(`${r.state}: sourceUrl is not a URL`);
   if (!r.sourceLabel) fail(`${r.state}: no sourceLabel`);
   if (r.verified && r.rateNotPrescribed) {
     fail(`${r.state}: cannot be both verified and marked as prescribing no rate`);
