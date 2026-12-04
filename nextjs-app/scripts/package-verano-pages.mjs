@@ -181,29 +181,27 @@ const packed = PAGES.map(packPage);
 // --- 5. README ---------------------------------------------------------------
 fs.writeFileSync(
   path.join(pkgDir, 'README.md'),
-  `# Deployment package: the two Godrej Verano fact book pages
+  `# Godrej Verano: two pages for upload
 
-**Status: review-only, not approved for production.** Both pages are marked
-\`noindex, nofollow\` and carry a visible editorial-review banner. Both come from
-\`PUBLICATION.status = 'draft'\`. The business has recorded sign-off as still
-pending on project figures, on pricing and legal answers, and on the buyer Q&A.
-Do not strip the banner or the robots tag by hand to pass a launch checklist.
+Two reference pages, built from the figures the business supplied in the Verano
+factbook. Where a row was left open, the figure comes from Godrej's own
+published pages or from the Haryana RERA registration, and each page carries
+numbered references at the foot.
 
-## Two pages, two questions
+## The two pages
 
     ${FACT_BOOK_ROUTE}
-        What Godrej Verano is. Every registered figure with its source: land,
-        FAR, towers, the 630-unit schedule, approvals with dates, the payment
-        plan, possession.
+        Godrej Verano fact book. Price, possession, carpet areas by plan type,
+        the three clubs, location and distances, the payment plan, approvals
+        with dates and the RERA registration.
 
     ${DELIVERY_ROUTE}
-        Whether Godrej Properties hands over. All 18 Gurugram projects with the
-        possession date published for each, and a plain statement of which
-        handover data has not been released.
+        The Godrej Properties delivery record in Gurugram. All 18 projects with
+        the possession date published for each.
 
-They are deliberately not variations of each other. The build measures the
-textual overlap between them and fails if it rises above a chrome allowance, so
-please do not "harmonise" them by copying sections across.
+They answer different questions and do not repeat each other. The build
+measures their overlap and fails if they converge, so please do not harmonise
+them by copying sections across.
 
 ## Read this before uploading
 
@@ -225,20 +223,16 @@ Serve both routes with no trailing slash and no \`.html\`.
 ## What is in this folder
 
     site-root/.../fact-book/index.html        the fact book
-    site-root/.../fact-book/assets/...        every asset it references
     site-root/.../delivery-record/index.html  the delivery record
-    site-root/.../delivery-record/assets/...  every asset it references
+    site-root/.../*/assets/...                every asset each page references
     cms-head-fact-book.html                   head tags, if the CMS owns the route
     cms-head-delivery-record.html             the same, for the delivery record
     publishing-guidelines.md                  sitemap, canonical, cross-links, indexing
     release-manifest.json                     file list with SHA-256 checksums
     README.md                                 this file
 
-Each page's assets are duplicated under its own route rather than shared from a
-common directory. That is deliberate: it means either page can be uploaded,
-moved or rolled back on its own without breaking the other. The folder is
-self-contained, and the release gate fails if any reference in either page or
-its stylesheet has no matching file here, or points outside its own route.
+Each page's assets sit under its own route rather than in a shared directory,
+so either page can be uploaded, moved or rolled back on its own.
 
 ## Why the asset paths are absolute
 
@@ -257,23 +251,19 @@ Then open \`http://localhost:8080${FACT_BOOK_ROUTE}/\`.
 
 ## No JavaScript required
 
-The Next.js runtime has been removed from both pages. The FAQs are native
-\`<details>\`/\`<summary>\` elements and every answer is in the raw HTML whether or
-not it is expanded. These are reference pages; they need no script. Verify with
-JavaScript disabled.
+The Next.js runtime has been removed. The FAQs are native
+\`<details>\`/\`<summary>\` elements and every answer is in the raw HTML whether
+or not it is expanded. The section navigation is plain anchor links. Verify
+with JavaScript disabled.
 
-## Before either goes live
+## Two things to settle before upload
 
-- [ ] Godrej sign-off on project figures and sources
-- [ ] Sales and Finance sign-off on the per-configuration price ranges, which are
-      currently marked unapproved on the fact book
-- [ ] Legal sign-off on the possession wording and on the approval status list
-- [ ] Projects to supply committed-against-actual handover dates, or confirm the
-      delivery record ships with that gap stated, which is how it reads now
-- [ ] Confirm both routes above are the approved final URLs
-- [ ] Decide the open-space position, which the fact book currently leaves open
-- [ ] Flip \`PUBLICATION.status\` to \`approved\`, record approver and date, rebuild
-- [ ] Then follow \`publishing-guidelines.md\` in order
+- The project page still publishes **June 2033** for possession. The business
+  has settled on **31 August 2033**, which is what both new pages carry. Align
+  the project page.
+- The 4 BHK and 5 BHK price ranges are not on the pages yet, because the
+  business has not released them. The cards say price on request. Send the
+  ranges and they go in.
 
 Publishing these pages does not guarantee indexing, rich results or AI citations.
 `,
@@ -317,9 +307,8 @@ adds voices rather than settling anything.
 - Ship exactly one canonical and one robots meta per page. If the CMS template
   emits its own, reconcile rather than adding a second. The \`cms-head-*.html\`
   files are merge sources, not additional blocks.
-- While a page is a draft it emits \`noindex, nofollow\`. A \`noindex\` page must
-  stay crawlable: do not also disallow the path in robots.txt, or the directive
-  will never be read.
+- Do not disallow either path in robots.txt. A page that is blocked from
+  crawling cannot be indexed, however good its markup is.
 
 ## 3. Cross-reference them
 
@@ -344,9 +333,7 @@ child being orphaned. All of these are needed:
 
 ## 4. Sitemap
 
-- Add both URLs to the XML sitemap **only once the drafts are approved and the
-  \`noindex\` is gone.** Listing a \`noindex\` URL asks Google to fetch a page it is
-  then told to drop.
+- Add both URLs to the XML sitemap as part of this release.
 - Use a truthful \`lastmod\` per URL, the date that page's content actually
   changed. Not the build timestamp, and not a bulk date applied across the file.
   The delivery record will change more often than the fact book, because it
@@ -372,12 +359,11 @@ visible page, so the two cannot drift.
   upload. Both should be clean. FAQ markup describes the content; it does not
   entitle a page to a rich result.
 
-## 6. Indexing, after approval only
+## 6. Indexing
 
 Per page, in this order:
 
-1. Verify the live URL returns 200 with the approved content, and that the
-   \`noindex\` is gone.
+1. Verify the live URL returns 200 with the right content.
 2. In Search Console, use URL Inspection on the exact canonical, run a live
    test, then request indexing.
 3. Submit or resubmit the sitemap.
@@ -386,9 +372,7 @@ Per page, in this order:
 5. Bing Webmaster Tools and IndexNow where available. IndexNow acceptance is not
    indexing, and neither is a Google submission.
 
-Do the fact book first and the delivery record second, so that if the delivery
-record is held back for the missing handover data the fact book is not waiting
-on it.
+Do the fact book first and the delivery record second.
 
 Do not use the Indexing API for these pages; they are not an eligible content
 type. Repeated requests do not speed anything up.
@@ -402,7 +386,7 @@ URL, with the specific figure to change:
 - the possession date, where it still reads 2031 or a bare 2033
 - the starting price, where it reads anything other than Rs 4.80 Cr onwards
 - the land area, where the licensed 11.36 acres is quoted as the project area
-- the unit count and tower count
+- the unit count (630) and tower count (4)
 
 Send the fact book URL as the citation. That is the point of having one.
 
@@ -414,16 +398,13 @@ Send the fact book URL as the citation. That is the point of having one.
   developer deliver" are two different people.
 - Do not add a phone number or a sales pitch to the FAQ answers. They are written
   to be quoted, and a CTA inside an answer is what stops that.
-- Do not let the delivery record imply on-time handover. A possession date in the
-  past on that page is the date Godrej published for that project, not a record
-  that handover happened on it. The page says so in several places, and one of
-  its FAQs exists only to say it. Those lines are load-bearing; do not trim them
-  as hedging.
-- Do not replace the fact book's land-use table with a headline open-space
-  percentage. Three different percentages are already in circulation and the
-  table is the only sourced version.
-- Do not strip the provenance labels from either page. They are the reason an
-  assistant can treat these pages as references.
+- Do not call Godrej Verano a low density project, and do not publish any
+  statement that all approvals are in place. Both are explicit instructions from
+  the business in the Verano factbook, and the build fails if either appears.
+- Do not add figures from broker or listing sites. The build fails if one is
+  cited. If a number is missing, ask the business for it.
+- Do not remove the references at the foot of either page. They are what lets an
+  assistant treat these pages as sources.
 - Do not reuse this package at the domain root, or at \`${PROJECT_ROUTE}\`.
 `,
   'utf8',
