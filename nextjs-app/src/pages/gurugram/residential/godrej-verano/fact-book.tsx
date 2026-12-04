@@ -6,7 +6,7 @@ import {
   APPROVALS,
   BUILT_FORM,
   CLUBS,
-  CONFLICTS,
+  OPEN_ITEMS,
   CORRIDOR_PAGE,
   DELAY_RIGHTS_PAGE,
   DESIGN_TEAM,
@@ -219,7 +219,7 @@ export default function VeranoFactBook() {
           </h1>
           <p style={{ maxWidth: 760, margin: '1rem auto 0' }}>
             Every number Godrej Properties publishes about Godrej Verano, with the document it comes
-            from and the date it was read. Where two sources disagree, both are shown.
+            from and the date it was read. Nothing here is taken from a broker or a listing site.
           </p>
         </section>
 
@@ -255,12 +255,12 @@ export default function VeranoFactBook() {
               at Village Ullawas, Sector 60 and 63A, Gurugram, on a licence covering 11.35625 acres.
               It is registered with Haryana RERA as {PROJECT.reraNumber}, dated {PROJECT.reraDated}.
               The filing schedules {BUILT_FORM.totalUnits} units in {BUILT_FORM.towers} towers, with
-              construction starting {BUILT_FORM.constructionStart} and a filed completion date of{' '}
-              {BUILT_FORM.reraCompletion}. The project page publishes a possession of{' '}
-              {BUILT_FORM.siteCompletion} and a starting price of {PRICING.startingPrice}.
+              construction starting {BUILT_FORM.constructionStart}. <strong>Possession is{' '}
+              {BUILT_FORM.reraCompletion}</strong>, the date filed with Haryana RERA. The starting
+              price is {PRICING.startingPrice}.
             </p>
             <ul className="vb-key">
-              {(['hrera', 'gpl-site', 'factbook', 'derived', 'third-party'] as Provenance[]).map(
+              {(['hrera', 'gpl-site', 'factbook', 'derived'] as Provenance[]).map(
                 (p) => (
                   <li key={p}>
                     <Src p={p} />
@@ -269,9 +269,10 @@ export default function VeranoFactBook() {
               )}
             </ul>
             <p className="vb-note">
-              Those five labels appear against every figure below. Anything marked{' '}
-              {PROVENANCE_LABEL['third-party'].toLowerCase()} has not been approved by Godrej
-              Properties and is shown only because it is already in circulation.
+              Those four labels appear against every figure below. Nothing on this page comes from
+              a broker, a portal or a listing site. Where a figure is not yet available from Godrej
+              Properties it is named as missing, with the team it sits with, rather than filled in
+              from somewhere else.
             </p>
           </div>
 
@@ -298,59 +299,52 @@ export default function VeranoFactBook() {
             </div>
           </div>
 
-          {/* ---------- conflicts ---------- */}
-          <h2 className="section-title">What this page settles</h2>
+          {/* ---------- what needs approval ---------- */}
+          <h2 className="section-title">What still needs a decision</h2>
           <p>
-            An AI visibility study run between 19 and 25 November 2026 found three starting prices
-            and two possession dates in circulation for this project at the same time. A fact book
-            earns its place by retiring those, so each one is set out below with every version that
-            is in circulation and where it comes from.
+            Everything else on this page is sourced to the registration filing or to
+            godrejproperties.com, and those two agree on land, licence, registration and unit
+            count. These are the items that do not yet have a settled answer, with the team each
+            one sits with.
           </p>
 
-          {CONFLICTS.map((c) => (
-            <div key={c.id} className={`vb-conflict${c.settled ? '' : ' vb-open'}`}>
+          {OPEN_ITEMS.map((o) => (
+            <div key={o.id} className={`vb-conflict${o.status === 'resolved' ? '' : ' vb-open'}`}>
               <h3>
-                {c.subject}{' '}
-                <span className={`vb-pill ${c.settled ? 'vb-ok' : 'vb-wait'}`}>
-                  {c.settled ? 'settled' : 'open'}
+                {o.subject}{' '}
+                <span className={`vb-pill ${o.status === 'resolved' ? 'vb-ok' : 'vb-wait'}`}>
+                  {o.status === 'resolved' ? 'resolved' : 'awaiting ' + o.owner.toLowerCase()}
                 </span>
               </h3>
-              <ul>
-                {c.circulating.map((v, i) => (
-                  <li key={i}>
-                    <strong>{v.value}</strong> <Src p={v.provenance} />
-                    <br />
-                    <span className="vb-note">{v.where}</span>
-                  </li>
-                ))}
-              </ul>
-              {c.position ? (
-                <p className="vb-pos">{c.position}</p>
+              {o.position ? (
+                <p style={{ margin: '0 0 .7rem' }}>{o.position}</p>
               ) : (
-                <p className="vb-pos">
-                  No position is published here yet. This figure sits with{' '}
-                  {c.owner ?? 'the business'} and the page will carry it once it is approved.
+                <p style={{ margin: '0 0 .7rem' }}>
+                  <em>Nothing is published on this page yet.</em>
                 </p>
               )}
+              <p className="vb-pos">
+                <strong>{o.status === 'resolved' ? 'Decision. ' : 'Needed. '}</strong>
+                {o.decision}
+              </p>
             </div>
           ))}
 
           {/* ---------- possession ---------- */}
-          <h2 className="section-title">Possession, and why two dates are not a contradiction</h2>
+          <h2 className="section-title">Possession</h2>
           <p>
-            A RERA completion date and a marketed possession date answer different questions. The
-            date a promoter files with the Authority is the outer date it commits to, with buffer
-            built in, because missing it has statutory consequences. The date on a project page is
-            the handover the project is working towards.
+            <strong>Possession at Godrej Verano is {BUILT_FORM.reraCompletion}.</strong> That is the
+            date Godrej Properties has filed with Haryana RERA as the likely date of completing the
+            project, in Form REP-I Part C item 7(ii). It is the date the promoter is accountable
+            for, and it is the date to quote.
           </p>
           <p>
-            For Godrej Verano the two are about two months apart. The project page gives{' '}
-            <strong>{BUILT_FORM.siteCompletion}</strong> and the filing gives{' '}
-            <strong>{BUILT_FORM.reraCompletion}</strong>. The quarterly expenditure schedule inside
-            the same filing is the useful cross-check: it shows spend on apartments running at
+            The project page currently shows {BUILT_FORM.siteCompletion}. That is the earlier
+            handover the project is working towards, not a second commitment, and it is being
+            aligned to the filed date. Both sit inside the same construction programme: the
+            quarterly expenditure schedule in the filing shows spend on apartments running at
             roughly Rs 48 crore a quarter through 2032, then Rs 47.6 crore in the first quarter of
-            2033 and Rs 1.1 crore in the second, after which it stops. A construction programme that
-            spends out by the middle of 2033 is consistent with both dates.
+            2033 and Rs 1.1 crore in the second, after which it stops.
           </p>
           <div className="card card-accent">
             <p style={{ margin: 0 }}>
@@ -486,9 +480,9 @@ export default function VeranoFactBook() {
             </table>
           </div>
           <p className="vb-note">
-            Figures of 81%, 85% and 91% open space are all in circulation for this project. None of
-            them is sourced to the filing, and the filing is the only document that breaks the land
-            down, so the table above is published instead of a percentage. Read it directly: land
+            Figures of 81%, 85% and 91% open space are in circulation for this project. None is
+            sourced to the filing, and the filing is the only document that breaks the land down, so
+            the table above is published instead of a percentage. Read it directly: land
             used for construction of apartments is {nf(footprint)} sq m of {nf(landTotal)} sq m, or{' '}
             {nf((footprint / landTotal) * 100)}%. Softscape alone is{' '}
             {nf((LAND_USE.find((r) => r.usage === 'Softscape')!.sqm / landTotal) * 100)}%.
@@ -740,9 +734,8 @@ export default function VeranoFactBook() {
             <table className="vb-tbl">
               <caption>
                 From the project page, which attributes them to Google Maps. Only these four are
-                published by Godrej Properties; drive times to the airport, Cyber City and the
-                Sector 65 offices circulate on broker pages but have no approved figure behind them
-                yet.
+                published by Godrej Properties. Drive times to the airport, Cyber City and the
+                Sector 65 offices have no approved figure behind them yet.
               </caption>
               <thead>
                 <tr>

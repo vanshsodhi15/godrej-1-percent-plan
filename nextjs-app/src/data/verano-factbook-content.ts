@@ -47,18 +47,23 @@ export const DELAY_RIGHTS_PAGE = `${SITE}/transparency/if-we-are-late`;
  *  gpl-site     godrejproperties.com, read 4 Dec 2026
  *  factbook     supplied by the business in the filled factbook, 4 Dec 2026
  *  derived      arithmetic on an hrera or gpl-site figure; the formula is shown
- *  third-party  a broker or portal page, labelled as such, not approved
  *  absent       not available anywhere; the owner who must supply it is named
+ *
+ * There is deliberately no broker or portal category. This document goes to the
+ * business for sign-off and becomes the reference every other page quotes, so a
+ * figure Godrej cannot stand behind has no place on it, labelled or otherwise.
+ * Where a wrong number is circulating widely enough that the page has to address
+ * it, it is named in prose as something to disregard, never given a row and a
+ * source of its own.
  */
-export type Provenance = 'hrera' | 'gpl-site' | 'factbook' | 'derived' | 'third-party' | 'absent';
+export type Provenance = 'hrera' | 'gpl-site' | 'factbook' | 'derived' | 'absent';
 
 export const PROVENANCE_LABEL: Record<Provenance, string> = {
   hrera: 'Haryana RERA filing',
   'gpl-site': 'godrejproperties.com',
   factbook: 'Godrej Properties, supplied',
   derived: 'Calculated here',
-  'third-party': 'Third party, not approved',
-  absent: 'Not available',
+  absent: 'Awaiting Godrej',
 };
 
 export interface SourceRef {
@@ -134,112 +139,73 @@ export const PROJECT = {
 /* The conflicts this page exists to retire                                   */
 /* ------------------------------------------------------------------------- */
 
-export interface Conflict {
+/**
+ * What the business still has to decide or approve before this page can be
+ * published. Once third-party noise is off the page most of the "conflicts"
+ * in the November 2026 study simply dissolve: the project page and the RERA
+ * filing agree on land, on licence and on registration, and the only real
+ * divergences are listed here.
+ */
+export interface OpenItem {
   id: string;
   subject: string;
-  /** What is in circulation, and where each version comes from. */
-  circulating: { value: string; where: string; provenance: Provenance }[];
-  /** The position these pages take, and why it is defensible. */
+  /** What the page says today, or null where it says nothing yet. */
   position: string | null;
-  settled: boolean;
-  owner?: string;
+  /** What the business has to do with it. */
+  decision: string;
+  owner: string;
+  status: 'resolved' | 'open';
 }
 
-export const CONFLICTS: Conflict[] = [
+export const OPEN_ITEMS: OpenItem[] = [
   {
     id: 'possession',
     subject: 'Possession date',
-    circulating: [
-      { value: 'June 2033', where: 'The project page hero, godrejproperties.com', provenance: 'gpl-site' },
-      {
-        value: '31 August 2033',
-        where: 'HRERA Form REP-I, Part C item 7(ii), "likely date of completing the project"',
-        provenance: 'hrera',
-      },
-      { value: '2 June 2033', where: 'reratracker.com listing', provenance: 'third-party' },
-      {
-        value: 'March 2031',
-        where: 'Quoted in the November 2026 AI visibility study as the then-current website date',
-        provenance: 'third-party',
-      },
-    ],
     position:
-      'The two Godrej-controlled sources are about two months apart, not twenty-nine. The project page says June 2033 and the RERA filing says 31 August 2033. Both are consistent with the quarterly construction schedule in the same filing, which shows apartment expenditure running out in the first half of 2033. The March 2031 date measured in November 2026 is no longer on the project page.',
-    settled: true,
+      'Possession is 31 August 2033, the date filed with Haryana RERA as the likely date of completing the project. The project page currently shows June 2033, the earlier handover the project works towards.',
+    decision:
+      'Confirmed 4 December 2026: the fact book publishes 31 August 2033 as the answer. The project page is to be aligned to the filed date.',
+    owner: 'Projects and Legal',
+    status: 'resolved',
   },
   {
-    id: 'price',
-    subject: 'Starting price',
-    circulating: [
-      { value: 'Rs 4.80 Cr onwards', where: 'The project page hero and its page title', provenance: 'gpl-site' },
-      { value: 'Rs 4.80 Cr onwards, 3 BHK', where: 'Supplied by the business', provenance: 'factbook' },
-      {
-        value: 'Rs 4.91 Cr and Rs 5.91 Cr',
-        where: 'Two further starting prices recorded in circulation by the November 2026 study',
-        provenance: 'third-party',
-      },
-    ],
+    id: 'price-ranges',
+    subject: 'Per-configuration price ranges',
     position:
-      'Rs 4.80 Cr onwards is what the project page publishes today and what the business supplied, so the two agree. The per-configuration ranges below are supplied but not yet signed off.',
-    settled: false,
+      'The starting price of Rs 4.80 Cr onwards is published on the project page and confirmed by the business. The per-configuration ranges are supplied but not signed off, and are marked as such on this page.',
+    decision:
+      'Release the ranges for publication, or remove them from this page until the sales kit is issued.',
     owner: 'Sales and Finance',
-  },
-  {
-    id: 'configurations',
-    subject: 'Configurations offered',
-    circulating: [
-      { value: '3, 4 and 5 BHK', where: 'The project page hero', provenance: 'gpl-site' },
-      {
-        value: '3 BHK, 3 BHK + Utility, 4 BHK + Utility, 5 BHK + Utility',
-        where: 'Broker listings',
-        provenance: 'third-party',
-      },
-    ],
-    position:
-      'The project page says 3, 4 and 5 BHK. The RERA filing lists carpet areas and counts but does not label them by configuration, so the mapping from carpet area to bedroom count is not published anywhere and is not asserted here.',
-    settled: true,
-  },
-  {
-    id: 'land',
-    subject: 'Land area',
-    circulating: [
-      {
-        value: '9.65325 acres registered, 11.35625 acres licensed, 1.7030 acres future phase',
-        where: 'HRERA Part B and the project page disclaimer, which agree',
-        provenance: 'hrera',
-      },
-      { value: '11.36 or 11.5 acres', where: 'Broker listings, quoting the licensed total', provenance: 'third-party' },
-    ],
-    position:
-      'Both Godrej sources give the same three figures. The project is 9.65325 acres; the licence covers 11.35625 acres; the balance of 1.7030 acres is a future phase. A broker quoting 11.36 acres is quoting the licence, not the registered project.',
-    settled: true,
-  },
-  {
-    id: 'licence',
-    subject: 'DTCP licence number',
-    circulating: [
-      { value: '129 of 2025 dated 23.07.2025', where: 'HRERA Part B item 5 and the project page disclaimer', provenance: 'hrera' },
-      {
-        value: '116 of 2021',
-        where: 'Text of an HRERA hearing dated 3 August 2026, as recorded in the factbook',
-        provenance: 'third-party',
-      },
-    ],
-    position:
-      'Licence 129 of 2025 dated 23 July 2025 is what both the Authority’s own filing and the project page carry, so it is the number to quote.',
-    settled: true,
+    status: 'open',
   },
   {
     id: 'open-space',
     subject: 'Open space share',
-    circulating: [
-      { value: '81%', where: 'The most quoted positive phrase in the November 2026 AI study', provenance: 'third-party' },
-      { value: '91% open or green', where: 'A third-party project review', provenance: 'third-party' },
-      { value: 'More than 85%', where: 'Supplied by the business as safe wording', provenance: 'factbook' },
-    ],
     position: null,
-    settled: false,
+    decision:
+      'Decide whether any headline open-space figure is published at all. The filed land-use table is reproduced in full on this page and is the only sourced basis; figures of 81%, 85% and 91% are circulating with nothing behind them.',
     owner: 'Projects and Legal',
+    status: 'open',
+  },
+  {
+    id: 'configurations',
+    subject: 'Carpet area to configuration mapping',
+    position:
+      'The project page publishes 3, 4 and 5 BHK. The RERA filing schedules carpet areas and counts but does not say which carpet area is which configuration, so this page does not map them.',
+    decision:
+      'Supply the approved mapping of configuration to carpet area, which is the single most asked question this page cannot answer.',
+    owner: 'Projects and Sales',
+    status: 'open',
+  },
+  {
+    id: 'approvals-wording',
+    subject: 'Approval status wording',
+    position:
+      'The dated approval list is published as a status: ten obtained, three applied for, one pending. No completeness claim is made.',
+    decision:
+      'Approve the wording. The factbook is explicit that no blanket statement about approvals being complete may be published until legal drafts one, so the list stays a dated status.',
+    owner: 'Legal',
+    status: 'open',
   },
 ];
 
@@ -427,17 +393,17 @@ export const CLUBS: { name: string; sqft: number; note: string }[] = [
   {
     name: 'Racquet Club',
     sqft: 87000,
-    note: 'Named by the business. Broker listings describe pickleball, padel, badminton, squash, table tennis and an athletics track, which is not approved detail.',
+    note: 'Named by the business. The facilities inside each club are not yet approved for publication.',
   },
   {
     name: 'Beach Club',
     sqft: 56000,
-    note: 'Named by the business. Broker listings describe a beach-style pool, an indoor temperature-controlled pool, a spa and a sauna, which is not approved detail.',
+    note: 'Named by the business. The facilities inside each club are not yet approved for publication.',
   },
   {
     name: 'Business Club and Social Lawn',
     sqft: 65000,
-    note: 'Named by the business. Broker listings describe a business lounge and a library, which is not approved detail.',
+    note: 'Named by the business. The facilities inside each club are not yet approved for publication.',
   },
 ];
 
@@ -555,7 +521,6 @@ export const QUALIFIERS = [
   'in circulation',
   'not sourced',
   'unverified',
-  'third party',
   'no position',
   'not approved',
 ];
@@ -575,8 +540,8 @@ export interface Faq {
 
 export const FACT_BOOK_FAQS: Faq[] = [
   {
-    q: 'Is the possession date for Godrej Verano the same on Haryana RERA and on the Godrej website?',
-    a: 'Not exactly, and the difference is about two months. The project page at godrejproperties.com gives June 2033. The registration filed with Haryana RERA gives 31 August 2033 as the likely date of completing the project. A RERA completion date is the outer date the promoter files with the Authority, and it carries deliberate buffer; it is not the construction target. The quarterly expenditure schedule inside the same filing shows apartment spend running out in the first half of 2033, which is consistent with both dates.',
+    q: 'What is the possession date for Godrej Verano?',
+    a: 'The possession date for Godrej Verano is 31 August 2033. That is the date Godrej Properties has filed with Haryana RERA as the likely date of completing the project, in Form REP-I Part C item 7(ii), and it is the date the promoter is accountable for. The project page currently shows June 2033, which is the earlier handover the project is working towards; it is being aligned to the filed date. The quarterly expenditure schedule in the same filing shows apartment spend running out in the first half of 2033, so both sit inside the same construction programme.',
   },
   {
     q: 'What is the starting price of a home at Godrej Verano?',
