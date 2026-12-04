@@ -1,4 +1,4 @@
-# /transparency/if-we-are-late — Editorial Review and Ethinos Handoff
+# /transparency/if-we-are-late: Editorial Review and Ethinos Handoff
 
 Status: **draft, not approved for publication.** Written 3 December 2026.
 
@@ -20,6 +20,16 @@ plain language and can be retrieved and quoted accurately.
 
 Both scripts run from `postbuild`, so a defect fails the build. `npm run
 validate:transparency` runs the gate alone.
+
+The deliverable folder is self-contained and is the unit to forward to Ethinos.
+It holds the page, every asset the page references (stylesheet, logo, favicon
+and the webfont, which is reachable only through an `@font-face` url and so was
+missing until 4 December 2026), `cms-head.html`, this review record, the full
+citation list, and a manifest of SHA-256 checksums. The gate fails the build if
+any reference in the page or its stylesheet has no matching file in the folder,
+or points outside it. Opening `index.html` directly from the filesystem shows no
+logo and a fallback font: the asset paths are root-absolute by design, so the
+folder has to be served, not double-clicked.
 
 ## Evidence ledger
 
@@ -102,7 +112,7 @@ Pradesh, prescribes no rate at all, which is a finding rather than a gap.
 | Telangana | Rule 15: highest MCLR of SBI + 2% | Rule 16: 90 days from due | G.O.Ms.No.202, 31 Jul 2017 |
 | Haryana | Rule 15: SBI highest MCLR +2% | Rule 16(1): 90 days **from the Authority's order** | Haryana Gazette, 12 Sep 2019 |
 | West Bengal | Rule 17: SBI **prime lending rate** + 2% | Rule 18: 45 days from due | Kolkata Gazette, 27 Jul 2021 |
-| Uttar Pradesh | **Not stated in the rules** — see below | Rule 16: 45 days from due | Notification 1438, 27 Oct 2016 |
+| Uttar Pradesh | **Not stated in the rules**, see below | Rule 16: 45 days from due | Notification 1438, 27 Oct 2016 |
 | Karnataka | Rule 16: SBI highest MCLR + 2% | Rule 17: **60 days** from due | Karnataka Gazette IVA No. 662, 11 Jul 2017 |
 | Delhi | Rule 15: SBI highest **Marginal Cost of Funds based** Lending Rate + 2% | Rule 16: 45 days from due | G.S.R. 1085(E), 24 Nov 2016 |
 
@@ -131,8 +141,8 @@ Findings worth carrying into legal review:
    unless provided otherwise under the Rules" within forty-five days, and for an
    allottee who does not withdraw defers to "the rate prescribed in the Rules",
    payable within forty-five days of becoming due. Note the **+1%**, against +2%
-   in the six verified marginal-cost states — and note that the clause defers back to the
-   Rules, which is where the gap is.
+   in the six verified marginal-cost states, and note that the clause defers back to
+   the Rules, which is where the gap is.
 
    **This paragraph is a developer publicly identifying a defect in its
    regulator's published document.** It is accurate and anyone can check it, but
@@ -258,7 +268,7 @@ expanded. The gate fails if any `<script src>` survives. The package was served
 locally at the extensionless path `/transparency/if-we-are-late` and rendered
 correctly; because the package contains no script at all, disabling JavaScript
 cannot change it. The trailing-slash and `index.html` URL forms were not
-separately exercised in a browser — do that against staging.
+separately exercised in a browser. Do that against staging.
 
 **Social image.** `og:image` is deliberately absent: the only brand asset
 available is the GPL wordmark SVG, which 404s at
@@ -302,13 +312,13 @@ it. Valid FAQ schema does not guarantee FAQ rich results or AI citations.
 
 1. Is `/transparency/if-we-are-late` the approved final URL, and will a
    `/transparency` hub exist alongside it?
-2. Who signs off the legal restatements — GPL legal, or external counsel?
+2. Who signs off the legal restatements: GPL legal, or external counsel?
 3. Should the page name project-specific grievance addresses, or keep routing
    through a single brand address? `docs/sourced-facts.md` records three
    project-specific grievance emails observed live; none is used on the page.
 4. The state table covers the eight states behind the projects listed on the 1%
-   Plan page. Godrej builds elsewhere — the Diwali handoff lists an Ahmedabad
-   project — so decide whether to extend the table to every state Godrej operates
+   Plan page. Godrej builds elsewhere, and the Diwali handoff lists an Ahmedabad
+   project, so decide whether to extend the table to every state Godrej operates
    in, and who owns re-checking it when a state amends its rules.
 5. Is there an approved brand photograph or illustration for the hero? The page
    currently uses type and the GPL wordmark only.
@@ -326,7 +336,7 @@ route name is the only thing hard-coded in `package-transparency-page.mjs`
 | --- | --- |
 | Entity | Godrej Properties Limited, CIN L74120MH1985PLC035308 |
 | Claim set | General buyer rights on delayed possession under RERA 2016 |
-| Evidence | RERA Act 2016; Maharashtra Rules 2017; MahaRERA model AFS — see table above |
+| Evidence | RERA Act 2016; Maharashtra Rules 2017; MahaRERA model AFS; see table above |
 | Legal approval | **Outstanding** |
 | Approved wording | **Outstanding** |
 | Destination | `https://www.godrejproperties.com/transparency/if-we-are-late` |

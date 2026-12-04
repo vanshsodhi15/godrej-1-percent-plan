@@ -429,11 +429,62 @@ if (fs.existsSync(PACKAGED)) {
   if (/(?:href|src)="\.\//.test(html)) {
     fail('packaged: uses relative "./" asset paths, which break at a canonical with no trailing slash');
   }
-  for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-    const p = m[1];
-    if (p.startsWith('/transparency/if-we-are-late/assets/')) {
-      const f = path.join(root, 'Deliverables_Transparency', 'site-root', p);
-      if (!fs.existsSync(f)) fail(`packaged: asset reference ${p} has no file in the package`);
+  // Every reference the browser will actually request has to resolve inside the
+  // folder, or the page is not shareable as one unit. Two shapes are collected,
+  // not one: HTML attributes, and url() inside CSS. The webfont lives only in
+  // the second, and a missing woff2 falls back to a system font without any
+  // error, so attribute-only checking passes a folder that is quietly broken.
+  const SITE_ROOT = path.join(root, 'Deliverables_Transparency', 'site-root');
+  const ASSET_PREFIX = `${ROUTE}/assets/`;
+
+  // Only things the browser fetches. An <a href> is navigation, not an asset:
+  // a link to a future /transparency hub must not read as a missing file.
+  const RESOURCE_TAGS = /<(?:link|img|script|source|iframe|video|audio|embed)\b[^>]*>/gi;
+  function resourceRefs(text) {
+    const out = new Set();
+    for (const tag of text.match(RESOURCE_TAGS) || []) {
+      for (const m of tag.matchAll(/(?:href|src)="(\/[^"]*)"/g)) out.add(m[1]);
+      for (const m of tag.matchAll(/srcset="([^"]*)"/g)) {
+        for (const part of m[1].split(',')) {
+          const url = part.trim().split(/\s+/)[0];
+          if (url.startsWith('/')) out.add(url);
+        }
+      }
+    }
+    for (const m of text.matchAll(/url\((['"]?)(\/[^)'"]+)\1\)/g)) out.add(m[2]);
+    return out;
+  }
+
+  function checkRefs(label, text) {
+    for (const ref of resourceRefs(text)) {
+      if (ref.startsWith('//')) {
+        fail(`${label}: protocol-relative reference ${ref}; write the scheme`);
+        continue;
+      }
+      if (!ref.startsWith(ASSET_PREFIX)) {
+        fail(`${label}: reference ${ref} points outside ${ASSET_PREFIX}, so the folder is not self-contained`);
+        continue;
+      }
+      if (!fs.existsSync(path.join(SITE_ROOT, ref))) {
+        fail(`${label}: asset reference ${ref} has no file in the package`);
+      }
+    }
+  }
+
+  checkRefs('packaged', html);
+  const packagedAssets = path.join(SITE_ROOT, ROUTE.slice(1), 'assets');
+  if (fs.existsSync(packagedAssets)) {
+    for (const f of fs.readdirSync(packagedAssets)) {
+      if (!f.endsWith('.css')) continue;
+      checkRefs(`packaged ${f}`, fs.readFileSync(path.join(packagedAssets, f), 'utf8'));
+    }
+  }
+
+  // The sourcing travels with the page, so whoever receives the folder can
+  // check a sentence on the page without access to the repository.
+  for (const doc of ['sources-and-citations.md', 'editorial-review-and-handoff.md']) {
+    if (!fs.existsSync(path.join(root, 'Deliverables_Transparency', doc))) {
+      fail(`packaged: ${doc} missing; the folder must ship its own sourcing`);
     }
   }
   if (/<script[^>]*src=/.test(html)) fail('packaged: still loads a script; the page must work with JS off');
@@ -476,5 +527,5 @@ console.log(
   `Transparency page validation passed: canonical, single H1, draft noindex, @graph references, ` +
     `${faqs.length} FAQs matched to visible HTML, ${verifiedCount}/${states.length} state rules sourced to a rules PDF ` +
     `(${noRateCount} prescribing no rate, ${unreadCount} not read), ` +
-    `no em dashes outside the verbatim quotes, and a JS-free package.`,
+    `no em dashes outside the verbatim quotes, and a JS-free, self-contained package.`,
 );

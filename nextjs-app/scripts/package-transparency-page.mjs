@@ -46,20 +46,80 @@ fs.mkdirSync(assetsDir, { recursive: true });
 
 let html = fs.readFileSync(SRC_HTML, 'utf8');
 
-// --- 1. Copy referenced assets, rewrite to route-scoped absolute paths ------
-const copied = [];
-const assetRefs = new Set();
-const assetRegex = /(?:href|src)="(\/(?:_next\/static|assets|assets_one_percent|assets_freedom)\/[^"?]+)/g;
-for (const m of html.matchAll(assetRegex)) assetRefs.add(m[1]);
+// --- 1. Inline globals.css so the page is readable standalone ---------------
+// Comments are stripped: globals.css carries em dashes in its own comments, and
+// this file is the page Ethinos uploads, so the page source should not contain them.
+// Only comments are removed, so no rule and no rendered output can change.
+// This runs BEFORE asset collection, because the @font-face it brings in is the
+// only reference to the webfont and the collector below has to see it.
+const globalsCss = fs
+  .readFileSync(path.join(root, 'src', 'styles', 'globals.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\n{3,}/g, '\n\n');
+html = html.replace('</head>', `<style data-inlined="globals.css">${globalsCss}</style>\n</head>`);
 
-for (const ref of assetRefs) {
+// --- 2. Copy referenced assets, rewrite to route-scoped absolute paths ------
+// Two reference shapes have to be collected, not one: HTML attributes, and
+// url() inside CSS. The webfont is reachable only through the second, and a
+// missing woff2 degrades silently in the browser, so a collector that reads
+// attributes alone ships a folder that looks complete and is not.
+const ASSET_DIRS = '(?:_next/static|assets|assets_one_percent|assets_freedom)';
+const refRegex = new RegExp(
+  `(?:href|src)="(/${ASSET_DIRS}/[^"?]+)` + `|url\\((['"]?)(/${ASSET_DIRS}/[^)'"?]+)`,
+  'g',
+);
+
+function refsIn(text) {
+  const out = new Set();
+  for (const m of text.matchAll(refRegex)) out.add(m[1] || m[3]);
+  // Longest first, so one reference that is a prefix of another cannot
+  // swallow it during the rewrite below.
+  return [...out].sort((a, b) => b.length - a.length);
+}
+
+const copied = [];
+function copyAsset(ref) {
   const src = path.join(outDir, ref);
-  if (!fs.existsSync(src)) continue;
+  if (!fs.existsSync(src)) {
+    console.error(
+      `❌ ${ref} is referenced by the page but is not in out/. Refusing to ship an incomplete folder.`,
+    );
+    process.exit(1);
+  }
   const fileName = path.basename(src);
   fs.copyFileSync(src, path.join(assetsDir, fileName));
-  copied.push(fileName);
-  // Replace every occurrence of this reference, query string or not.
-  html = html.split(ref).join(`${ASSET_BASE}/${fileName}`);
+  if (!copied.includes(fileName)) copied.push(fileName);
+}
+
+// Anchored on the delimiter that precedes the path, and applied once per text.
+// A split/join would not be safe to repeat: the rewritten path contains the
+// original as a substring, so a second pass nests the route inside itself.
+function rewriteRefs(text, refs) {
+  let out = text;
+  for (const ref of refs) {
+    const esc = ref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out.replace(
+      new RegExp(`(["'(])${esc}`, 'g'),
+      (_m, delim) => `${delim}${ASSET_BASE}/${path.basename(ref)}`,
+    );
+  }
+  return out;
+}
+
+const htmlRefs = refsIn(html);
+for (const ref of htmlRefs) copyAsset(ref);
+html = rewriteRefs(html, htmlRefs);
+
+// A copied stylesheet carries its own url() paths. They have to be rewritten on
+// disk as well, not only in the inlined copy, or the progressive stylesheet link
+// asks the production host for a path that does not exist there.
+for (const f of fs.readdirSync(assetsDir)) {
+  if (!f.endsWith('.css')) continue;
+  const cssPath = path.join(assetsDir, f);
+  const css = fs.readFileSync(cssPath, 'utf8');
+  const cssRefs = refsIn(css);
+  for (const ref of cssRefs) copyAsset(ref);
+  fs.writeFileSync(cssPath, rewriteRefs(css, cssRefs), 'utf8');
 }
 
 // Favicon lives at the export root.
@@ -69,16 +129,6 @@ if (fs.existsSync(favicon)) {
   copied.push('favicon.ico');
   html = html.split('href="/favicon.ico"').join(`href="${ASSET_BASE}/favicon.ico"`);
 }
-
-// --- 2. Inline globals.css so the page is readable standalone ---------------
-// Comments are stripped: globals.css carries em dashes in its own comments, and
-// this file is the page Ethinos uploads, so the page source should not contain them.
-// Only comments are removed, so no rule and no rendered output can change.
-const globalsCss = fs
-  .readFileSync(path.join(root, 'src', 'styles', 'globals.css'), 'utf8')
-  .replace(/\/\*[\s\S]*?\*\//g, '')
-  .replace(/\n{3,}/g, '\n\n');
-html = html.replace('</head>', `<style data-inlined="globals.css">${globalsCss}</style>\n</head>`);
 
 // --- 3. Strip the Next.js runtime -------------------------------------------
 html = html.replace(/<script id="__NEXT_DATA__" type="application\/json">[\s\S]*?<\/script>/g, '');
@@ -110,13 +160,13 @@ fs.writeFileSync(
 );
 
 // --- 5. README ---------------------------------------------------------------
-const readme = `# Deployment package — ${ROUTE}
+const readme = `# Deployment package for ${ROUTE}
 
 **Status: review-only, not approved for production.** The page is marked
 \`noindex, nofollow\` and carries a visible editorial-review banner. Both come
 from \`PUBLICATION.status = 'draft'\` in
 \`nextjs-app/src/data/transparency-delay-content.ts\`. Do not strip either by
-hand to pass a launch checklist — flip the status, supply the approval fields
+hand to pass a launch checklist. Flip the status, supply the approval fields
 and rebuild.
 
 ## What this is
@@ -134,6 +184,21 @@ itself with the date it was read.
 
 It has **not** been reviewed by Godrej Properties' legal team.
 
+## What is in this folder
+
+    site-root/transparency/if-we-are-late/index.html   the page
+    site-root/transparency/if-we-are-late/assets/...   every asset it references
+    cms-head.html                                      head tags, if the CMS owns the route
+    sources-and-citations.md                           every fact on the page, with its locator
+    editorial-review-and-handoff.md                    what was verified, and what still needs sign-off
+    release-manifest.json                              file list with SHA-256 checksums
+    README.md                                          this file
+
+The folder is self-contained. Nothing else has to be fetched from the
+repository, and the page references no file outside \`site-root/\`. A build
+check fails if any reference in the page or its stylesheet has no matching
+file here.
+
 ## What to upload
 
 Upload the contents of \`site-root/\` to the matching path on the production
@@ -144,6 +209,9 @@ host, preserving the directory structure:
 
 Serve \`${ROUTE}\` (no trailing slash, no \`.html\`) from that \`index.html\`.
 
+Nothing outside \`site-root/\` is part of the page. The three Markdown files and
+\`cms-head.html\` are for the people reviewing and integrating it.
+
 ## Why the asset paths are absolute
 
 Every asset reference in \`index.html\` is root-absolute and route-scoped, e.g.
@@ -153,6 +221,13 @@ rewrite them to relative paths.
 
 The stylesheet is also inlined into the page, so it renders correctly even
 before the asset folder is in place.
+
+**Opening \`index.html\` by double-clicking it will show no logo and the fallback
+system font.** That is the expected consequence of root-absolute paths over
+\`file://\`, not a missing asset. To see the page as it will serve, run a static
+server from inside \`site-root/\` and open \`${ROUTE}\`:
+
+    cd site-root && python3 -m http.server 8080
 
 ## No JavaScript required
 
@@ -180,13 +255,38 @@ robots tags so the page emits exactly one of each.
 - [ ] Confirm the grievance routing described in "How to raise a delay claim"
 - [ ] Flip \`PUBLICATION.status\` to \`approved\`, record approver and date, rebuild
 - [ ] Add the canonical to the sitemap with a truthful lastmod
-- [ ] Link to it from a real navigation entry — a sitemap entry is not navigation
+- [ ] Link to it from a real navigation entry. A sitemap entry is not navigation
 
 Publishing the page does not guarantee indexing, rich results or AI citations.
 `;
 fs.writeFileSync(path.join(pkgDir, 'README.md'), readme, 'utf8');
 
-// --- 6. Manifest with checksums ---------------------------------------------
+// --- 6. Reference documents --------------------------------------------------
+// The sourcing and the review record travel with the page. Whoever receives
+// this folder can check any sentence on the page without being given access to
+// the repository, which is the whole point of shipping the citations.
+const refDocs = [
+  ['transparency-if-we-are-late-citations.md', 'sources-and-citations.md'],
+  ['transparency-if-we-are-late-handoff.md', 'editorial-review-and-handoff.md'],
+];
+for (const [src, as] of refDocs) {
+  const from = path.join(root, '..', 'docs', src);
+  if (!fs.existsSync(from)) {
+    console.error(`❌ docs/${src} not found. The package must ship its sourcing.`);
+    process.exit(1);
+  }
+  // The docs link to each other by their repository filenames, which do not
+  // exist in the package. Rewrite those links to the packaged names so the
+  // cross-reference still resolves for a reader who only has this folder.
+  let text = fs.readFileSync(from, 'utf8');
+  for (const [otherSrc, otherAs] of refDocs) {
+    text = text.split(otherSrc).join(otherAs);
+  }
+  fs.writeFileSync(path.join(pkgDir, as), text, 'utf8');
+}
+
+
+// --- 7. Manifest with checksums ---------------------------------------------
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
