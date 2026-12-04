@@ -19,7 +19,7 @@ Dates below are the dates the document was read for this page.
 
 | # | Document | Official reference | Read | URL |
 | --- | --- | --- | --- | --- |
-| C1 | The Real Estate (Regulation and Development) Act, 2016 | Act No. 16 of 2016, Gazette of India Extraordinary, 26 March 2016, as originally enacted | 3 Dec 2026 | https://maharera.maharashtra.gov.in/sites/default/files/acts/Real_Estate_Act_2016-26-03-2016.pdf |
+| C1 | The Real Estate (Regulation and Development) Act, 2016 | Act No. 16 of 2016. Assented to 25 March 2016, published in the Gazette of India 26 March 2016, text as originally enacted | 3 Dec 2026 | https://maharera.maharashtra.gov.in/sites/default/files/acts/Real_Estate_Act_2016-26-03-2016.pdf |
 
 Obtained from the MahaRERA portal because `indiacode.nic.in` and
 `legislative.gov.in` refused automated requests. The file is the Gazette text,
@@ -30,12 +30,12 @@ not a restatement.
 | # | State | Document | Official reference | Read | URL |
 | --- | --- | --- | --- | --- | --- |
 | S1 | Maharashtra | Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 | Maharashtra Government Gazette, April 2017 | 3 Dec 2026 | https://maharera.maharashtra.gov.in/sites/default/files/rules_grs_circulars/Maharashtra_Real_Estate_Regulation_and_Development_Registration_of_Real_Estate_Projects_Registration_of_Real_Estate_Agents_Rates_of_Interest_and_Disclosures_on_Website_Rules_2017.pdf |
-| S2 | Tamil Nadu | Tamil Nadu Real Estate (Regulation and Development) Rules, 2017 | G.O.(Ms.)No.112, 22 June 2017; Gazette Extraordinary Issue No. 188 | 3 Dec 2026 | https://rera.tn.gov.in/homePageFiles/Rules.pdf |
+| S2 | Tamil Nadu | Tamil Nadu Real Estate (Regulation and Development) Rules, 2017, in force from 22 June 2017 | G.O.(Ms.)No.112, 22 June 2017; Gazette Extraordinary Issue No. 188 | 3 Dec 2026 | https://rera.tn.gov.in/homePageFiles/Rules.pdf |
 | S3 | Telangana | Telangana State Real Estate (Regulation and Development) Rules, 2017 | G.O.Ms.No.202, 31 July 2017 | 3 Dec 2026 | https://rerait.telangana.gov.in/PDF/Telangana%20State%20Real%20Estate%20_Regulation%20and%20Development_%20Rules-2017.pdf |
-| S4 | Haryana | Haryana Real Estate (Regulation and Development) (Amendment) Rules | Haryana Government Gazette Extraordinary, 12 September 2019 | 3 Dec 2026 | https://haryanarera.gov.in/regulations/haryana_Real_Estate_Regulation_and_Development_Amendment_gurugram.pdf |
-| S5 | West Bengal | West Bengal Real Estate (Regulation and Development) Rules | Kolkata Gazette Extraordinary, 27 July 2021 | 3 Dec 2026 | https://rera.wb.gov.in/img/pdf/West-Bengal-Real-Estate-Rules.pdf |
+| S4 | Haryana | Haryana Real Estate (Regulation and Development) Amendment Rules, 2019 | Haryana Government Gazette Extraordinary, 12 September 2019 | 3 Dec 2026 | https://haryanarera.gov.in/regulations/haryana_Real_Estate_Regulation_and_Development_Amendment_gurugram.pdf |
+| S5 | West Bengal | West Bengal Real Estate (Regulation and Development) Rules, 2021 | Kolkata Gazette Extraordinary, 27 July 2021 | 3 Dec 2026 | https://rera.wb.gov.in/img/pdf/West-Bengal-Real-Estate-Rules.pdf |
 | S6 | Uttar Pradesh | Uttar Pradesh Real Estate (Regulation and Development) Rules, 2016, English translation | Notification No. 1438/Eight-3-16-65Vividh/16, 27 October 2016 | 3 Dec 2026 | https://www.up-rera.in/pdf/rera.pdf |
-| S7 | Karnataka | The Karnataka Real Estate (Regulation and Development) Rules, 2017 | Karnataka Gazette Extraordinary Part IVA No. 662, 11 July 2017, carrying Housing Secretariat Notification No. DOH 109 KHB 2017 dated 10 July 2017 | 4 Dec 2026 | http://dpal.karnataka.gov.in/storage/pdf-files/Kanunu%20padakosha%20PDF%20Files/The%20Karnataka%20Real%20Estate%20(Regulation%20and%20Development)%20Rules,%202017%20(Eng).pdf |
+| S7 | Karnataka | The Karnataka Real Estate (Regulation and Development) Rules, 2017 | Karnataka Gazette, Part IVA, No. 662, 11 July 2017, carrying Housing Secretariat Notification No. DOH 109 KHB 2017 dated 10 July 2017. The English text of the header does not use the word Extraordinary | 4 Dec 2026 | http://dpal.karnataka.gov.in/storage/pdf-files/Kanunu%20padakosha%20PDF%20Files/The%20Karnataka%20Real%20Estate%20(Regulation%20and%20Development)%20Rules,%202017%20(Eng).pdf |
 | S8 | Delhi | National Capital Territory of Delhi Real Estate (Regulation and Development) (General) Rules, 2016 | G.S.R. 1085(E), 24 November 2016, Gazette of India Extraordinary, Part II section 3 sub-section (i) | 4 Dec 2026 | https://rera.mohua.gov.in/images/rules-under-rera-pdf/Delhi%20RERA%20Rules.pdf |
 
 Two of these came from somewhere other than the state regulator, and the page
@@ -45,8 +45,9 @@ says so:
   10 MB fetch limit in this session, and the portal's Kannada file is the
   authoritative-language text, which does not yield extractable English. The copy
   used is the Karnataka Department of Parliamentary Affairs and Legislation's
-  English publication of the gazette notification. The K-RERA copy is cited
-  alongside it on the page as the regulator's own version:
+  English publication of the gazette notification. The K-RERA portal lists a file
+  under the same title, which was not read for this page. It is cited alongside, and
+  labelled as unread, so a reader can go to the regulator:
   https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf
 - **S8, Delhi.** Delhi's rules are made by the Central Government, and
   `rera.delhi.gov.in` did not respond on either 3 or 4 December 2026. The copy
@@ -58,14 +59,15 @@ says so:
 | # | Amends | Document | Read | What it changes | URL |
 | --- | --- | --- | --- | --- | --- |
 | A1 | S1 | Maharashtra Amendment Rules, notified 6 June 2019 | 3 Dec 2026 | Annexure A provisions on conveyance, brokerage, fees and development cost. Rules 18 and 19 untouched | listed on https://maharera.maharashtra.gov.in/rules |
-| A2 | S7 | Karnataka Real Estate (Regulation and Development) (First Amendment) Rules, 2020, Gazette IVA No. 2000 of 15 June 2020, notification dated 12 June 2020 | 4 Dec 2026 | Inserts rule 8A and Annexure A, the agreement for sale. Rules 16 and 17 untouched | https://dpal.karnataka.gov.in/storage/pdf-files/16of2016RealEstate(regulationDevelopment)(FirstAmendment)Rules2020.pdf |
+| A2 | S7 | Karnataka Real Estate (Regulation and Development) (First Amendment) Rules, 2020, notification dated 12 June 2020, gazetted 15 June 2020. The gazette number in the scan is not legible with confidence, so it is omitted here | 4 Dec 2026 | Inserts rule 8A and Annexure A, the agreement for sale. Rules 16 and 17 untouched | https://dpal.karnataka.gov.in/storage/pdf-files/16of2016RealEstate(regulationDevelopment)(FirstAmendment)Rules2020.pdf |
 | A3 | S7 | Karnataka Amendment Rules, 2021, No. DOH 25 RERA 2020 dated 13 May 2021, Gazette IVA No. 530 | 4 Dec 2026 | Adds clause (e) to rule 3(3), a registration-fee exemption for PMAY (Urban) affordable housing in partnership. Rules 16 and 17 untouched | https://dpal.karnataka.gov.in/storage/pdf-files/16of2016RealEstate(RegulationandDevelopment)Rules2021.pdf |
 | A4 | S7 | Karnataka Amendment Rules, 2022, No. DOH 02 RERA 2019 (P-2) dated 17 May 2022, Gazette IVA No. 284 | 4 Dec 2026 | Substitutes clause (b) of rule 19(1), on the pay of Members of the Authority. Rules 16 and 17 untouched | https://dpal.karnataka.gov.in/storage/pdf-files/16of2016RealEstateRegulationandDevelopmentAmendmentRules,2022_watermark.pdf and https://dpal.karnataka.gov.in/storage/pdf-files/(16%20of%202016)%20Real%20Estate%20(Regulation%20and%20Development)%20(A)%20Rules%202022.pdf |
 | A5 | S8 | NCT of Delhi Real Estate (Regulation and Development) (General) Amendment Rules, 2026, G.S.R. 553(E), 1 July 2026 | 4 Dec 2026 | Omits one row from the penalty table in rule 32(1), following the Jan Vishwas (Amendment of Provisions) Act, 2026. Rules 15 and 16 untouched | https://rera.mohua.gov.in/images/rules-under-rera-pdf/NCT%20of%20Delhi.pdf |
 
-The Karnataka department publishes two files for A4. They are byte-different but
-the same notification, confirmed by reading both rather than by trusting the file
-names.
+The legislation department lists three Karnataka amendment notifications, and
+publishes two files for A4. Those two are byte-different but the same notification,
+confirmed by reading both rather than by trusting the file names. No search was made
+for anything notified after 2022.
 
 ### Prescribed agreements
 
@@ -139,17 +141,18 @@ they are. Your executed agreement governs.
    rules page but published as a scanned image with no text layer. Whether it
    touches rule 15 or 16 is unconfirmed, and the page says so.
 2. **Amendment trails not searched.** Only Maharashtra (to June 2019), Karnataka
-   (all four amendments) and Delhi (to July 2026) have had their amendment trail
-   checked. For Tamil Nadu, Telangana, Haryana, West Bengal and Uttar Pradesh the
+   (the three notifications its legislation department lists, to May 2022) and Delhi
+   (to July 2026) have had their amendment trail checked. For Tamil Nadu, Telangana, Haryana, West Bengal and Uttar Pradesh the
    page rests on the document dated in section 1 and no search was made for later
    amendments. Haryana's row already rests on an amendment notification of 2019
    and West Bengal's on a 2021 gazette.
 3. **Central amendments to the Act.** C1 is the text as originally enacted. Its
    s.1 still excludes Jammu and Kashmir. Later central amendments were not checked.
-4. **UP Real Estate Appellate Tribunal order on rule 15.** A tribunal order
-   appears to have noted the same misprint this page describes, which would be
-   useful corroboration, but `efilingreat.up.gov.in` presents an incomplete TLS
-   chain and the order could not be read. The page therefore rests only on the
+4. **UP Real Estate Appellate Tribunal order on rule 15.** A web search returned a
+   summary suggesting a tribunal order has noted the same misprint this page
+   describes, which would be useful corroboration. The order itself was not read:
+   `efilingreat.up.gov.in` presents an incomplete TLS chain. The only basis for that
+   possibility is a search-result summary, which is not evidence. The page therefore rests only on the
    rules document itself, which is sufficient, and makes no claim about what any
    tribunal has held.
 5. **The Delhi regulator's own site.** `rera.delhi.gov.in` never responded. The
@@ -182,8 +185,8 @@ they are. Your executed agreement governs.
    model agreement defers to "the rate prescribed in the Rules", so it adds nothing
    to the rate question.
 4. **A published summary on taxguru.in** stating the Tamil Nadu benchmark as the
-   prime lending rate. Consulted on 3 December 2026 only to confirm that a
-   widely-read summary contradicts the gazette. It is not a source for any claim on
+   prime lending rate. Consulted on 3 December 2026 only to confirm that a published
+   summary contradicts the gazette. It is not a source for any claim on
    the page, and the page refers to it only as "at least one published summary".
 
 ---

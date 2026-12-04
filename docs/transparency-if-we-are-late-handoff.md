@@ -131,7 +131,7 @@ Findings worth carrying into legal review:
    unless provided otherwise under the Rules" within forty-five days, and for an
    allottee who does not withdraw defers to "the rate prescribed in the Rules",
    payable within forty-five days of becoming due. Note the **+1%**, against +2%
-   in the four verified MCLR states — and note that the clause defers back to the
+   in the six verified marginal-cost states — and note that the clause defers back to the
    Rules, which is where the gap is.
 
    **This paragraph is a developer publicly identifying a defect in its
@@ -176,24 +176,24 @@ PDF on the K-RERA portal is over the fetch size cap in this session, and the
 Kannada copy is the authoritative-language text, which does not yield extractable
 English. The text used instead is the English copy published by the Karnataka
 Department of Parliamentary Affairs and Legislation, which is the gazette
-notification itself: Karnataka Gazette Extraordinary, Part IVA, No. 662, Bengaluru,
+notification itself: Karnataka Gazette, Part IVA, No. 662, Bengaluru,
 11 July 2017, carrying Housing Secretariat Notification No. DOH 109 KHB 2017 dated
 10 July 2017. Rule 16 sets the rate at the State Bank of India highest marginal
 cost of lending rate plus two percent. Rule 17 gives **sixty days** from the date
 the refund becomes due, which is a window no other state here uses.
 
-All four amendment notifications were read in full, and none touches rule 16 or
-rule 17:
+The three amendment notifications the legislation department lists were read in
+full, and none touches rule 16 or rule 17:
 
 | Amendment | Gazette | What it changes |
 | --- | --- | --- |
-| First Amendment Rules, 2020 | Gazette IVA No. 2000, 15 June 2020; notification dated 12 June 2020 | Inserts rule 8A and Annexure A, the agreement for sale |
+| First Amendment Rules, 2020 | Notification dated 12 June 2020, gazetted 15 June 2020 | Inserts rule 8A and Annexure A, the agreement for sale |
 | Amendment Rules, 2021 | No. DOH 25 RERA 2020, dated 13 May 2021, Gazette No. 530 | Adds a registration-fee exemption for PMAY affordable housing to rule 3(3) |
 | Amendment Rules, 2022 | No. DOH 02 RERA 2019 (P-2), dated 17 May 2022, Gazette No. 284 | Substitutes clause (b) of rule 19(1), on the pay of Members |
 
 The department publishes two files for the 2022 amendment. They are byte-different
 but the same notification, confirmed by reading both rather than by trusting the
-file names.
+file names. No search was made for anything notified after 2022.
 
 Reading the documents rather than the summaries of them earned its keep: at least
 one published summary states the Tamil Nadu rate as the *prime lending rate* plus

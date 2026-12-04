@@ -345,9 +345,10 @@ Every figure in this table was read in the state&rsquo;s own rules document, not
               <h3>The benchmark moves</h3>
               <p>
                 MCLR and prime lending rate are published by the State Bank of India and change over
-                time, so the figure applied to a claim depends on the date. Some rules say what
-                happens if the benchmark itself goes away. Delhi&rsquo;s rule 15 carries this
-                proviso: &ldquo;{QUOTES.dl_rule15_proviso}&rdquo;
+                time, so the figure applied to a claim depends on the date. Several of these rules say
+                what happens if the benchmark itself goes away: Tamil Nadu, Telangana, Haryana and
+                Delhi each add a proviso to that effect. Delhi&rsquo;s reads:
+                &ldquo;{QUOTES.dl_rule15_proviso}&rdquo;
               </p>
             </div>
           </div>

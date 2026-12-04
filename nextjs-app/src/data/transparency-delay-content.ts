@@ -40,7 +40,7 @@ export const SOURCES: SourceRef[] = [
     id: 'act',
     label: 'The Real Estate (Regulation and Development) Act, 2016 (No. 16 of 2016)',
     url: 'https://maharera.maharashtra.gov.in/sites/default/files/acts/Real_Estate_Act_2016-26-03-2016.pdf',
-    note: 'Gazette of India Extraordinary text, dated 25 March 2016, as originally enacted. Sections 2(za), 4, 6, 11, 18, 19, 31 and 71 are quoted on this page. Read 3 December 2026; later central amendments were not checked.',
+    note: 'Gazette of India text as originally enacted: the Act received the President\u2019s assent on 25 March 2016 and was published on 26 March 2016. Sections 2(za), 4, 6, 11, 18, 19, 31 and 71 are quoted on this page. Read 3 December 2026; later central amendments were not checked.',
   },
   {
     id: 'mh-rules',
@@ -57,7 +57,7 @@ export const SOURCES: SourceRef[] = [
     url:
       'http://dpal.karnataka.gov.in/storage/pdf-files/Kanunu%20padakosha%20PDF%20Files/The%20Karnataka%20Real%20Estate%20(Regulation%20and%20Development)%20Rules,%202017%20(Eng).pdf',
     note:
-      'Karnataka Gazette Extraordinary, Part IVA, No. 662, 11 July 2017, carrying Notification No. DOH 109 KHB 2017 dated 10 July 2017. Rules 16 and 17 are quoted on this page. Read 4 December 2026 in the English copy published by the Karnataka Department of Parliamentary Affairs and Legislation, together with the amendment notifications of 2020, 2021 and 2022, none of which touches either rule.',
+      'Karnataka Gazette, Part IVA, No. 662, 11 July 2017, carrying Housing Secretariat Notification No. DOH 109 KHB 2017 dated 10 July 2017. Rules 16 and 17 are quoted on this page. Read 4 December 2026 in the English copy published by the Karnataka Department of Parliamentary Affairs and Legislation, together with the three amendment notifications that department lists, of 2020, 2021 and 2022, none of which touches either rule.',
   },
   {
     id: 'dl-rules',
@@ -211,17 +211,17 @@ export const STATE_RULES: StateRule[] = [
     portal: 'https://rera.karnataka.gov.in',
     verified: true,
     rateRule: 'Rule 16',
-    rate: 'Highest marginal cost of lending rate of the State Bank of India plus two percent',
+    rate: 'State Bank of India highest marginal cost of lending rate plus two percent',
     refundRule: 'Rule 17',
     refund: 'Sixty days from the date the refund becomes due',
     sourceLabel:
-      'Karnataka Rules, 2017 (Karnataka Gazette Extraordinary Part IVA No. 662, 11 July 2017; Notification No. DOH 109 KHB 2017 dated 10 July 2017)',
+      'Karnataka Rules, 2017 (Karnataka Gazette Part IVA No. 662, 11 July 2017; Housing Secretariat Notification No. DOH 109 KHB 2017 dated 10 July 2017)',
     sourceUrl:
       'http://dpal.karnataka.gov.in/storage/pdf-files/Kanunu%20padakosha%20PDF%20Files/The%20Karnataka%20Real%20Estate%20(Regulation%20and%20Development)%20Rules,%202017%20(Eng).pdf',
-    extraSourceLabel: 'The same rules on the K-RERA portal',
+    extraSourceLabel: 'The same rules as listed on the K-RERA portal, not read for this page',
     extraSourceUrl: 'https://rera.karnataka.gov.in/resources/staticpage/FinalRERA_Rules-2017.pdf',
     note:
-      'The text quoted is from the English copy published by the Karnataka Department of Parliamentary Affairs and Legislation, which is the gazette notification itself; the K-RERA portal hosts the same rules as a larger bilingual file. All four amendment notifications were read: the First Amendment Rules, 2020 insert rule 8A and Annexure A on the agreement for sale, the Amendment Rules, 2021 add a registration-fee exemption to rule 3, and the Amendment Rules, 2022 substitute a clause in rule 19 on the pay of Members. None of them touches rule 16 or rule 17.',
+      'The text quoted is from the English copy published by the Karnataka Department of Parliamentary Affairs and Legislation, which is the gazette notification itself. The K-RERA portal lists a file under the same title; it is over the size limit this page\u2019s checks could fetch and was not read here. The three amendment notifications that the legislation department lists were all read: the First Amendment Rules, 2020 insert rule 8A and Annexure A on the agreement for sale, the Amendment Rules, 2021 add a registration-fee exemption to rule 3, and the Amendment Rules, 2022 substitute a clause in rule 19 on the pay of Members. None of them touches rule 16 or rule 17. No search was made for anything notified after 2022.',
   },
   {
     state: 'Delhi',
@@ -229,7 +229,7 @@ export const STATE_RULES: StateRule[] = [
     portal: 'https://rera.delhi.gov.in',
     verified: true,
     rateRule: 'Rule 15',
-    rate: 'Highest Marginal Cost of Funds based Lending Rate of the State Bank of India plus two per cent',
+    rate: 'State Bank of India highest Marginal Cost of Funds based Lending Rate plus two per cent',
     refundRule: 'Rule 16',
     refund: 'Forty-five days from the date the refund becomes due',
     sourceLabel:
@@ -238,7 +238,7 @@ export const STATE_RULES: StateRule[] = [
     extraSourceLabel: 'NCT of Delhi General Amendment Rules, 2026 (G.S.R. 553(E), 1 July 2026)',
     extraSourceUrl: 'https://rera.mohua.gov.in/images/rules-under-rera-pdf/NCT%20of%20Delhi.pdf',
     note:
-      'These rules were made by the Central Government rather than by a state government. Rule 15 names the benchmark as the \u201cMarginal Cost of Funds based Lending Rate\u201d, where the other states verified here say \u201cMarginal Cost of Lending Rate\u201d, and it adds a proviso for a replacement benchmark if the State Bank of India stops using that one. The 2026 Amendment Rules were checked: they omit one row from the penalty table in rule 32 and leave rules 15 and 16 untouched.',
+      'These rules were made by the Central Government rather than by a state government. Rule 15 names the benchmark as the Marginal Cost of Funds based Lending Rate, where the other states verified here name the marginal cost of lending rate, and it adds a proviso for a replacement benchmark if the State Bank of India stops using that one. The 2026 Amendment Rules were checked: they omit one row from the penalty table in rule 32 and leave rules 15 and 16 untouched.',
   },
 ];
 
@@ -270,7 +270,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'What interest rate applies to a delay?',
-    a: 'The Act does not fix one national rate; it says "such rate as may be prescribed", and each state prescribes its own through its RERA rules. Maharashtra, Tamil Nadu, Telangana and Haryana all set it at the State Bank of India\'s highest Marginal Cost of Lending Rate plus two per cent. West Bengal is the outlier: Rule 17 of its 2021 Rules uses the State Bank of India prime lending rate plus two per cent instead. Check the rule for the state where your project is registered, and the rate named in your own agreement.',
+    a: 'The Act does not fix one national rate; it says "such rate as may be prescribed", and each state prescribes its own through its RERA rules. Maharashtra, Tamil Nadu, Telangana, Haryana and Karnataka all set it at the State Bank of India\'s highest marginal cost of lending rate plus two per cent, and Delhi at the State Bank of India highest Marginal Cost of Funds based Lending Rate plus two per cent. West Bengal is the outlier: Rule 17 of its 2021 Rules uses the State Bank of India prime lending rate plus two per cent instead. Check the rule for the state where your project is registered, and the rate named in your own agreement.',
   },
   {
     q: 'Is the interest rate the same for me and for the developer?',
@@ -278,7 +278,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How quickly must a refund be paid?',
-    a: 'That depends on the state, and the spread is wide. Maharashtra gives the promoter thirty days from the date the refund becomes due; West Bengal and Uttar Pradesh give forty-five; Tamil Nadu and Telangana give ninety. Haryana also gives ninety days, but counts them from the date the Authority orders the refund rather than from the date it fell due, which can be considerably later. Maharashtra additionally requires the promoter to report every refund to the Authority within thirty days.',
+    a: 'That depends on the state, and the spread is wide. Maharashtra gives the promoter thirty days from the date the refund becomes due; West Bengal, Uttar Pradesh and Delhi give forty-five; Karnataka gives sixty; Tamil Nadu and Telangana give ninety. Haryana also gives ninety days, but counts them from the date the Authority orders the refund rather than from the date it fell due, which can be considerably later. Maharashtra additionally requires the promoter to report every refund to the Authority within thirty days.',
   },
   {
     q: 'What can legitimately extend the committed date?',
