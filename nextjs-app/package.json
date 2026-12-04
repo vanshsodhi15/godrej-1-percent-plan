@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/package-deliverables.js",
-    "postbuild": "node scripts/flatten-deliverables.js && node scripts/validate-campaign-deliverables.js && node scripts/package-diwali-blog.mjs && node scripts/validate-diwali-blog.mjs && node scripts/package-transparency-page.mjs && node scripts/validate-transparency-page.mjs",
+    "postbuild": "node scripts/flatten-deliverables.js && node scripts/validate-campaign-deliverables.js && node scripts/package-diwali-blog.mjs && node scripts/validate-diwali-blog.mjs && node scripts/package-transparency-page.mjs && node scripts/validate-transparency-page.mjs && node scripts/package-verano-pages.mjs && node scripts/validate-verano-factbook.mjs",
     "validate:diwali": "node scripts/validate-diwali-blog.mjs",
     "start": "next start",
     "lint": "eslint",
-    "validate:transparency": "node scripts/validate-transparency-page.mjs"
+    "validate:transparency": "node scripts/validate-transparency-page.mjs",
+    "validate:verano": "node scripts/validate-verano-factbook.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.71.0",

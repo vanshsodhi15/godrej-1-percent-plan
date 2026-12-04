@@ -503,10 +503,19 @@ export const DELIVERY_GAPS: { item: string; owner: string; factbookRow: string }
 /* Phrases the gate refuses                                                   */
 /* ------------------------------------------------------------------------- */
 
-/** Each entry is a restriction the business set in the filled factbook, turned
- *  into something a build can check. A reviewer will not catch these reliably
- *  in two thousand words; a regex will. */
-export const BANNED_PHRASES: { pattern: string; why: string }[] = [
+/**
+ * Restrictions the business set in the filled factbook, turned into something a
+ * build can check. A reviewer will not reliably catch these in two thousand
+ * words; a regex will.
+ *
+ * Two tiers, because one tier was wrong. A flat ban on "91% open" failed the
+ * page for the sentence that exists to retire the 91% claim. Naming a figure in
+ * order to disown it is the opposite of publishing it, so those move to
+ * MUST_QUALIFY: they may appear, but only in a sentence that also disclaims
+ * them. FORBIDDEN stays absolute, because the page has no reason to use any of
+ * those phrases even in a negation; rewrite the sentence instead.
+ */
+export const FORBIDDEN_PHRASES: { pattern: string; why: string }[] = [
   {
     pattern: 'low density',
     why: 'Factbook row 23: the public numbers, about 55 to 65 homes per acre, do not support the label for four towers of about forty floors.',
@@ -516,14 +525,6 @@ export const BANNED_PHRASES: { pattern: string; why: string }[] = [
     why: 'Factbook row 11: this claim must not be published, and legal has still to draft approved wording.',
   },
   {
-    pattern: '91% open',
-    why: 'Factbook row 22: the 91% open or green figure is a third-party claim and is unverified.',
-  },
-  {
-    pattern: '81% open',
-    why: 'An AI-quoted figure with no Godrej or RERA source behind it.',
-  },
-  {
     pattern: 'guaranteed',
     why: 'No return, appreciation or delivery guarantee is permitted on a Godrej page.',
   },
@@ -531,6 +532,32 @@ export const BANNED_PHRASES: { pattern: string; why: string }[] = [
     pattern: 'sold out',
     why: 'Factbook row 20 records the 3 BHK as oversubscribed, which is not the same as sold out and is not approved inventory wording.',
   },
+];
+
+/** Figures that may be named only while being disowned in the same sentence. */
+export const MUST_QUALIFY: { pattern: string; why: string }[] = [
+  {
+    pattern: '91% open',
+    why: 'Factbook row 22: a third-party claim, unverified.',
+  },
+  {
+    pattern: '81% open',
+    why: 'An AI-quoted figure with no Godrej or RERA source behind it.',
+  },
+  {
+    pattern: 'more than 85%',
+    why: 'Supplied by the business as safe wording, but not reconcilable with the filed land-use table under any stated definition of open.',
+  },
+];
+
+/** A sentence naming a MUST_QUALIFY figure has to carry one of these. */
+export const QUALIFIERS = [
+  'in circulation',
+  'not sourced',
+  'unverified',
+  'third party',
+  'no position',
+  'not approved',
 ];
 
 /* ------------------------------------------------------------------------- */
