@@ -23,13 +23,21 @@ validate:transparency` runs the gate alone.
 
 ## Evidence ledger
 
-Every legal statement on the page is traceable to one of three primary documents.
-Each was downloaded from an official portal on 3 December 2026 and its text
-extracted locally; the specific sections and clauses in the table below were then
-read in that extracted text. Nothing here is summarised from memory or from
-commentary sites. The documents were not read cover to cover, so a provision
-elsewhere in them that qualifies one of these could have been missed — that is
-part of what legal review is for.
+**The full citation list is
+[`transparency-if-we-are-late-citations.md`](transparency-if-we-are-late-citations.md).**
+It names every document, its official gazette reference, where it was obtained,
+the date it was read, the amendment notifications checked against it, what could
+not be read, and what was read and deliberately not used. The table below is the
+short form: claim to locator.
+
+Every legal statement on the page is traceable to one of the primary documents
+listed in that file: the Act, eight state or union territory rule sets, five
+amendment notifications and two prescribed agreements. Each was
+obtained from an official portal and its text extracted locally; the sections and
+clauses below were then read in that extracted text. Nothing here is summarised
+from memory or from commentary sites. The documents were not read cover to cover,
+so a provision elsewhere in them that qualifies one of these could have been
+missed, which is part of what legal review is for.
 
 | Claim on the page | Source | Locator |
 | --- | --- | --- |
@@ -57,7 +65,9 @@ part of what legal review is for.
 | Publisher identity, CIN, address, enquiry email | `docs/sourced-facts.md` | live site, 18 April 2026 |
 
 Source URLs and their "checked" dates are printed on the page itself and stored in
-`SOURCES` in the content module.
+`SOURCES` and `STATE_RULES` in the content module. The citation file is the
+reviewer's copy of the same thing, with the documents that are not cited on the
+page added.
 
 **Currency of the sources.** The Act text is the Gazette of India version as
 originally enacted (its s.1 still excludes Jammu and Kashmir); later central
