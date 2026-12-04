@@ -176,7 +176,7 @@ const fb = checkPage({
   route: FB_ROUTE,
   file: 'gurugram/residential/godrej-verano/fact-book.html',
   label: 'fact book',
-  minFaqs: 8,
+  minFaqs: 11,
   ldTypes: ['Organization', 'WebSite', 'ApartmentComplex', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   links: [
     [`${SITE}${DR_ROUTE}`, 'the delivery record'],
@@ -201,6 +201,14 @@ if (fb) {
     fail(`fact book: the clubs total ${clubs.reduce((a, b) => a + b, 0)} sq ft, not 208000`);
   }
   if (!/4 BHK/.test(fb.text) || !/5 BHK/.test(fb.text)) fail('fact book: the 4 BHK or 5 BHK plan is missing');
+  /* Anything the business has not settled must send the reader to the sales
+     desk rather than simply going unanswered. */
+  const PHONE = '+91 124 495 6150';
+  if (!fb.text.includes(PHONE)) fail(`fact book: the sales number ${PHONE} does not appear`);
+  if (!fb.html.includes('href="tel:+911244956150"')) fail('fact book: the sales number is not dialable');
+  if (!/On request/.test(fb.text)) fail('fact book: the 4 BHK and 5 BHK prices are not marked on request');
+  const askCards = [...fb.html.matchAll(/class="vr-card vr-ask"/g)].length;
+  if (askCards < 6) fail(`fact book: only ${askCards} on-request answers, expected at least 6`);
 }
 
 /* ------------------------------------------------------ the delivery record */
@@ -272,7 +280,8 @@ if (failures.length > 0) {
 
 console.log(
   `Verano pages validation passed. Fact book: ${Object.keys(FACTS).length} supplied figures on the page, ` +
-    `payment plan totals 100%, clubs total ${FACTS.clubTotal} sq ft, 8 FAQs matched to the visible page. ` +
+    `payment plan totals 100%, clubs total ${FACTS.clubTotal} sq ft, 11 FAQs matched to the visible page, `+
+    `every unsettled question routed to the sales desk. ` +
     `Delivery record: all ${GURUGRAM.length} Gurugram projects present. Both: one canonical, one H1, ` +
     `working in-page navigation, references at the foot, no broker sources, no em dashes, and the two ` +
     `pages stay apart.`,

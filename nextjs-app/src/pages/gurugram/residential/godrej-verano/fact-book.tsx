@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import SEO from '@/components/SEO';
 import Layout from '@/components/Layout';
-import { VERANO_CSS } from '@/data/verano-ui';
+import { VERANO_ASK_CSS, VERANO_CSS } from '@/data/verano-ui';
 import {
   APPROVALS_APPLIED,
   APPROVALS_OBTAINED,
@@ -23,8 +23,10 @@ import {
   PAYMENT_PLAN,
   PRICE_EXTRAS,
   PROJECT,
+  ON_REQUEST,
   PROJECT_PAGE,
   PUBLISHER,
+  SALES,
   SITE,
   UNIT_NOTE,
   UPDATED,
@@ -43,6 +45,7 @@ const NAV = [
   ['payment', 'Payment plan'],
   ['approvals', 'Approvals'],
   ['possession', 'Possession'],
+  ['enquire', 'On request'],
   ['faqs', 'FAQs'],
 ];
 
@@ -120,7 +123,7 @@ export default function VeranoFactBook() {
     <Layout>
       <SEO title={TITLE} description={DESC} canonical={FACT_BOOK} ogImage="" schema={[ld(graph)]} />
       <Head>
-        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS + VERANO_ASK_CSS }} />
       </Head>
 
       <div className="vr">
@@ -206,7 +209,10 @@ export default function VeranoFactBook() {
                   {h.price ? (
                     <div className="price">{h.price}</div>
                   ) : (
-                    <div className="soon">Price on request from the sales team</div>
+                    <div className="price onreq">
+                      On request{' '}
+                      <a href={`tel:${SALES.phoneHref}`}>{SALES.phone}</a>
+                    </div>
                   )}
                   <div className="area">
                     {h.carpetSqm} sq m carpet, {h.carpetSqft} sq ft
@@ -341,6 +347,35 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
+          <section className="vr-sec" id="enquire">
+            <h2>Answers the sales team gives you</h2>
+            <p className="lede">
+              Some of what a buyer wants to know changes week to week, or is issued against a
+              specific unit. Rather than publish a figure that would be out of date by the time you
+              read it, here is what to ask for and who to ask.
+            </p>
+            <div className="vr-grid vr-g2">
+              {ON_REQUEST.map((o) => (
+                <div className="vr-card vr-ask" key={o.q}>
+                  <h3>{o.q}</h3>
+                  <p>{o.a}</p>
+                </div>
+              ))}
+            </div>
+            <div className="vr-ask-bar">
+              <div>
+                <strong>Godrej Verano sales team</strong>
+                <span>For the cost sheet, floor plans and current availability</span>
+              </div>
+              <div className="links">
+                <a className="vr-btn" href={`tel:${SALES.phoneHref}`}>
+                  {SALES.phone}
+                </a>
+                <a href={`mailto:${SALES.email}`}>{SALES.email}</a>
+              </div>
+            </div>
+          </section>
+
           <section className="vr-sec" id="faqs">
             <h2>Questions buyers ask</h2>
             <div className="vr-faq">
@@ -363,9 +398,13 @@ export default function VeranoFactBook() {
               Godrej Verano project page
             </a>
             <p style={{ marginTop: '1.2rem', marginBottom: 0, fontSize: '.9rem' }}>
-              Or write to{' '}
-              <a className="plain" href={`mailto:${PUBLISHER.enquiryEmail}`}>
-                {PUBLISHER.enquiryEmail}
+              Or call{' '}
+              <a className="plain" href={`tel:${SALES.phoneHref}`}>
+                {SALES.phone}
+              </a>{' '}
+              and write to{' '}
+              <a className="plain" href={`mailto:${SALES.email}`}>
+                {SALES.email}
               </a>
             </p>
           </div>

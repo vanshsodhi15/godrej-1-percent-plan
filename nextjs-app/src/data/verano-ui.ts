@@ -144,3 +144,20 @@ export const VERANO_CSS = `
   .vr-tbl th, .vr-tbl td { padding:.6rem .55rem; font-size:.88rem; }
 }
 `;
+
+/** The on-request treatment: used wherever the business has not settled an
+ *  answer yet, so a reader gets a phone number instead of a blank. */
+export const VERANO_ASK_CSS = `
+.vr-card .price.onreq { font-size:1.05rem; color:var(--deep); font-weight:600; }
+.vr-card .price.onreq a { color:var(--gold); font-weight:650; white-space:nowrap; }
+.vr-ask { border-left:3px solid var(--gold); }
+.vr-ask h3 { font-size:1rem; }
+.vr-ask-bar { margin-top:1.4rem; border:1px solid var(--line); border-radius:10px; background:var(--sand);
+  padding:1.3rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+  flex-wrap:wrap; }
+.vr-ask-bar strong { display:block; color:var(--deep); font-size:1.05rem; }
+.vr-ask-bar span { display:block; color:var(--mute); font-size:.9rem; margin-top:.2rem; }
+.vr-ask-bar .links { display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; }
+.vr-ask-bar .links a:not(.vr-btn) { color:var(--gold); font-size:.92rem; }
+@media (max-width:860px){ .vr-ask-bar { flex-direction:column; align-items:flex-start; } }
+`;

@@ -35,6 +35,15 @@ export const PUBLISHER = {
   enquiryPhone: '+911244956150',
 };
 
+/** The sales desk. Any question the business has not settled yet points here
+ *  rather than being left off the page or answered with a guess. */
+export const SALES = {
+  phone: '+91 124 495 6150',
+  phoneHref: '+911244956150',
+  email: 'godrej.verano@godrejproperties.com',
+  line: 'Please enquire with the Godrej Verano sales team.',
+};
+
 /* ------------------------------------------------------------------ project */
 
 export const PROJECT = {
@@ -112,14 +121,14 @@ export const HOME_TYPES: HomeType[] = [
     carpetSqm: '151.0',
     carpetSqft: 'about 1,625',
     price: null,
-    note: 'Dual aspect: the Aravallis on one side, low rise cityscape on the other.',
+    note: 'Dual aspect: the Aravallis on one side, low rise cityscape on the other. Price on request.',
   },
   {
     name: '5 BHK + Utility',
     carpetSqm: '194.9',
     carpetSqft: 'about 2,100',
     price: null,
-    note: 'The largest plan in the project, on the upper floors.',
+    note: 'The largest plan in the project, on the upper floors. Price on request.',
   },
 ];
 
@@ -210,6 +219,38 @@ export const APPROVALS_APPLIED = [
   { name: 'Fire scheme', date: 'applied 25 July 2026' },
 ];
 
+/* ------------------------------------------------------- ask the sales team */
+
+/** Questions buyers do ask and the project has not published an answer to yet.
+ *  Each one names what the sales team can give you, so a reader is pointed
+ *  somewhere useful instead of finding nothing. */
+export const ON_REQUEST = [
+  {
+    q: 'Price of the 4 BHK and the 5 BHK',
+    a: 'The 3 BHK ranges are published above. The 4 BHK and 5 BHK ranges are released on enquiry, along with the current cost sheet for the tower and floor you are looking at.',
+  },
+  {
+    q: 'The occupancy certificate date',
+    a: 'Possession is 31 August 2033. The stage-wise timeline towards the occupancy certificate, tower by tower, is shared by the sales team.',
+  },
+  {
+    q: 'Construction status of each tower',
+    a: 'Construction starts 1 September 2026. Current status per tower, with the date, is available from the sales team.',
+  },
+  {
+    q: 'Lifts per tower, and parking count per home',
+    a: 'The project is planned on N-1 parking. The lift count per tower and the exact parking allotment against your plan type come with the cost sheet.',
+  },
+  {
+    q: 'Floor plans, facing and availability',
+    a: 'Floor plates, the facing of a given unit and what is currently available change week to week. The sales team has the live inventory.',
+  },
+  {
+    q: 'What the final cost sheet includes',
+    a: 'The base price is on this page. IFMS, CAM, GST, stamp duty and any preferential location charge are additional, and the itemised sheet is issued on enquiry.',
+  },
+];
+
 /* ----------------------------------------------------------------- the FAQs */
 
 export const FACT_BOOK_FAQS = [
@@ -244,6 +285,18 @@ export const FACT_BOOK_FAQS = [
   {
     q: 'What clubs and amenities does Godrej Verano have?',
     a: 'Three clubs totalling about 2.08 lakh sq ft. The Racquet Club of about 87,000 sq ft carries pickleball, padel, badminton, squash, table tennis and an athletics track. The Beach Club of about 56,000 sq ft has a beach style pool, an indoor temperature controlled pool, a spa, a sauna, a yoga zone and the gymnasium. The Business Club and Social Lawn of about 65,000 sq ft carries a business lounge, a library, a games room, a creche and the kids playground.',
+  },
+  {
+    q: 'What is the price of a 4 BHK or a 5 BHK at Godrej Verano?',
+    a: 'The 4 BHK with utility is about 151 sq m of carpet area and the 5 BHK with utility is about 194.9 sq m. Prices for both plans are released on enquiry. Call the Godrej Verano sales team on +91 124 495 6150 or write to godrej.verano@godrejproperties.com for the current cost sheet.',
+  },
+  {
+    q: 'When is the occupancy certificate expected at Godrej Verano?',
+    a: 'Possession is 31 August 2033, which is the date declared to Haryana RERA. A stage-wise timeline towards the occupancy certificate, tower by tower, has not been published. Please enquire with the sales team on +91 124 495 6150.',
+  },
+  {
+    q: 'How many lifts and parking spaces does each home at Godrej Verano get?',
+    a: 'The project is planned on N-1 parking, so covered parking is allotted against every home bar one per tier. The lift count per tower and the exact parking allotment for a given plan come with the cost sheet. Please enquire on +91 124 495 6150.',
   },
   {
     q: 'Can a buyer purchase two homes at Godrej Verano?',
