@@ -71,7 +71,13 @@ if (fs.existsSync(favicon)) {
 }
 
 // --- 2. Inline globals.css so the page is readable standalone ---------------
-const globalsCss = fs.readFileSync(path.join(root, 'src', 'styles', 'globals.css'), 'utf8');
+// Comments are stripped: globals.css carries em dashes in its own comments, and
+// this file is the page Ethinos uploads, so the page source should not contain them.
+// Only comments are removed, so no rule and no rendered output can change.
+const globalsCss = fs
+  .readFileSync(path.join(root, 'src', 'styles', 'globals.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\n{3,}/g, '\n\n');
 html = html.replace('</head>', `<style data-inlined="globals.css">${globalsCss}</style>\n</head>`);
 
 // --- 3. Strip the Next.js runtime -------------------------------------------
@@ -99,7 +105,7 @@ const cmsHead = headInner
   .trim();
 fs.writeFileSync(
   path.join(pkgDir, 'cms-head.html'),
-  `<!--\n  Head tags for ${ROUTE}.\n  Merge these into the CMS template for this route WITHOUT duplicating tags\n  the template already emits (title, description, canonical, og:*, JSON-LD).\n  If the template already emits a canonical or a robots meta, reconcile them —\n  do not ship two.\n-->\n${cmsHead}\n`,
+  `<!--\n  Head tags for ${ROUTE}.\n  Merge these into the CMS template for this route WITHOUT duplicating tags\n  the template already emits (title, description, canonical, og:*, JSON-LD).\n  If the template already emits a canonical or a robots meta, reconcile them.\n  Do not ship two.\n-->\n${cmsHead}\n`,
   'utf8',
 );
 

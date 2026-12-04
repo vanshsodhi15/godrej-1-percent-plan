@@ -215,15 +215,28 @@ usable social image anyway. `SEO.tsx` now omits the tag when `ogImage` is `''`,
 and the gate fails if an `og:image` appears that is empty or not a raster file.
 Supply an approved 1200x630 image during review.
 
-**House style: no em dashes.** The page uses none. They read as machine-written,
-and the dash was doing work that a full stop, a colon or a comma does more plainly,
-so every one was rewritten rather than swapped for a substitute character. The one
-exemption is a verbatim quote: Section 18(1) of the Act itself reads "apartment,
-plot or building,—", and a quote is quoted as written. The gate enforces this. It
-strips the inlined CSS, the scripts and the tags, removes every string in the
-`QUOTES` module from what is left, and fails if an em dash survives anywhere in the
-remaining prose, in either the exported or the packaged HTML. Both directions were
-tested: injecting a dash into a sentence fails the build, and a verbatim quote
+**House style: no em dashes.** The page contains none at all, in the body, the head
+or the schema. They read as machine-written, and the dash was doing work that a full
+stop, a colon or a comma does more plainly, so every one was rewritten rather than
+swapped for a substitute character. A hyphen inside the MahaRERA clause 6 quote
+("delayed on account of - (i) war...") is the quoted document's own punctuation and
+stays.
+
+Verbatim quotes are exempt from the rule, because a quote is quoted as written.
+Section 18(1) of the Act reads "apartment, plot or building,—" with an em dash, so
+if that quote is ever rendered in full the dash stays. The page currently paraphrases
+18(1) rather than quoting it whole, so the exemption is latent, not in use.
+
+The gate enforces the rule across the whole document rather than the visible prose
+only, because the meta description, the `og:*` values and the JSON-LD are what search
+and social surfaces quote. It removes every string in the `QUOTES` module from the
+normalised text and fails if an em dash survives, in the exported HTML, in the
+packaged HTML and in `cms-head.html`, which becomes page source once the CMS pastes it
+in. The packager also strips comments from the inlined `globals.css`, which carries em
+dashes in its own comments; only comments are removed, and all 152 selectors, the
+custom properties, the `@font-face` and all five media queries were confirmed intact.
+Three negative tests and one positive were run: a dash in a sentence fails, a dash in
+the meta description fails, a dash in `cms-head.html` fails, and a verbatim quote
 carrying one still passes.
 
 **Schema.** One `@graph` block with `Organization`, `WebSite`, `WebPage`,

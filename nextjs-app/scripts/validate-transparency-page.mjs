@@ -83,15 +83,22 @@ function norm(s) {
 }
 
 
-/** Only what a reader sees: no scripts, no inlined CSS, no comments, no tags. */
-function visibleText(html) {
-  return norm(
-    html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<!--[\s\S]*?-->/g, ' ')
-      .replace(/<[^>]+>/g, ' '),
-  );
+/** Normalised text with every verbatim quote removed, so only our own prose is left. */
+function dashResidue(flatText) {
+  let residue = flatText;
+  for (const q of quotes) {
+    const n = norm(q);
+    if (n) residue = residue.split(n).join(' ');
+  }
+  return residue;
+}
+
+/** A readable window around the first offending dash, for the failure message. */
+function dashContext(flatText) {
+  const residue = dashResidue(flatText);
+  const i = residue.indexOf('\u2014');
+  if (i < 0) return '';
+  return `...${residue.slice(Math.max(0, i - 60), i + 60)}...`;
 }
 
 /**
@@ -373,22 +380,15 @@ for (const [label, file] of [
   }
 
   // --- house style: no em dashes outside a verbatim quote ---
-  // They read as machine-written, and the brand voice does not use them. The
-  // verbatim statute quotes are exempt, because a quote is quoted as written.
+  // They read as machine-written, and the brand voice does not use them. The check
+  // covers the WHOLE document, not just the visible prose: the meta description,
+  // the og:* values and the JSON-LD are what search and social surfaces quote.
+  // Verbatim statute quotes are exempt, because a quote is quoted as written.
   if (/&mdash;|&#8212;|&#x2014;/i.test(html)) {
     fail(`${label}: contains an em dash entity; rewrite the sentence instead`);
   }
-  let residue = visibleText(html);
-  for (const q of quotes) {
-    const n = norm(q);
-    if (n) residue = residue.split(n).join(' ');
-  }
-  if (residue.includes('\u2014')) {
-    const i = residue.indexOf('\u2014');
-    fail(
-      `${label}: em dash in prose outside a verbatim quote, near ` +
-        `"...${residue.slice(Math.max(0, i - 60), i + 60)}..."`,
-    );
+  if (dashResidue(flat).includes('\u2014')) {
+    fail(`${label}: em dash outside a verbatim quote, near "${dashContext(flat)}"`);
   }
 
   // --- sources must be cited ---
@@ -427,6 +427,19 @@ if (fs.existsSync(PACKAGED)) {
     for (const f of m.files || []) {
       if (!/^[0-9a-f]{64}$/.test(f.sha256)) fail(`packaged: bad checksum for ${f.path}`);
     }
+  }
+}
+
+// --- cms-head.html becomes page source once the CMS pastes it in ----------------
+const CMS_HEAD = path.join(root, 'Deliverables_Transparency', 'cms-head.html');
+if (fs.existsSync(CMS_HEAD)) {
+  const head = fs.readFileSync(CMS_HEAD, 'utf8');
+  if (/&mdash;|&#8212;|&#x2014;/i.test(head)) {
+    fail('cms-head: contains an em dash entity');
+  }
+  const flatHead = norm(head);
+  if (dashResidue(flatHead).includes('\u2014')) {
+    fail(`cms-head: em dash outside a verbatim quote, near "${dashContext(flatHead)}"`);
   }
 }
 

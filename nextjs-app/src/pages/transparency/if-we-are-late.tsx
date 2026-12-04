@@ -349,7 +349,7 @@ export default function IfWeAreLate() {
 
           <p style={{ marginTop: '1.5rem' }}>
             For the withdraw-and-refund route, the explanation to Section 2(za) sets the accrual
-            window: &ldquo;{QUOTES.s2za_refund_window}&rdquo; So it runs from payment, not from the date
+            window: &ldquo;{QUOTES.s2za_refund_window}&rdquo;. So it runs from payment, not from the date
             you complain. If you stay in the project, the proviso to Section 18(1)
             runs interest for every month of delay until possession is handed over.
           </p>
