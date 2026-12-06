@@ -193,6 +193,35 @@ export const PAYMENT_PLAN = [
   { stage: 'On offer of possession', percent: 5 },
 ];
 
+/** The base price a 3 BHK starts at, in rupees, used to work the payment plan
+ *  into money. Held as a number so the milestones cannot drift from it. */
+export const BASE_PRICE = 48000000;
+
+export const PRICING = {
+  startingPrice: 'Rs 4.80 Cr',
+  apr: 'Rs 22,000 to Rs 22,499',
+  aprNote: 'average price realisation per sq ft of saleable area',
+};
+
+/** Carpet as a share of saleable area, worked from Godrej's own numbers: the
+ *  carpet area filed with Haryana RERA against the starting price and the
+ *  average realisation per sq ft. Nothing here comes from a listing site.
+ *
+ *    1,184 sq ft carpet  (110 sq m, HRERA)
+ *    Rs 4.80 Cr / Rs 22,000 to 22,499 per sq ft  =  2,133 to 2,182 sq ft saleable
+ *    1,184 / ~2,150  =  about 55%
+ */
+export const CARPET_RATIO = {
+  carpetSqm: '110',
+  carpetSqft: '1,184',
+  saleableSqft: '2,133 to 2,182',
+  carpetShare: 'about 55%',
+  loading: 'about 80%',
+  clubPerHome: '330',
+  explanation:
+    'Loading is the difference between the saleable area a home is sold on and the carpet area inside its walls. At Godrej Verano the three clubs run to 2,08,000 sq ft across 630 homes, which is about 330 sq ft of club for every home, and that alone accounts for roughly a third of the loading. The rest is lobbies, corridors, lifts, staircases and services.',
+};
+
 export const PRICE_EXTRAS =
   'The price above is the base price. IFMS, CAM, GST, stamp duty and any preferential location charge are additional.';
 
@@ -305,6 +334,77 @@ export const FACT_BOOK_FAQS = [
   {
     q: 'Which part of Golf Course Extension Road is Godrej Verano in?',
     a: 'Sector 63A, Gurugram, on Golf Course Extension Road. The road connects directly to Golf Course Road, the Southern Peripheral Road and Sohna Road. IFC is about 1 km away, Cyber City about 11.2 km and the airport about 20.6 km.',
+  },
+];
+
+/* ---------------------------------------- the way people actually ask it */
+
+/** Buyers do not type like a brochure. These are the same questions in the
+ *  words people use, Hinglish included, because that is what gets searched and
+ *  what gets asked of an assistant. */
+export const FACT_BOOK_CASUAL_FAQS = [
+  {
+    q: 'Godrej Verano ka price kya hai?',
+    a: 'A 3 BHK starts at Rs 4.80 crore. The 3 BHK with utility runs from Rs 5.77 crore to Rs 7.00 crore. That works out at an average of Rs 22,000 to Rs 22,499 per sq ft of saleable area. Yeh base price hai, so stamp duty, GST, IFMS, CAM and any preferential location charge are extra.',
+  },
+  {
+    q: 'Verano mein possession kab milega?',
+    a: '31 August 2033. Yeh woh date hai jo Godrej Properties ne Haryana RERA ko declare ki hai, so it is the date the promoter is accountable for. Construction 1 September 2026 se shuru hoti hai.',
+  },
+  {
+    q: 'Loading kitni hai Godrej Verano mein?',
+    a: 'Around 80%. A 3 BHK has 1,184 sq ft of carpet area and is sold on roughly 2,150 sq ft of saleable area, so carpet is about 55% of what you pay for. Loading zyada isliye hai kyunki amenities bade hain: three clubs totalling 2,08,000 sq ft across 630 homes is about 330 sq ft of club per home, which is roughly a third of the loading on its own.',
+  },
+  {
+    q: 'Booking amount kitna lagta hai?',
+    a: '5% on application and another 5% within 18 days, so 10% in the first three weeks. On the Rs 4.80 crore starting price that is about Rs 24 lakh and Rs 24 lakh. The full milestone plan is on this page.',
+  },
+  {
+    q: 'Kya Godrej Verano RERA approved hai?',
+    a: 'Haan. Haryana RERA registration GGM/1081/813/2026/53, dated 11 August 2026, in the name of Godrej Properties Limited. The project is built under DTCP licence 129 of 2025 dated 23 July 2025, and the registration carries the land area, the approvals and the unit schedule.',
+  },
+  {
+    q: 'Parking milegi har flat ke saath?',
+    a: 'The project is planned on N-1 parking. The exact allotment against your plan type comes with the cost sheet, so please check with the sales team on +91 124 495 6150.',
+  },
+  {
+    q: '3 BHK mein actually kitni jagah milti hai?',
+    a: '110 sq m of carpet area, which is about 1,184 sq ft. Carpet area matlab the usable floor inside the walls of the home, balcony and common areas ke bina. This is the figure filed with Haryana RERA, not a super built-up number.',
+  },
+  {
+    q: 'Do flats le sakte hain kya same society mein?',
+    a: 'Haan, up to two. Godrej Properties allows at most two homes in the project against the same PAN or customer ID.',
+  },
+  {
+    q: 'Godrej Verano kahan hai exactly?',
+    a: 'Sector 63A, Gurugram, on Golf Course Extension Road. The road connects straight to Golf Course Road, the Southern Peripheral Road and Sohna Road. IFC is about 1 km, Cyber City about 11.2 km and the airport about 20.6 km.',
+  },
+  {
+    q: 'Maintenance aur baaki charges kitne honge?',
+    a: 'CAM and IFMS are charged over and above the base price, along with GST, stamp duty and any preferential location charge. The itemised cost sheet is issued on enquiry. Call +91 124 495 6150 for the current sheet.',
+  },
+];
+
+export const DELIVERY_CASUAL_FAQS = [
+  {
+    q: 'Godrej time pe possession deta hai kya?',
+    a: 'More than 5,600 homes have been handed over across all Godrej Properties projects in the last three and a half financial years, including close to 1,600 in the first half of FY27. In Gurugram, seven of the eighteen projects are past the possession date published for them. Project-wise committed against actual handover dates are not published here.',
+  },
+  {
+    q: 'Godrej ne Gurgaon mein kitne projects banaye hain?',
+    a: 'Eighteen residential projects in Gurugram. Seven are past their published possession date, nine are under construction and two do not publish a date. The full list with each project and its date is on this page.',
+  },
+  {
+    q: 'Possession late ho gaya toh kya hoga?',
+    a: 'RERA Act 2016 ke section 18 ke under you have two options: project se withdraw karke refund with interest le sakte hain, or stay in the project and claim interest for every month of delay. Rate aur refund window har state apne rules mein set karta hai.',
+  },
+  {
+    q: 'Godrej ka oldest project Gurgaon mein kaunsa hai?',
+    a: 'Godrej Summit in Sector 104, with a published possession date of March 2019. It is the earliest of the eighteen Gurugram projects by published date.',
+  },
+  {
+    q: 'Main khud kaise check karun ki project genuine hai?',
+    a: 'Har registered project ka public record hota hai with the state regulator, carrying the promoter, the land area, the approvals, the unit schedule and the declared completion date. Gurugram ke liye that is the Haryana Real Estate Regulatory Authority. Each project page on godrejproperties.com carries its own registration number in the disclaimer.',
   },
 ];
 

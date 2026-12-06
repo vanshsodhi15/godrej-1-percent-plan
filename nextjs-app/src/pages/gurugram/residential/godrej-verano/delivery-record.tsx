@@ -5,6 +5,7 @@ import { VERANO_CSS } from '@/data/verano-ui';
 import {
   CORRIDOR_PAGE,
   DELAY_RIGHTS_PAGE,
+  DELIVERY_CASUAL_FAQS,
   DELIVERY_CITATIONS,
   DELIVERY_FAQS,
   DELIVERY_RECORD,
@@ -30,6 +31,7 @@ const NAV = [
   ['protection', 'If possession is late'],
   ['verify', 'Verify it yourself'],
   ['faqs', 'FAQs'],
+  ['casual', 'Asked another way'],
 ];
 
 function ld(obj: unknown): string {
@@ -82,7 +84,7 @@ export default function VeranoDeliveryRecord() {
       {
         '@type': 'FAQPage',
         '@id': `${DELIVERY_RECORD}#faqs`,
-        mainEntity: DELIVERY_FAQS.map((f) => ({
+        mainEntity: [...DELIVERY_FAQS, ...DELIVERY_CASUAL_FAQS].map((f) => ({
           '@type': 'Question',
           name: f.q,
           acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -253,6 +255,21 @@ export default function VeranoDeliveryRecord() {
             <div className="vr-faq">
               {DELIVERY_FAQS.map((f, i) => (
                 <details key={f.q} open={i === 0}>
+                  <summary>{f.q}</summary>
+                  <p className="ans">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="vr-sec" id="casual">
+            <h2>Asked another way</h2>
+            <p className="lede">
+              The same answers, in the words buyers actually use when they ask us or search for it.
+            </p>
+            <div className="vr-faq">
+              {DELIVERY_CASUAL_FAQS.map((f) => (
+                <details key={f.q}>
                   <summary>{f.q}</summary>
                   <p className="ans">{f.a}</p>
                 </details>

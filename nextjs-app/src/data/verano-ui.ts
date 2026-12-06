@@ -161,3 +161,17 @@ export const VERANO_ASK_CSS = `
 .vr-ask-bar .links a:not(.vr-btn) { color:var(--gold); font-size:.92rem; }
 @media (max-width:860px){ .vr-ask-bar { flex-direction:column; align-items:flex-start; } }
 `;
+
+/** Estimated figures and the money column on the payment timeline. */
+export const VERANO_EST_CSS = `
+.vr-est { font-size:.9rem; color:var(--mute); background:var(--sand); border:1px dashed var(--line);
+  border-radius:8px; padding:.85rem 1.1rem; margin:0 0 1.2rem; line-height:1.6; }
+.vr-est strong { color:var(--gold); text-transform:uppercase; font-size:.8rem; letter-spacing:.05em; }
+.vr-pay .st { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; }
+.vr-pay .st b { color:var(--deep); font-variant-numeric:tabular-nums; white-space:nowrap;
+  font-weight:600; font-size:.95rem; }
+@media (max-width:860px){
+  .vr-pay .st { flex-direction:column; gap:.15rem; }
+  .vr-pay .st b { font-size:.9rem; color:var(--gold); }
+}
+`;

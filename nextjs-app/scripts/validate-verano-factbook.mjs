@@ -176,7 +176,7 @@ const fb = checkPage({
   route: FB_ROUTE,
   file: 'gurugram/residential/godrej-verano/fact-book.html',
   label: 'fact book',
-  minFaqs: 11,
+  minFaqs: 20,
   ldTypes: ['Organization', 'WebSite', 'ApartmentComplex', 'WebPage', 'FAQPage', 'BreadcrumbList'],
   links: [
     [`${SITE}${DR_ROUTE}`, 'the delivery record'],
@@ -209,6 +209,25 @@ if (fb) {
   if (!/On request/.test(fb.text)) fail('fact book: the 4 BHK and 5 BHK prices are not marked on request');
   const askCards = [...fb.html.matchAll(/class="vr-card vr-ask"/g)].length;
   if (askCards < 6) fail(`fact book: only ${askCards} on-request answers, expected at least 6`);
+
+  /* The rate the business released, and the carpet share worked from it. */
+  if (!fb.text.includes('Rs 22,000 to Rs 22,499')) fail('fact book: the per sq ft realisation range is missing');
+  if (!fb.text.includes('1,184')) fail('fact book: the 3 BHK carpet area in sq ft is missing');
+  if (!fb.text.includes('2,133 to 2,182')) fail('fact book: the derived saleable area is missing');
+  if (!/about 55%/.test(fb.text)) fail('fact book: the carpet share of saleable area is missing');
+
+  /* Rupee milestones are estimates and have to be labelled as such, and they
+     have to add back up to the starting price. */
+  if (!/estimated/i.test(fb.text)) fail('fact book: the rupee milestones are not marked estimated');
+  const money = [...fb.html.matchAll(/class="st">[\s\S]*?<b>Rs ([\d.]+) (Cr|lakh)<\/b>/g)]
+    .map((m) => Number(m[1]) * (m[2] === 'Cr' ? 1e7 : 1e5));
+  if (money.length !== 7) fail(`fact book: ${money.length} rupee milestones, expected 7`);
+  else {
+    const total = money.reduce((a, b) => a + b, 0);
+    if (Math.abs(total - 48000000) > 1) {
+      fail(`fact book: the rupee milestones total Rs ${total}, not the Rs 4.80 Cr starting price`);
+    }
+  }
 }
 
 /* ------------------------------------------------------ the delivery record */
@@ -224,7 +243,7 @@ const dr = checkPage({
   route: DR_ROUTE,
   file: 'gurugram/residential/godrej-verano/delivery-record.html',
   label: 'delivery record',
-  minFaqs: 4,
+  minFaqs: 9,
   ldTypes: ['Organization', 'WebSite', 'WebPage', 'ItemList', 'FAQPage', 'BreadcrumbList'],
   links: [
     [`${SITE}${FB_ROUTE}`, 'the fact book'],
@@ -234,6 +253,13 @@ const dr = checkPage({
 });
 
 if (dr) {
+  /* Both pages carry the questions in the words buyers use. */
+  for (const [page, text, probe] of [
+    ['fact book', fb?.text || '', 'Godrej Verano ka price kya hai?'],
+    ['delivery record', dr.text, 'Godrej time pe possession deta hai kya?'],
+  ]) {
+    if (!text.includes(probe)) fail(`${page}: the casually worded questions are missing`);
+  }
   for (const name of GURUGRAM) {
     if (!dr.text.includes(name)) fail(`delivery record: ${name} is missing`);
   }
@@ -280,7 +306,7 @@ if (failures.length > 0) {
 
 console.log(
   `Verano pages validation passed. Fact book: ${Object.keys(FACTS).length} supplied figures on the page, ` +
-    `payment plan totals 100%, clubs total ${FACTS.clubTotal} sq ft, 11 FAQs matched to the visible page, `+
+    `payment plan totals 100%, clubs total ${FACTS.clubTotal} sq ft, ${20 + 9} FAQs across both wordings matched to the visible page, `+
     `every unsettled question routed to the sales desk. ` +
     `Delivery record: all ${GURUGRAM.length} Gurugram projects present. Both: one canonical, one H1, ` +
     `working in-page navigation, references at the foot, no broker sources, no em dashes, and the two ` +

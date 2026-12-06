@@ -1,12 +1,14 @@
 import Head from 'next/head';
 import SEO from '@/components/SEO';
 import Layout from '@/components/Layout';
-import { VERANO_ASK_CSS, VERANO_CSS } from '@/data/verano-ui';
+import { VERANO_ASK_CSS, VERANO_CSS, VERANO_EST_CSS } from '@/data/verano-ui';
 import {
   APPROVALS_APPLIED,
   APPROVALS_OBTAINED,
   BOOKING_POLICY,
+  BASE_PRICE,
   BUILT_FORM,
+  CARPET_RATIO,
   CLUBS,
   CLUB_TOTAL_SQFT,
   CONNECTIVITY,
@@ -21,7 +23,9 @@ import {
   LAND,
   PARKING,
   PAYMENT_PLAN,
+  FACT_BOOK_CASUAL_FAQS,
   PRICE_EXTRAS,
+  PRICING,
   PROJECT,
   ON_REQUEST,
   PROJECT_PAGE,
@@ -47,7 +51,15 @@ const NAV = [
   ['possession', 'Possession'],
   ['enquire', 'On request'],
   ['faqs', 'FAQs'],
+  ['casual', 'Asked another way'],
 ];
+
+/** Milestone amounts are worked from the starting price, so they cannot drift
+ *  from it. They are estimates: a buyer's own cost sheet will differ. */
+function inr(pct: number): string {
+  const n = (BASE_PRICE * pct) / 100;
+  return n >= 1e7 ? `Rs ${(n / 1e7).toFixed(2)} Cr` : `Rs ${(n / 1e5).toFixed(0)} lakh`;
+}
 
 function ld(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -100,7 +112,7 @@ export default function VeranoFactBook() {
       {
         '@type': 'FAQPage',
         '@id': `${FACT_BOOK}#faqs`,
-        mainEntity: FACT_BOOK_FAQS.map((f) => ({
+        mainEntity: [...FACT_BOOK_FAQS, ...FACT_BOOK_CASUAL_FAQS].map((f) => ({
           '@type': 'Question',
           name: f.q,
           acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -123,7 +135,7 @@ export default function VeranoFactBook() {
     <Layout>
       <SEO title={TITLE} description={DESC} canonical={FACT_BOOK} ogImage="" schema={[ld(graph)]} />
       <Head>
-        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS + VERANO_ASK_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS + VERANO_ASK_CSS + VERANO_EST_CSS }} />
       </Head>
 
       <div className="vr">
@@ -224,6 +236,41 @@ export default function VeranoFactBook() {
             <div className="vr-note">
               <strong>About the areas.</strong> {UNIT_NOTE}
             </div>
+
+            <h3 id="loading" style={{ fontSize: '1.2rem', margin: '2.4rem 0 .5rem' }}>
+              What you pay per sq ft, and how much of it is carpet
+            </h3>
+            <p className="lede" style={{ marginBottom: '1.2rem' }}>
+              Across the project the average realisation is {PRICING.apr} per sq ft of saleable
+              area. Here is what that means against the carpet area actually filed with Haryana
+              RERA.
+            </p>
+            <div className="vr-grid vr-g3">
+              <div className="vr-card">
+                <h3>{CARPET_RATIO.carpetSqft} sq ft</h3>
+                <p>
+                  Carpet area of a 3 BHK, which is {CARPET_RATIO.carpetSqm} sq m. This is the
+                  usable floor inside the walls of the home.
+                </p>
+              </div>
+              <div className="vr-card">
+                <h3>{CARPET_RATIO.saleableSqft} sq ft</h3>
+                <p>
+                  The saleable area that works out to, taking the {PRICING.startingPrice} starting
+                  price against the realisation range above.
+                </p>
+              </div>
+              <div className="vr-card">
+                <h3>{CARPET_RATIO.carpetShare}</h3>
+                <p>
+                  Of the saleable area is carpet, so the loading is{' '}
+                  {CARPET_RATIO.loading}. What that buys you is set out below.
+                </p>
+              </div>
+            </div>
+            <div className="vr-note">
+              <strong>Why the loading is what it is.</strong> {CARPET_RATIO.explanation}
+            </div>
           </section>
 
           <section className="vr-sec" id="clubs">
@@ -281,11 +328,19 @@ export default function VeranoFactBook() {
               Seven milestones from application to possession. Two of them are tied to construction
               reaching a given floor, so the timing follows the build.
             </p>
+            <p className="vr-est">
+              Amounts shown are <strong>estimated</strong> on the Rs 4.80 crore starting price, to
+              show the shape of the cash flow. Your own cost sheet will carry the exact figures for
+              the unit you choose.
+            </p>
             <ul className="vr-pay">
               {PAYMENT_PLAN.map((p) => (
                 <li key={p.stage}>
                   <div className="pc">{p.percent}%</div>
-                  <div className="st">{p.stage}</div>
+                  <div className="st">
+                    {p.stage}
+                    <b>{inr(p.percent)}</b>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -381,6 +436,21 @@ export default function VeranoFactBook() {
             <div className="vr-faq">
               {FACT_BOOK_FAQS.map((f, i) => (
                 <details key={f.q} open={i === 0}>
+                  <summary>{f.q}</summary>
+                  <p className="ans">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="vr-sec" id="casual">
+            <h2>Asked another way</h2>
+            <p className="lede">
+              The same answers, in the words buyers actually use when they ask us or search for it.
+            </p>
+            <div className="vr-faq">
+              {FACT_BOOK_CASUAL_FAQS.map((f) => (
+                <details key={f.q}>
                   <summary>{f.q}</summary>
                   <p className="ans">{f.a}</p>
                 </details>
