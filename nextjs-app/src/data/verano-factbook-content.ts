@@ -128,14 +128,14 @@ export const HOME_TYPES: HomeType[] = [
     carpetSqm: '194.9',
     carpetSqft: 'about 2,100',
     price: null,
-    note: 'The largest plan in the project, on the upper floors. Price on request.',
+    note: 'The largest plan in the project. Price on request.',
   },
 ];
 
 export const UNIT_NOTE =
   'Carpet areas are as filed with Haryana RERA. The registered schedule runs from 18 sq m to 347.5 sq m across 37 entries and 630 homes, which includes service and non-residential entries alongside the apartment types above.';
 
-export const PARKING = 'N-1 parking, so covered parking is allotted against every home bar one per tier.';
+export const PARKING = 'The project is planned on N-1 parking. The allotment against a given plan type comes with the cost sheet.';
 
 /* ------------------------------------------------------------------- clubs */
 
@@ -170,7 +170,7 @@ export const CLUB_TOTAL_SQFT = '2,08,000';
 
 /** Distances Godrej Properties publishes on the project page. */
 export const DISTANCES = [
-  { place: 'One Horizon Center and the IFC offices', km: '1 km', mins: null },
+  { place: 'IFC', km: '1 km', mins: null },
   { place: 'Grand Hyatt, Sector 58', km: '2.2 km', mins: '4 min' },
   { place: 'Shri Ram Public School', km: '3.2 km', mins: '6 min' },
   { place: 'World Mark Gurgaon', km: '5.4 km', mins: '12 min' },
@@ -296,7 +296,7 @@ export const FACT_BOOK_FAQS = [
   },
   {
     q: 'How many lifts and parking spaces does each home at Godrej Verano get?',
-    a: 'The project is planned on N-1 parking, so covered parking is allotted against every home bar one per tier. The lift count per tower and the exact parking allotment for a given plan come with the cost sheet. Please enquire on +91 124 495 6150.',
+    a: 'The project is planned on N-1 parking. The lift count per tower and the exact parking allotment for a given plan come with the cost sheet. Please enquire on +91 124 495 6150.',
   },
   {
     q: 'Can a buyer purchase two homes at Godrej Verano?',
@@ -304,7 +304,7 @@ export const FACT_BOOK_FAQS = [
   },
   {
     q: 'Which part of Golf Course Extension Road is Godrej Verano in?',
-    a: 'Sector 63A, Gurugram, on Golf Course Extension Road. The road connects directly to Golf Course Road, the Southern Peripheral Road and Sohna Road. One Horizon Center and the IFC offices are about 1 km away, Cyber City about 11.2 km and the airport about 20.6 km.',
+    a: 'Sector 63A, Gurugram, on Golf Course Extension Road. The road connects directly to Golf Course Road, the Southern Peripheral Road and Sohna Road. IFC is about 1 km away, Cyber City about 11.2 km and the airport about 20.6 km.',
   },
 ];
 
