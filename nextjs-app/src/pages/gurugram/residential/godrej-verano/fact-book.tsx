@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import SEO from '@/components/SEO';
 import Layout from '@/components/Layout';
-import { VERANO_ASK_CSS, VERANO_CSS, VERANO_EST_CSS } from '@/data/verano-ui';
+import { VERANO_CSS } from '@/data/verano-ui';
 import {
   APPROVALS_APPLIED,
   APPROVALS_OBTAINED,
@@ -56,6 +56,14 @@ const NAV = [
 
 /** Milestone amounts are worked from the starting price, so they cannot drift
  *  from it. They are estimates: a buyer's own cost sheet will differ. */
+/** Decorative only. The club name and area are text right beside them, so
+ *  nothing here is the sole carrier of a fact. */
+const CLUB_ICONS = [
+  'M4 20 20 4 M9 4h11v11',                                   // racquet
+  'M3 17c3-2 5 2 8 0s5-2 8 0 M3 12c3-2 5 2 8 0s5-2 8 0',     // water
+  'M4 20V9l8-5 8 5v11 M9 20v-6h6v6',                         // building
+];
+
 function inr(pct: number): string {
   const n = (BASE_PRICE * pct) / 100;
   return n >= 1e7 ? `Rs ${(n / 1e7).toFixed(2)} Cr` : `Rs ${(n / 1e5).toFixed(0)} lakh`;
@@ -135,7 +143,7 @@ export default function VeranoFactBook() {
     <Layout>
       <SEO title={TITLE} description={DESC} canonical={FACT_BOOK} ogImage="" schema={[ld(graph)]} />
       <Head>
-        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS + VERANO_ASK_CSS + VERANO_EST_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS }} />
       </Head>
 
       <div className="vr">
@@ -169,13 +177,13 @@ export default function VeranoFactBook() {
         </nav>
 
         <div className="vr-wrap">
-          <section className="vr-sec" id="overview">
+          <section className="vr-sec vr-num" id="overview">
             <h2>The project at a glance</h2>
             <p className="lede">
               Godrej Verano is a {BUILT_FORM.towers}-tower residential project in{' '}
               {PROJECT.location}, built by {PUBLISHER.legalName}. The towers run to{' '}
               {BUILT_FORM.floorsPerTower} and hold {BUILT_FORM.totalUnits} homes between them, which
-              is about {BUILT_FORM.homesPerTower} per tower. Construction starts{' '}
+              is {BUILT_FORM.homesPerTower} per tower. Construction starts{' '}
               {BUILT_FORM.constructionStart} and possession is {BUILT_FORM.reraCompletion}.
             </p>
             <div className="vr-grid vr-g3">
@@ -208,7 +216,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="homes">
+          <section className="vr-sec vr-num" id="homes">
             <h2>Homes and prices</h2>
             <p className="lede">
               Four plan types. Areas below are carpet areas as filed with Haryana RERA, which is the
@@ -273,16 +281,19 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="clubs">
+          <section className="vr-sec vr-num" id="clubs">
             <h2>Three clubs, {CLUB_TOTAL_SQFT} sq ft</h2>
             <p className="lede">
               Amenities sit in {BUILT_FORM.clubBuildings} separate buildings rather than one block,
               spread across about {LAND.amenityAcres} acres.
             </p>
             <div className="vr-grid vr-g3">
-              {CLUBS.map((c) => (
+              {CLUBS.map((c, i) => (
                 <div className="vr-club" key={c.name}>
                   <div className="top">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d={CLUB_ICONS[i] ?? CLUB_ICONS[0]} strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                     <h3>{c.name}</h3>
                     <b>{c.sqft}</b>
                     <em>sq ft</em>
@@ -297,7 +308,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="location">
+          <section className="vr-sec vr-num" id="location">
             <h2>Location and connectivity</h2>
             <p className="lede">{CONNECTIVITY}</p>
             <div className="vr-scroll">
@@ -322,7 +333,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="payment">
+          <section className="vr-sec vr-num" id="payment">
             <h2>Payment plan</h2>
             <p className="lede">
               Seven milestones from application to possession. Two of them are tied to construction
@@ -333,6 +344,13 @@ export default function VeranoFactBook() {
               show the shape of the cash flow. Your own cost sheet will carry the exact figures for
               the unit you choose.
             </p>
+            <div className="vr-bar" aria-hidden="true">
+              {PAYMENT_PLAN.map((p) => (
+                <span key={p.stage} style={{ flex: p.percent }}>
+                  {p.percent}%
+                </span>
+              ))}
+            </div>
             <ul className="vr-pay">
               {PAYMENT_PLAN.map((p) => (
                 <li key={p.stage}>
@@ -349,7 +367,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="approvals">
+          <section className="vr-sec vr-num" id="approvals">
             <h2>Approvals and registration</h2>
             <p className="lede">
               Godrej Verano is registered with Haryana RERA under {PROJECT.reraNumber}, dated{' '}
@@ -386,7 +404,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="possession">
+          <section className="vr-sec vr-num" id="possession">
             <h2>Possession</h2>
             <p className="lede">
               Possession at Godrej Verano is <strong>{BUILT_FORM.reraCompletion}</strong>. That is
@@ -402,7 +420,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="enquire">
+          <section className="vr-sec vr-num" id="enquire">
             <h2>Answers the sales team gives you</h2>
             <p className="lede">
               Some of what a buyer wants to know changes week to week, or is issued against a
@@ -431,7 +449,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="faqs">
+          <section className="vr-sec vr-num" id="faqs">
             <h2>Questions buyers ask</h2>
             <div className="vr-faq">
               {FACT_BOOK_FAQS.map((f, i) => (
@@ -443,7 +461,7 @@ export default function VeranoFactBook() {
             </div>
           </section>
 
-          <section className="vr-sec" id="casual">
+          <section className="vr-sec vr-num" id="casual">
             <h2>Asked another way</h2>
             <p className="lede">
               The same answers, in the words buyers actually use when they ask us or search for it.

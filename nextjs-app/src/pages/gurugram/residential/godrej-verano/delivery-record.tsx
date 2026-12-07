@@ -180,7 +180,7 @@ export default function VeranoDeliveryRecord() {
         </nav>
 
         <div className="vr-wrap">
-          <section className="vr-sec" id="record">
+          <section className="vr-sec vr-num" id="record">
             <h2>What Godrej has handed over</h2>
             <p className="lede">
               {HANDOVER.homes} have been handed over across {HANDOVER.scope} in{' '}
@@ -192,7 +192,7 @@ export default function VeranoDeliveryRecord() {
             </p>
           </section>
 
-          <section className="vr-sec" id="complete">
+          <section className="vr-sec vr-num" id="complete">
             <h2>Past their possession date</h2>
             <p className="lede">
               These {done.length} Gurugram projects are past the possession date Godrej Properties
@@ -202,7 +202,7 @@ export default function VeranoDeliveryRecord() {
             {table(done, 'vr-done', 'Complete')}
           </section>
 
-          <section className="vr-sec" id="building">
+          <section className="vr-sec vr-num" id="building">
             <h2>Under construction</h2>
             <p className="lede">
               {building.length} Gurugram projects have possession dates still ahead. Godrej Verano
@@ -220,7 +220,7 @@ export default function VeranoDeliveryRecord() {
             )}
           </section>
 
-          <section className="vr-sec" id="protection">
+          <section className="vr-sec vr-num" id="protection">
             <h2>If possession is late</h2>
             <p className="lede">
               Section 18 of the Real Estate (Regulation and Development) Act, 2016 gives a buyer
@@ -235,7 +235,7 @@ export default function VeranoDeliveryRecord() {
             </div>
           </section>
 
-          <section className="vr-sec" id="verify">
+          <section className="vr-sec vr-num" id="verify">
             <h2>Verifying any of this yourself</h2>
             <p className="lede">
               Every registered project has a public record with its state regulator carrying the
@@ -250,7 +250,7 @@ export default function VeranoDeliveryRecord() {
             </div>
           </section>
 
-          <section className="vr-sec" id="faqs">
+          <section className="vr-sec vr-num" id="faqs">
             <h2>Questions buyers ask</h2>
             <div className="vr-faq">
               {DELIVERY_FAQS.map((f, i) => (
@@ -262,7 +262,7 @@ export default function VeranoDeliveryRecord() {
             </div>
           </section>
 
-          <section className="vr-sec" id="casual">
+          <section className="vr-sec vr-num" id="casual">
             <h2>Asked another way</h2>
             <p className="lede">
               The same answers, in the words buyers actually use when they ask us or search for it.
