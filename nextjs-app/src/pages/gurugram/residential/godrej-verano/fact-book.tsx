@@ -28,10 +28,12 @@ import {
   PRICING,
   PROJECT,
   ON_REQUEST,
+  POSSESSION_POST,
   PROJECT_PAGE,
   PUBLISHER,
   SALES,
   SITE,
+  STUDY_POST,
   UNIT_NOTE,
   UPDATED,
   UPDATED_ISO,
@@ -517,6 +519,12 @@ export default function VeranoFactBook() {
 
           <footer className="vr-foot">
             <p style={{ marginTop: 0 }}>
+              Read next: <a href={STUDY_POST}>how five Golf Course Extension Road projects compare
+              on density and open space</a>, a comparison built from the Haryana RERA filings, and{' '}
+              <a href={POSSESSION_POST}>when is possession at Godrej Verano</a>, on what a declared
+              completion date commits a promoter to.
+            </p>
+            <p>
               Published by {PUBLISHER.legalName}, the promoter of this project. Figures were correct
               on {UPDATED}. Plans, specifications and prices are subject to change and to the final
               agreement for sale. Nothing on this page is an offer or an allotment.

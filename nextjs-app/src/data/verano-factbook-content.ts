@@ -21,6 +21,9 @@ export const CORRIDOR_PAGE = `${SITE}/flats-in-golf-course-extension-road-gurugr
 export const FACT_BOOK = `${PROJECT_PAGE}/fact-book`;
 export const DELIVERY_RECORD = `${PROJECT_PAGE}/delivery-record`;
 export const DELAY_RIGHTS_PAGE = `${SITE}/transparency/if-we-are-late`;
+export const HUB = `${SITE}/project-highlights`;
+export const STUDY_POST = `${HUB}/godrej-verano-gcer-density-and-open-space-study`;
+export const POSSESSION_POST = `${HUB}/godrej-verano-possession-date-explained`;
 export const GURUGRAM_LISTING = `${SITE}/flats-in-gurugram`;
 export const HRERA_PAGE = 'https://haryanarera.gov.in/view_project/project_preview_open/4204';
 

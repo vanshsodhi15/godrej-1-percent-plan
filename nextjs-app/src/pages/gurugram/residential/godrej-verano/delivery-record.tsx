@@ -12,10 +12,12 @@ import {
   FACT_BOOK,
   GURUGRAM_PROJECTS,
   HANDOVER,
+  POSSESSION_POST,
   PROJECT,
   PROJECT_PAGE,
   PUBLISHER,
   SITE,
+  STUDY_POST,
   UPDATED,
   UPDATED_ISO,
 } from '@/data/verano-factbook-content';
@@ -308,6 +310,12 @@ export default function VeranoDeliveryRecord() {
 
           <footer className="vr-foot">
             <p style={{ marginTop: 0 }}>
+              Read next: <a href={POSSESSION_POST}>when is possession at Godrej Verano</a>, on what
+              a declared completion date in a RERA filing commits a promoter to and how to check one
+              yourself, and <a href={STUDY_POST}>how five Golf Course Extension Road projects
+              compare on density and open space</a>.
+            </p>
+            <p>
               Published by {PUBLISHER.legalName} about its own projects. Possession dates are as
               published on each project page and were correct on {UPDATED}. Dates are subject to
               change and to the final agreement for sale in each case.
