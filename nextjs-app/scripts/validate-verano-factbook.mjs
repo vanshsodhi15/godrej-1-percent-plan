@@ -17,8 +17,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const SITE = 'https://www.godrejproperties.com';
 
-const FB_ROUTE = '/gurugram/residential/godrej-verano/fact-book';
-const DR_ROUTE = '/gurugram/residential/godrej-verano/delivery-record';
+const REFERENCE_SEGMENT = 'resources';
+const FB_ROUTE = `/gurugram/residential/godrej-verano/${REFERENCE_SEGMENT}/fact-book`;
+const DR_ROUTE = `/gurugram/residential/godrej-verano/${REFERENCE_SEGMENT}/delivery-record`;
 const PKG_DIR = path.join(root, 'Deliverables_Verano');
 
 const failures = [];
@@ -30,7 +31,7 @@ const FACTS = {
   possession: '31 August 2033',
   constructionStart: '1 September 2026',
   towers: '4',
-  units: '630',
+  units: '624',
   floors: 'G+39 and G+40',
   projectAcres: '9.65325',
   projectSqm: '39,065.31',
@@ -44,6 +45,28 @@ const FACTS = {
 /* Instructions from the business: these must never appear. Row 23 bans the
    low density label, row 11 bans any blanket approvals claim. */
 const FORBIDDEN = ['low density', 'all approvals in place', 'guaranteed', 'sold out'];
+
+/* Corrections from the brand team, 10 December 2026. The home count is 624,
+   confirmed against the apartment rows of the Part C schedule in filing 4204,
+   and no price range of any kind may be published: offers move and the closing
+   cost sheet is the only exact figure. Each string below was on the page
+   before that call and must not come back. */
+const WITHDRAWN = [
+  '630 homes',
+  'about 157',
+  '157 homes per tower',
+  'Rs 22,000',
+  'Rs 22,499',
+  '22,000 to',
+  '2,133 to 2,182',
+  'Rs 4.80 Cr to',
+  'Rs 5.60 Cr',
+  '5.60 crore',
+  'Rs 5.77',
+  '5.77 crore',
+  'Rs 7.00',
+  '7.00 crore',
+];
 
 /* Nothing on these pages may be sourced to a broker or a listing site. */
 const BANNED_SOURCES = ['triversehomes', 'truthestate', 'reratracker', '99acres', 'mypropertypoint', 'silverdomerealtors'];
@@ -210,11 +233,29 @@ if (fb) {
   const askCards = [...fb.html.matchAll(/class="vr-card vr-ask"/g)].length;
   if (askCards < 6) fail(`fact book: only ${askCards} on-request answers, expected at least 6`);
 
-  /* The rate the business released, and the carpet share worked from it. */
-  if (!fb.text.includes('Rs 22,000 to Rs 22,499')) fail('fact book: the per sq ft realisation range is missing');
+  /* Carpet share, now stated without any price per sq ft behind it. */
   if (!fb.text.includes('1,184')) fail('fact book: the 3 BHK carpet area in sq ft is missing');
-  if (!fb.text.includes('2,133 to 2,182')) fail('fact book: the derived saleable area is missing');
+  if (!fb.text.includes('about 2,150')) fail('fact book: the approximate saleable area is missing');
   if (!/about 55%/.test(fb.text)) fail('fact book: the carpet share of saleable area is missing');
+
+  /* One starting price, no range, and the cost sheet named as the exact source. */
+  if (!fb.text.includes('Rs 4.80 Cr')) fail('fact book: the starting price is missing');
+  if (!/cost sheet/i.test(fb.text)) fail('fact book: the cost sheet is not named as the source of the final price');
+  if (!fb.text.includes('624 homes')) fail('fact book: the 624 home count is missing');
+  if (!/low rise phase is planned/.test(fb.text)) {
+    fail('fact book: the future low rise phase is not indicated');
+  }
+  /* The future phase may be indicated but never counted. Checked on the
+     sentence itself rather than the page, so club sizes and areas elsewhere do
+     not trip it. */
+  const future = fb.text.match(/A low rise phase is planned[^.]*\.[^.]*\./);
+  if (!future) fail('fact book: could not read the future low rise sentence back to check it');
+  else if (/\d/.test(future[0])) {
+    fail(`fact book: the future low rise phase carries a number ("${future[0].trim()}"); it may be indicated but not counted`);
+  }
+  for (const w of WITHDRAWN) {
+    if (fb.text.includes(w)) fail(`fact book: withdrawn figure "${w}" is back on the page`);
+  }
 
   /* Rupee milestones are estimates and have to be labelled as such, and they
      have to add back up to the starting price. */

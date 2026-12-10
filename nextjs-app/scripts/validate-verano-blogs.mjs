@@ -26,8 +26,13 @@ const STUDY_ROUTE = '/project-highlights/godrej-verano-gcer-density-and-open-spa
 const POSS_ROUTE = '/project-highlights/godrej-verano-possession-date-explained';
 const PKG_DIR = path.join(root, 'Deliverables_Verano_Blogs');
 
-const FB = `${SITE}/gurugram/residential/godrej-verano/fact-book`;
-const DR = `${SITE}/gurugram/residential/godrej-verano/delivery-record`;
+/* Must match REFERENCE_SEGMENT in src/data/verano-factbook-content.ts: the two
+   reference pages are published a level below the project page, behind a
+   reverse proxy, and these posts link to them there. */
+const REFERENCE_SEGMENT = 'resources';
+const REF = `${SITE}/gurugram/residential/godrej-verano/${REFERENCE_SEGMENT}`;
+const FB = `${REF}/fact-book`;
+const DR = `${REF}/delivery-record`;
 const PROJECT = `${SITE}/gurugram/residential/godrej-verano`;
 const DELAY = `${SITE}/transparency/if-we-are-late`;
 const CORRIDOR = `${SITE}/flats-in-golf-course-extension-road-gurugram`;
@@ -51,6 +56,7 @@ const FILINGS = [
     farPermissible: 2.6209,
     farProposed: 2.4,
     units: 630,
+    homes: 624,
     unit: 'sqm',
     site: 39065.31,
     apartments: 3697.53,
@@ -370,6 +376,86 @@ function checkPage({ route, file, label, minFaqs, ldTypes, links }) {
     fail(`${label}: the package is missing ${path.relative(root, packaged)}`);
   }
 
+  /* Content parity between the page and the Markdown handed to the agency.
+     Ethinos fills a CMS template from the .md, so anything the page says and
+     the .md does not would silently go missing at publication. Navigation (the
+     site header, the breadcrumb and the contents list) is deliberately out of
+     scope: the CMS renders its own. */
+  const slug = route.split('/').pop();
+  const mdPath = path.join(PKG_DIR, `${slug}.md`);
+  if (!fs.existsSync(mdPath)) {
+    fail(`${label}: the package is missing ${slug}.md`);
+  } else {
+    const flat = (t) =>
+      t
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201c\u201d]/g, '"')
+        .replace(/\s+/g, ' ')
+        .trim();
+    /* Inline tags and the <!-- --> separators Next emits between adjacent JSX
+       expressions carry no space, so they are removed rather than replaced by
+       one; visible() blanks them out and would invent a space before every
+       percent sign and full stop. */
+    const frag = (t) =>
+      flat(
+        t
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/<[^>]+>/g, '')
+          .replace(/&amp;/g, '&')
+          .replace(/&rsquo;/g, "'")
+          .replace(/&lsquo;/g, "'")
+          .replace(/&nbsp;/g, ' '),
+      );
+    const md = flat(
+      fs
+        .readFileSync(mdPath, 'utf8')
+        .replace(/<!--[\s\S]*?-->/g, ' ')
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/\*\*/g, ''),
+    );
+    const bodyStart = html.indexOf('<div class="vr">');
+    const pageBody = bodyStart > -1 ? html.slice(bodyStart, html.indexOf('</body>')) : html;
+
+    const want = [];
+    for (const m of pageBody.matchAll(/<(h1|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+      want.push([`the ${m[1]} "${frag(m[2]).slice(0, 50)}"`, frag(m[2])]);
+    }
+    for (const m of pageBody.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+      const t = frag(m[1]);
+      if (t) want.push([`the paragraph "${t.slice(0, 50)}"`, t]);
+    }
+    for (const m of pageBody.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/g)) {
+      want.push([`the FAQ "${frag(m[1]).slice(0, 50)}"`, frag(m[1])]);
+    }
+    for (const m of pageBody.matchAll(
+      /<b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><em>([\s\S]*?)<\/em>/g,
+    )) {
+      want.push([`the headline figure "${frag(m[1])}"`, frag(m[1])]);
+      want.push([`the label for headline figure "${frag(m[1])}"`, frag(m[2])]);
+      want.push([`the note on headline figure "${frag(m[1])}"`, frag(m[3])]);
+    }
+    for (const m of pageBody.matchAll(/<t([hd])\b[^>]*>([\s\S]*?)<\/t\1>/g)) {
+      const t = frag(m[2]);
+      if (t) want.push([`the table cell "${t.slice(0, 40)}"`, t]);
+    }
+    const gaps = want.filter(([, needle]) => !md.includes(flat(needle)));
+    for (const [what] of gaps.slice(0, 8)) {
+      fail(`${label}: ${slug}.md is missing ${what}, so the CMS copy would not match the page`);
+    }
+    if (gaps.length > 8) {
+      fail(`${label}: ${slug}.md is missing ${gaps.length - 8} further pieces of page content`);
+    }
+
+    /* And nothing in the .md that is not on the page. */
+    for (const p of FORBIDDEN) {
+      if (md.toLowerCase().includes(p)) fail(`${slug}.md: forbidden phrase "${p}" appears`);
+    }
+    for (const i of INTERNAL_LEAKS) {
+      if (md.toLowerCase().includes(i)) fail(`${slug}.md: internal material "${i}" appears`);
+    }
+    if (md.includes('\u2014')) fail(`${slug}.md: contains an em dash`);
+  }
+
   return { html, text };
 }
 
@@ -419,6 +505,20 @@ if (study) {
   /* The honest placement, and the carve-out warning, must both be present. */
   if (!/Godrej Verano places third of the four/.test(study.text)) {
     fail('density study: the plain statement of where Verano places has gone');
+  }
+
+  /* Brand team, 10 December 2026: the project has 624 homes. The comparison
+     still divides by each filing's full Part C schedule, 630 for Verano, so
+     both counts appear and each has to be labelled for what it is. */
+  if (!study.text.includes('624')) {
+    fail('density study: the 624 home count is missing, so the study contradicts the fact book');
+  }
+  if (!/630 units/.test(study.text)) {
+    fail('density study: 630 is no longer labelled as the registered schedule total');
+  }
+  const units = [...study.html.matchAll(/"numberOfAccommodationUnits":(\d+)/g)].map((m) => m[1]);
+  if (!units.includes('624')) {
+    fail(`density study: schema publishes unit counts ${units.join(', ')} with no 624 for Godrej Verano`);
   }
   if (!/Not comparable/.test(study.text)) fail('density study: the M3M carve-out is not marked not comparable');
   if (!/not a ranking/.test(study.text)) fail('density study: the method box no longer says this is not a ranking');
@@ -489,6 +589,18 @@ if (poss) {
   /* The Hinglish set has to be there, because buyers ask that way. */
   if (!poss.text.includes('Verano mein possession kab milega?')) {
     fail('possession post: the casually worded questions are missing');
+  }
+
+  /* Brand team, 10 December 2026: 624 homes. Neither post may call 630 a home
+     count, and the possession post's schema states the project's own count. */
+  for (const [name, post] of [['density study', study], ['possession post', poss]]) {
+    if (/630 homes/.test(post.text)) {
+      fail(`${name}: says "630 homes"; 630 is the registered schedule total and 624 are homes`);
+    }
+  }
+  const possUnits = poss.html.match(/"numberOfAccommodationUnits":(\d+)/);
+  if (possUnits && possUnits[1] !== '624') {
+    fail(`possession post: schema says ${possUnits[1]} accommodation units, expected 624`);
   }
 }
 

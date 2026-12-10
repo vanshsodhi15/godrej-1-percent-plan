@@ -67,8 +67,14 @@ export interface Filing {
   /** Part B items 2 and 3. */
   farPermissible: number;
   farProposed: number;
-  /** Units in the Part C schedule, every row, residential and not. */
+  /** Units in the Part C schedule, every row, residential and not. This is the
+   *  comparison denominator, because it is the only count every filing states
+   *  on the same basis. */
   units: number;
+  /** The published home count, where the promoter publishes one separately from
+   *  the schedule. Only used for the home count stated on the page and in the
+   *  schema, never as a comparison denominator. */
+  homes?: number;
   /** Part C item 2, the land-use table. Units as the filing states them. */
   landUnit: 'sqm' | 'acre';
   siteArea: number;
@@ -77,7 +83,7 @@ export interface Filing {
   completionDate: string;
   completionLabel: string;
   /** False where the registered area is a small carve-out of the licence, so
-   *  per-home figures describe the filing and not what a resident uses. */
+   *  per-unit figures describe the filing and not what a resident uses. */
   comparable: boolean;
   note?: string;
 }
@@ -95,6 +101,7 @@ export const FILINGS: Filing[] = [
     farPermissible: 2.6209,
     farProposed: 2.4,
     units: 630,
+    homes: 624,
     landUnit: 'sqm',
     siteArea: 39065.31,
     land: {
@@ -323,7 +330,7 @@ export const PER_HOME_RANGE = {
   low: Math.min(...COMPARABLE.map((m) => m.sqftPerHome)),
   high: Math.max(...COMPARABLE.map((m) => m.sqftPerHome)),
 };
-/** Where Verano places on space per home, best first, among the comparable. */
+/** Where Verano places on space per unit, best first, among the comparable. */
 export const VERANO_RANK =
   [...COMPARABLE].sort((a, b) => b.sqftPerHome - a.sqftPerHome).findIndex((m) => m.name === VERANO.name) + 1;
 
@@ -334,12 +341,12 @@ export const STUDY_TITLE =
 export const STUDY_H1 =
   'How five Golf Course Extension Road projects compare on density and open space';
 export const STUDY_DESC =
-  'Five Gurugram projects, read from their Haryana RERA filings in December 2026. Of the land-use categories the filings use, exactly one is filled in by all five, so the open space percentages advertised on this corridor cannot be compared. Registered area, homes per acre, floor area ratio and site not under apartment blocks for each.';
+  'Five Gurugram projects, read from their Haryana RERA filings in December 2026. Of the land-use categories the filings use, exactly one is filled in by all five, so the open space percentages advertised on this corridor cannot be compared. Registered area, units per acre, floor area ratio and site not under apartment blocks for each.';
 
 export const STUDY_METHOD = [
   'Every figure comes from the project’s own Form REP-I, filed with the Haryana Real Estate Regulatory Authority, Gurugram, and read on 8 December 2026. Each row below links to the filing it came from. No listing portal or broker page is a source for anything here.',
   'Land area is Part B item 1, the registered project area, not the licensed colony. Both are given, because they differ by a lot and the difference changes what a per-home figure means. Floor area ratio is Part B items 2 and 3.',
-  'Home counts are every unit in the Part C apartment schedule, residential and not. Two of the five schedules include a handful of units between 12 and 37 sq m which are unlikely to be homes; counting only the larger units moves those two projects by under 3 per cent and changes no ordering.',
+  'Unit counts are every row in the Part C apartment schedule, residential and not, because that is the only count all five filings state on the same basis. Per-unit figures below use that schedule total for every project, so they compare like with like. Godrej Verano is the one project here with a separately published home count: its schedule carries 630 units, of which the apartment types account for 624, and six further single entries from 18 sq m to 263.2 sq m make up the rest. Using 624 for Godrej Verano alone would read 610 sq ft of site not under apartment blocks per home rather than 604 per unit, and would change no ordering in this study.',
   'Site not under apartment blocks is the stated site area less the row called land for construction of apartments. That row is the only one of the land-use categories that all five filings fill in. It is not a measure of garden: for Godrej Verano it includes 8,207 sq m of roads and 4,597 sq m to be transferred to the government.',
   'Tower counts, floor counts, lift counts and tower spacing are not compared. The Part C column headed number of towers is filled in per schedule row rather than per project, so it does not carry a tower count, and no filing publishes lift numbers or spacing.',
 ];
@@ -351,15 +358,15 @@ export const STUDY_FAQS = [
   },
   {
     q: 'Why is there more than one open space figure for the same project?',
-    a: 'Because each is a different subtraction from the same filed table, and a figure quoted on its own does not say which subtraction it used. Godrej Verano sits on 39,065.31 sq m with 630 homes. Take away the apartment footprint alone and 90.5 per cent of the site is left. Take away the apartment footprint and the club house and 85.5 per cent is left. Take away the apartment footprint, the club house and the electricity sub-station and 81.4 per cent is left. Take away vehicle parking as well and 78.2 per cent is left. Planted ground on its own, the softscape row, is 18.0 per cent. Every one of those is arithmetic on the same filing, and the same spread of answers can be produced for any project on the corridor.',
+    a: 'Because each is a different subtraction from the same filed table, and a figure quoted on its own does not say which subtraction it used. Godrej Verano sits on 39,065.31 sq m with 630 units in its registered schedule, 624 of them apartments. Take away the apartment footprint alone and 90.5 per cent of the site is left. Take away the apartment footprint and the club house and 85.5 per cent is left. Take away the apartment footprint, the club house and the electricity sub-station and 81.4 per cent is left. Take away vehicle parking as well and 78.2 per cent is left. Planted ground on its own, the softscape row, is 18.0 per cent. Every one of those is arithmetic on the same filing, and the same spread of answers can be produced for any project on the corridor.',
   },
   {
     q: 'How many homes per acre is Godrej Verano?',
-    a: '65.3 homes per registered acre, from 630 homes on 9.65325 acres, or 55.5 per acre across the 11.35625 licensed acres the project sits within. Of the four comparable projects in this study it is the second highest on the registered basis. DLF The Arbour is 46.0 and DLF The Aureva is 42.2, both lower; Sobha Crescent Phase 1 is 67.7, higher. Godrej Verano uses 2.40 of a permissible floor area ratio of 2.6209, which is 91.6 per cent of what it is entitled to build.',
+    a: '65.3 units per registered acre, from the 630 units in its Part C schedule on 9.65325 acres, or 55.5 per acre across the 11.35625 licensed acres the project sits within. Of the four comparable projects in this study it is the second highest on the registered basis. DLF The Arbour is 46.0 and DLF The Aureva is 42.2, both lower; Sobha Crescent Phase 1 is 67.7, higher. Of those 630 entries 624 are apartments, which is 64.6 homes per registered acre. Godrej Verano uses 2.40 of a permissible floor area ratio of 2.6209, which is 91.6 per cent of what it is entitled to build.',
   },
   {
     q: 'How much open space does each home get at Godrej Verano?',
-    a: '604 sq ft of site not under apartment blocks per home, from 35,367.78 sq m across 630 homes. Among the four comparable projects that is third of four. DLF The Aureva is 937 sq ft per home and DLF The Arbour is 845; Sobha Crescent Phase 1 is 579. The spread is driven mainly by home size rather than by grounds: the two DLF projects average around 2,200 to 2,300 sq ft of carpet area per home against about 1,450 at Godrej Verano and Sobha Crescent.',
+    a: '604 sq ft of site not under apartment blocks per unit, from 35,367.78 sq m across the 630 units in its registered schedule. Among the four comparable projects that is third of four. DLF The Aureva is 937 sq ft per unit and DLF The Arbour is 845; Sobha Crescent Phase 1 is 579. On the project’s 624 apartments the same land reads 610 sq ft. The spread is driven mainly by home size rather than by grounds: the two DLF projects average around 2,200 to 2,300 sq ft of carpet area per home against about 1,450 at Godrej Verano and Sobha Crescent.',
   },
   {
     q: 'Can I compare open space between Gurugram projects using their RERA filings?',

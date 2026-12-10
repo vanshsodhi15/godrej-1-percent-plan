@@ -41,7 +41,7 @@ import {
 
 const TITLE = 'Godrej Verano fact book: price, possession, floor plans and RERA';
 const DESC =
-  'Godrej Verano, Sector 63A on Golf Course Extension Road, Gurugram. 3 BHK from Rs 4.80 Cr, possession 31 August 2033, 4 towers, 630 homes and three clubs across 2.08 lakh sq ft. Carpet areas, payment plan, approvals and RERA registration.';
+  'Godrej Verano, Sector 63A on Golf Course Extension Road, Gurugram. 3 BHK from Rs 4.80 Cr, possession 31 August 2033, 4 towers, 624 homes and three clubs across 2.08 lakh sq ft. Carpet areas, payment plan, approvals and RERA registration.';
 
 const NAV = [
   ['overview', 'Overview'],
@@ -196,7 +196,8 @@ export default function VeranoFactBook() {
                   The wider licence covers {LAND.licensedAcres} acres, with about{' '}
                   {LAND.futurePhaseAcres} acres held back for a future phase.{' '}
                   {LAND.openSpace.charAt(0).toUpperCase() + LAND.openSpace.slice(1)} of the project
-                  is open, with amenities across about {LAND.amenityAcres} acres.
+                  is open, with amenities across about {LAND.amenityAcres} acres.{' '}
+                  {LAND.futurePhaseNote}
                 </p>
               </div>
               <div className="vr-card">
@@ -224,6 +225,12 @@ export default function VeranoFactBook() {
               Four plan types. Areas below are carpet areas as filed with Haryana RERA, which is the
               area inside the walls of the home, not a super built-up figure.
             </p>
+            <p className="vr-est">
+              Prices start at <strong>{PRICING.startingPrice}</strong> for a 3 BHK,{' '}
+              {PRICING.basis}. No range is published for any plan, because offers move and the cost
+              sheet for the tower and floor you choose carries the final figure. Ask the sales team
+              for the current cost sheet on the plan you want.
+            </p>
             <div className="vr-grid vr-g2">
               {HOME_TYPES.map((h) => (
                 <div className="vr-card" key={h.name}>
@@ -248,11 +255,11 @@ export default function VeranoFactBook() {
             </div>
 
             <h3 id="loading" style={{ fontSize: '1.2rem', margin: '2.4rem 0 .5rem' }}>
-              What you pay per sq ft, and how much of it is carpet
+              What you are sold, and how much of it is carpet
             </h3>
             <p className="lede" style={{ marginBottom: '1.2rem' }}>
-              Across the project the average realisation is {PRICING.apr} per sq ft of saleable
-              area. Here is what that means against the carpet area actually filed with Haryana
+              A home is sold on its saleable area, which is larger than the carpet area inside its
+              walls. Here is what that means against the carpet area actually filed with Haryana
               RERA.
             </p>
             <div className="vr-grid vr-g3">
@@ -266,8 +273,8 @@ export default function VeranoFactBook() {
               <div className="vr-card">
                 <h3>{CARPET_RATIO.saleableSqft} sq ft</h3>
                 <p>
-                  The saleable area that works out to, taking the {PRICING.startingPrice} starting
-                  price against the realisation range above.
+                  The saleable area a 3 BHK is sold on, approximately. The cost sheet for the tower
+                  and floor you choose carries the exact figure.
                 </p>
               </div>
               <div className="vr-card">

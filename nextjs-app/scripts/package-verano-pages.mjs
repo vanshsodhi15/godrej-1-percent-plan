@@ -2,8 +2,8 @@
  * Packages the two Godrej Verano fact book pages into one folder Ethinos can
  * upload:
  *
- *   /gurugram/residential/godrej-verano/fact-book         what Verano is
- *   /gurugram/residential/godrej-verano/delivery-record   whether Godrej delivers
+ *   <project>/<reference segment>/fact-book         what Verano is
+ *   <project>/<reference segment>/delivery-record   whether Godrej delivers
  *
  * There are two pages because they answer two different questions, and the
  * combat strategy asks for both. They deliberately do not repeat each other:
@@ -19,10 +19,10 @@
  * fails the build if one appears.
  *
  * Output: Deliverables_Verano/
- *   site-root/gurugram/residential/godrej-verano/fact-book/index.html
- *   site-root/gurugram/residential/godrej-verano/fact-book/assets/...
- *   site-root/gurugram/residential/godrej-verano/delivery-record/index.html
- *   site-root/gurugram/residential/godrej-verano/delivery-record/assets/...
+ *   site-root/<project>/<reference segment>/fact-book/index.html
+ *   site-root/<project>/<reference segment>/fact-book/assets/...
+ *   site-root/<project>/<reference segment>/delivery-record/index.html
+ *   site-root/<project>/<reference segment>/delivery-record/assets/...
  *   README.md                   what to upload, and what not to touch
  *   publishing-guidelines.md    sitemap, canonicals, cross-links, indexing
  *   cms-head-fact-book.html     head tags if the CMS owns the route
@@ -42,8 +42,12 @@ const pkgDir = path.join(root, 'Deliverables_Verano');
 
 const SITE = 'https://www.godrejproperties.com';
 const PROJECT_ROUTE = '/gurugram/residential/godrej-verano';
-const FACT_BOOK_ROUTE = `${PROJECT_ROUTE}/fact-book`;
-const DELIVERY_ROUTE = `${PROJECT_ROUTE}/delivery-record`;
+/* Must match REFERENCE_SEGMENT in src/data/verano-factbook-content.ts. The
+   pages are exported by Next at PROJECT_ROUTE/<name>.html and published one
+   level deeper, behind the proxy. */
+const REFERENCE_SEGMENT = 'resources';
+const FACT_BOOK_ROUTE = `${PROJECT_ROUTE}/${REFERENCE_SEGMENT}/fact-book`;
+const DELIVERY_ROUTE = `${PROJECT_ROUTE}/${REFERENCE_SEGMENT}/delivery-record`;
 
 const PAGES = [
   {
@@ -210,10 +214,10 @@ Both pages are **children of a page that is already live**. The project page at
 answers. Upload each page into its own directory and write nothing at the
 \`godrej-verano/\` level:
 
-    site-root/gurugram/residential/godrej-verano/fact-book/index.html        <- upload
-    site-root/gurugram/residential/godrej-verano/fact-book/assets/...        <- and these
-    site-root/gurugram/residential/godrej-verano/delivery-record/index.html  <- upload
-    site-root/gurugram/residential/godrej-verano/delivery-record/assets/...  <- and these
+    site-root${FACT_BOOK_ROUTE}/index.html        <- upload
+    site-root${FACT_BOOK_ROUTE}/assets/...        <- and these
+    site-root${DELIVERY_ROUTE}/index.html  <- upload
+    site-root${DELIVERY_ROUTE}/assets/...  <- and these
 
 An \`index.html\` placed one level up would replace the live project page. The
 build fails if this package ever contains one.

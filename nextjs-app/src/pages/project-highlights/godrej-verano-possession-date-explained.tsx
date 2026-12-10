@@ -70,7 +70,7 @@ export default function VeranoPossessionExplained() {
         '@id': `${PROJECT_PAGE}/#project`,
         name: VERANO.name,
         url: PROJECT_PAGE,
-        numberOfAccommodationUnits: VERANO.units,
+        numberOfAccommodationUnits: VERANO.homes ?? VERANO.units,
         address: {
           '@type': 'PostalAddress',
           streetAddress: VERANO.sector,

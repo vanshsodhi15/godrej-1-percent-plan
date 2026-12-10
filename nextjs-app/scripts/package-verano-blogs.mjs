@@ -20,6 +20,7 @@
  *   <slug>.md                                        exact content, for review
  *   <slug>-cms-head.html                             head tags if the CMS owns the route
  *   README.md                                        what to upload, and what not to touch
+ *   how-to-use-the-md.md                             plain English note for the agency
  *   publishing-note.md                               canonical, links, sitemap, indexing
  *   release-manifest.json                            file list with SHA-256 checksums
  */
@@ -36,6 +37,8 @@ const pkgDir = path.join(root, 'Deliverables_Verano_Blogs');
 
 const SITE = 'https://www.godrejproperties.com';
 const HUB_ROUTE = '/project-highlights';
+/* Must match REFERENCE_SEGMENT in src/data/verano-factbook-content.ts. */
+const REFERENCE_BASE = `${SITE}/gurugram/residential/godrej-verano/resources`;
 
 const PAGES = [
   {
@@ -161,7 +164,7 @@ function htmlToMarkdown(html, page) {
 
   const blocks = [];
   const pattern =
-    /<h1\b[^>]*>([\s\S]*?)<\/h1>|<h2\b[^>]*>([\s\S]*?)<\/h2>|<h3\b[^>]*>([\s\S]*?)<\/h3>|<table\b[\s\S]*?<\/table>|<ol\b[^>]*>[\s\S]*?<\/ol>|<ul\b[^>]*>[\s\S]*?<\/ul>|<details\b[^>]*>[\s\S]*?<\/details>|<p\b[^>]*>([\s\S]*?)<\/p>/g;
+    /<h1\b[^>]*>([\s\S]*?)<\/h1>|<h2\b[^>]*>([\s\S]*?)<\/h2>|<h3\b[^>]*>([\s\S]*?)<\/h3>|<table\b[\s\S]*?<\/table>|<div class="vr-heads">[\s\S]*?<\/header>|<ol\b[^>]*>[\s\S]*?<\/ol>|<ul\b[^>]*>[\s\S]*?<\/ul>|<details\b[^>]*>[\s\S]*?<\/details>|<p\b[^>]*>([\s\S]*?)<\/p>/g;
 
   const seenNav = new Set();
   for (const m of body.matchAll(pattern)) {
@@ -174,6 +177,18 @@ function htmlToMarkdown(html, page) {
       blocks.push(`### ${inline(m[3]).trim()}`);
     } else if (chunk.startsWith('<table')) {
       blocks.push(tableToMd(chunk));
+    } else if (chunk.startsWith('<div class="vr-heads"')) {
+      /* The hero stat strip. Four figures the page leads with, so they belong
+         in the reviewed copy; emitted as a list because the strip has no
+         header words of its own to borrow. */
+      const stats = [...chunk.matchAll(
+        /<b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><em>([\s\S]*?)<\/em>/g,
+      )].map(([, value, label, note]) => {
+        const l = inline(label).trim().replace(/\.$/, '');
+        const n = inline(note).trim().replace(/\.$/, '');
+        return `- **${inline(value).trim()}**: ${l}. ${n}.`;
+      });
+      if (stats.length) blocks.push(stats.join('\n'));
     } else if (chunk.startsWith('<details')) {
       const q = chunk.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/);
       const a = chunk.match(/<p class="ans"[^>]*>([\s\S]*?)<\/p>/);
@@ -367,6 +382,7 @@ pages end up with no noindex and no snippet restriction.
     site-root/project-highlights/<slug>/assets/...   every asset it references
     <slug>.md                                        exact visible copy, for review
     <slug>-cms-head.html                             head tags, if the CMS owns the route
+    how-to-use-the-md.md                             plain English note for whoever fills the template
     publishing-note.md                               canonical, links, sitemap, indexing
     release-manifest.json                            every file with its SHA-256
 
@@ -378,6 +394,44 @@ checks that and fails the build otherwise.
 Nothing in this folder is a public page except the two \`index.html\` files and
 their assets. Do not upload this README, the \`.md\` files, the publishing note
 or the manifest.
+`,
+  'utf8',
+);
+
+/* --------------------------------------- plain English note for the agency */
+
+fs.writeFileSync(
+  path.join(pkgDir, 'how-to-use-the-md.md'),
+  `# How to use the .md files
+
+For whoever is filling the blog template. Five things, in plain English.
+
+1. **Paste the copy as it is.** Do not reword, reorder, shorten or add to it.
+   Every number in these posts is read from a public RERA filing and is linked
+   to it, so an edit that looks harmless can make a sourced sentence wrong.
+   Send changes back to us instead of making them in the template.
+
+2. **Keep every link, with the same words linked.** The links are part of the
+   content, not decoration. Several of them point at pages that go live at the
+   same time as these two, so a link that looks broken today is correct. Use
+   the exact URLs in the file and do not shorten, redirect or track them.
+
+3. **The comment block at the top of each file is not body copy.** It holds the
+   SEO title, the meta description and the slug. Put those in the template's
+   SEO fields and do not publish the block.
+
+4. **Tables stay tables and FAQs stay readable text.** Put the tables in as
+   real tables with their header row, not as images or screenshots. The FAQs
+   can sit in an accordion, but each answer must be in the page's HTML whether
+   or not a reader clicks, not loaded afterwards. The bold line before each
+   answer is the question.
+
+5. **Add the head file, and check one thing afterwards.** Each post has a
+   matching \`<slug>-cms-head.html\` with its canonical tag and its structured
+   data. Add it, and if the template already produces its own FAQ structured
+   data, keep only one. Once the page is up, confirm it is not set to noindex.
+
+Anything unclear, ask before publishing rather than after.
 `,
   'utf8',
 );
@@ -407,8 +461,8 @@ Crawlable \`<a href>\` links, not click handlers or filters.
 2. The main site can reach the hub without anyone seeding a post URL.
 3. Each post links to the other, and both link to:
    - \`${SITE}/gurugram/residential/godrej-verano\`
-   - \`${SITE}/gurugram/residential/godrej-verano/fact-book\`
-   - \`${SITE}/gurugram/residential/godrej-verano/delivery-record\`
+   - \`${REFERENCE_BASE}/fact-book\`
+   - \`${REFERENCE_BASE}/delivery-record\`
    - \`${SITE}/flats-in-golf-course-extension-road-gurugram\`
    The possession post also links \`${SITE}/transparency/if-we-are-late\`.
 4. Reciprocal links already exist in the fact book and delivery record footers.
@@ -473,7 +527,7 @@ const manifest = {
     cmsHead: p.cmsHead,
     assets: packed[i].assets,
   })),
-  doNotUpload: ['README.md', 'publishing-note.md', 'release-manifest.json', ...PAGES.map((p) => `${p.slug}.md`)],
+  doNotUpload: ['README.md', 'how-to-use-the-md.md', 'publishing-note.md', 'release-manifest.json', ...PAGES.map((p) => `${p.slug}.md`)],
   files: files.map((f) => ({
     file: f,
     bytes: fs.statSync(path.join(pkgDir, f)).size,

@@ -144,7 +144,7 @@ export default function VeranoDensityStudy() {
             '@type': 'ApartmentComplex',
             name: m.name,
             url: m.filingUrl,
-            numberOfAccommodationUnits: m.units,
+            numberOfAccommodationUnits: m.homes ?? m.units,
             address: {
               '@type': 'PostalAddress',
               streetAddress: m.sector,
@@ -226,7 +226,7 @@ export default function VeranoDensityStudy() {
               <b>
                 {fmt.n(PER_HOME_RANGE.low)} to {fmt.n(PER_HOME_RANGE.high)}
               </b>
-              <span>Sq ft of that land per home</span>
+              <span>Sq ft of that land per unit</span>
               <em>A 62% spread on the same measure</em>
             </div>
           </div>
@@ -285,7 +285,7 @@ export default function VeranoDensityStudy() {
                   {fmt.n(PER_HOME_RANGE.low)} to {fmt.n(PER_HOME_RANGE.high)}
                 </h3>
                 <p>
-                  Square feet of that land per home. Here the projects do separate, by 62 per cent
+                  Square feet of that land per registered unit. Here the projects do separate, by 62 per cent
                   from lowest to highest. What moves is mostly the size of the homes rather than the
                   size of the grounds, which is the opposite of what the percentage suggests.
                 </p>
@@ -294,7 +294,7 @@ export default function VeranoDensityStudy() {
             <div className="vr-note">
               <strong>Where we come out of it.</strong> Godrej Verano places{' '}
               {VERANO_RANK === 3 ? 'third of the four' : `${VERANO_RANK} of the four`} comparable
-              projects on space per home, at {fmt.n(VERANO.sqftPerHome)} sq ft. Both DLF projects in
+              projects on space per unit, at {fmt.n(VERANO.sqftPerHome)} sq ft. Both DLF projects in
               the study are ahead of it. We have published the table that says so because a
               comparison that only ever favours its publisher is worth nothing to the person reading
               it.
@@ -395,10 +395,10 @@ export default function VeranoDensityStudy() {
                       Of licensed colony
                     </th>
                     <th scope="col" className="n">
-                      Homes filed
+                      Units filed
                     </th>
                     <th scope="col" className="n">
-                      Homes per acre
+                      Units per acre
                     </th>
                     <th scope="col" className="n">
                       FAR used of permitted
@@ -407,7 +407,7 @@ export default function VeranoDensityStudy() {
                       Site not under blocks
                     </th>
                     <th scope="col" className="n">
-                      Sq ft per home
+                      Sq ft per unit
                     </th>
                     <th scope="col" className="n">
                       Completion declared
@@ -476,7 +476,7 @@ export default function VeranoDensityStudy() {
               <table className="vr-tbl">
                 <caption>
                   Godrej Verano, from the land-use table in its Form REP-I. Site area 39,065.31 sq
-                  m, {VERANO.units} homes. Each line is the same filing with a different set of rows
+                  m, {VERANO.units} registered units. Each line is the same filing with a different set of rows
                   taken out.
                 </caption>
                 <thead>
@@ -489,7 +489,7 @@ export default function VeranoDensityStudy() {
                       Share of site
                     </th>
                     <th scope="col" className="n">
-                      Sq ft per home
+                      Sq ft per unit
                     </th>
                   </tr>
                 </thead>
@@ -523,7 +523,7 @@ export default function VeranoDensityStudy() {
               number that also does not say.
             </p>
             <p>
-              Space per home is the more useful figure, and it is still not a quality score. It
+              Space per unit is the more useful figure, and it is still not a quality score. It
               rewards a project with fewer, larger homes. The two DLF projects here average roughly
               2,200 to 2,300 sq ft of carpet area per home, against about 1,450 at Godrej Verano and
               Sobha Crescent Phase 1. A buyer comparing a 1,450 sq ft home with a 2,300 sq ft home is
@@ -536,18 +536,18 @@ export default function VeranoDensityStudy() {
             <p className="lede">
               Plainly, so that nobody has to work it out from the table. Of the four comparable
               projects, Godrej Verano is {VERANO_RANK === 3 ? 'third' : `number ${VERANO_RANK}`} on
-              space per home and second highest on homes per registered acre. It is behind both DLF
+              space per unit and second highest on units per registered acre. It is behind both DLF
               projects on both measures.
             </p>
             <div className="vr-grid vr-g2">
               <div className="vr-card">
                 <h3>What the filing does not support</h3>
                 <p>
-                  Godrej Verano is {fmt.one(VERANO.homesPerAcre)} homes per registered acre, or{' '}
+                  Godrej Verano is {fmt.one(VERANO.homesPerAcre)} registered units per acre, or{' '}
                   {fmt.one(VERANO.homesPerLicensedAcre)} across the{' '}
                   {fmt.two(VERANO.licensedAcres)} licensed acres it sits within, in four towers of
                   G+39 and G+40. Those are not the numbers of a sparse site and this page does not
-                  present them as such. On space per home it is {fmt.n(VERANO.sqftPerHome)} sq ft
+                  present them as such. On space per unit it is {fmt.n(VERANO.sqftPerHome)} sq ft
                   against {fmt.n(ARBOUR.sqftPerHome)} at DLF The Arbour and{' '}
                   {fmt.n(AUREVA.sqftPerHome)} at DLF The Aureva.
                 </p>

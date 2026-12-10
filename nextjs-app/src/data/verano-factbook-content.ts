@@ -1,8 +1,8 @@
 /**
  * Godrej Verano: the fact base behind the two reference pages.
  *
- *   /gurugram/residential/godrej-verano/fact-book         what Verano is
- *   /gurugram/residential/godrej-verano/delivery-record   whether Godrej delivers
+ *   <project>/<REFERENCE_SEGMENT>/fact-book         what Verano is
+ *   <project>/<REFERENCE_SEGMENT>/delivery-record   whether Godrej delivers
  *
  * Source of truth: the filled factbook returned by the business
  * ("Godrej Verano factbook questions (filled).xlsx", 4 December 2026).
@@ -18,8 +18,14 @@
 export const SITE = 'https://www.godrejproperties.com';
 export const PROJECT_PAGE = `${SITE}/gurugram/residential/godrej-verano`;
 export const CORRIDOR_PAGE = `${SITE}/flats-in-golf-course-extension-road-gurugram`;
-export const FACT_BOOK = `${PROJECT_PAGE}/fact-book`;
-export const DELIVERY_RECORD = `${PROJECT_PAGE}/delivery-record`;
+/* The two reference pages are served from our own origin through a reverse
+   proxy on this one path segment, so they sit a level below the project page.
+   Changing REFERENCE_SEGMENT moves both pages, their canonicals, their
+   breadcrumbs, their schema and every cross-link that points at them. */
+export const REFERENCE_SEGMENT = 'resources';
+export const REFERENCE_BASE = `${PROJECT_PAGE}/${REFERENCE_SEGMENT}`;
+export const FACT_BOOK = `${REFERENCE_BASE}/fact-book`;
+export const DELIVERY_RECORD = `${REFERENCE_BASE}/delivery-record`;
 export const DELAY_RIGHTS_PAGE = `${SITE}/transparency/if-we-are-late`;
 export const HUB = `${SITE}/project-highlights`;
 export const STUDY_POST = `${HUB}/godrej-verano-gcer-density-and-open-space-study`;
@@ -66,7 +72,7 @@ export const PROJECT = {
 export const HEADLINES = [
   { value: 'Rs 4.80 Cr', label: 'Starting price, 3 BHK', note: 'onwards' },
   { value: '31 Aug 2033', label: 'Possession', note: 'RERA declared' },
-  { value: '4 towers', label: 'G+39 and G+40', note: '630 homes' },
+  { value: '4 towers', label: 'G+39 and G+40', note: '624 homes' },
   { value: '2.08 lakh', label: 'Sq ft of clubs', note: 'across three' },
 ];
 
@@ -74,9 +80,9 @@ export const BUILT_FORM = {
   towers: 4,
   towerNames: 'Towers 01 to 04',
   clubBuildings: 3,
-  totalUnits: 630,
+  totalUnits: 624,
   floorsPerTower: 'G+39 and G+40',
-  homesPerTower: 'about 157',
+  homesPerTower: 'about 156',
   constructionStart: '1 September 2026',
   reraCompletion: '31 August 2033',
   reraCompletionIso: '2033-08-31',
@@ -87,6 +93,8 @@ export const LAND = {
   projectSqm: '39,065.31',
   licensedAcres: '11.35625',
   futurePhaseAcres: '1.70',
+  futurePhaseNote:
+    'A low rise phase is planned on the land held back. It is not part of the current RERA registration, and its configuration, home count and timing are not published yet.',
   openSpace: 'more than 85%',
   amenityAcres: '4.8',
 };
@@ -109,15 +117,15 @@ export const HOME_TYPES: HomeType[] = [
     name: '3 BHK',
     carpetSqm: '109.9 to 110.0',
     carpetSqft: 'about 1,185',
-    price: 'Rs 4.80 Cr to Rs 5.60 Cr',
+    price: 'From Rs 4.80 Cr',
     note: 'The most asked for plan in the project, and currently oversubscribed.',
   },
   {
     name: '3 BHK + Utility',
     carpetSqm: '121.9 to 134.6',
     carpetSqft: 'about 1,310 to 1,450',
-    price: 'Rs 5.77 Cr to Rs 7.00 Cr',
-    note: 'The 3 BHK plan with a separate utility room.',
+    price: null,
+    note: 'The 3 BHK plan with a separate utility room. Price on request.',
   },
   {
     name: '4 BHK + Utility',
@@ -136,7 +144,7 @@ export const HOME_TYPES: HomeType[] = [
 ];
 
 export const UNIT_NOTE =
-  'Carpet areas are as filed with Haryana RERA. The registered schedule runs from 18 sq m to 347.5 sq m across 37 entries and 630 homes, which includes service and non-residential entries alongside the apartment types above.';
+  'Carpet areas are as filed with Haryana RERA. The registered schedule carries 37 rows totalling 630 units, from 18 sq m to 347.5 sq m. The apartment types above account for 624 of those, and six further single entries make up the rest.';
 
 export const PARKING = 'The project is planned on N-1 parking. The allotment against a given plan type comes with the cost sheet.';
 
@@ -202,8 +210,10 @@ export const BASE_PRICE = 48000000;
 
 export const PRICING = {
   startingPrice: 'Rs 4.80 Cr',
-  apr: 'Rs 22,000 to Rs 22,499',
-  aprNote: 'average price realisation per sq ft of saleable area',
+  /* Deliberately a single starting price and no range of any kind. Offers move
+     and the closing cost sheet is the only exact figure, so a published range
+     reads as a quote the project cannot stand behind. */
+  basis: 'before IFMS, CAM, GST, stamp duty and any preferential location charge',
 };
 
 /** Carpet as a share of saleable area, worked from Godrej's own numbers: the
@@ -211,22 +221,26 @@ export const PRICING = {
  *  average realisation per sq ft. Nothing here comes from a listing site.
  *
  *    1,184 sq ft carpet  (110 sq m, HRERA)
- *    Rs 4.80 Cr / Rs 22,000 to 22,499 per sq ft  =  2,133 to 2,182 sq ft saleable
+ *    about 2,150 sq ft saleable for the same home
  *    1,184 / ~2,150  =  about 55%
+ *
+ *  The saleable figure is approximate on purpose. The cost sheet for a given
+ *  tower and floor is the only exact source, and no price per sq ft is
+ *  published here.
  */
 export const CARPET_RATIO = {
   carpetSqm: '110',
   carpetSqft: '1,184',
-  saleableSqft: '2,133 to 2,182',
+  saleableSqft: 'about 2,150',
   carpetShare: 'about 55%',
   loading: 'about 80%',
-  clubPerHome: '330',
+  clubPerHome: '333',
   explanation:
-    'Loading is the difference between the saleable area a home is sold on and the carpet area inside its walls. At Godrej Verano the three clubs run to 2,08,000 sq ft across 630 homes, which is about 330 sq ft of club for every home, and that alone accounts for roughly a third of the loading. The rest is lobbies, corridors, lifts, staircases and services.',
+    'Loading is the difference between the saleable area a home is sold on and the carpet area inside its walls. At Godrej Verano the three clubs run to 2,08,000 sq ft across 624 homes, which is about 333 sq ft of club for every home, and that alone accounts for roughly a third of the loading. The rest is lobbies, corridors, lifts, staircases and services.',
 };
 
 export const PRICE_EXTRAS =
-  'The price above is the base price. IFMS, CAM, GST, stamp duty and any preferential location charge are additional.';
+  'The price above is the base price a 3 BHK starts at. IFMS, CAM, GST, stamp duty and any preferential location charge are additional, and the cost sheet for the tower and floor you choose carries the final figures.';
 
 export const BOOKING_POLICY = 'A buyer may hold at most two homes in the project against the same PAN or customer ID.';
 
@@ -259,7 +273,7 @@ export const APPROVALS_APPLIED = [
 export const ON_REQUEST = [
   {
     q: 'Price of the 4 BHK and the 5 BHK',
-    a: 'The 3 BHK ranges are published above. The 4 BHK and 5 BHK ranges are released on enquiry, along with the current cost sheet for the tower and floor you are looking at.',
+    a: 'A 3 BHK starts at Rs 4.80 crore. Every plan is quoted on the current cost sheet for the tower and floor you are looking at, because offers and closing prices move. Ask the sales team for the cost sheet on the plan you want.',
   },
   {
     q: 'The occupancy certificate date',
@@ -292,11 +306,11 @@ export const FACT_BOOK_FAQS = [
   },
   {
     q: 'What is the starting price at Godrej Verano?',
-    a: 'A 3 BHK starts at Rs 4.80 crore. The 3 BHK range runs to Rs 5.60 crore and the 3 BHK with utility runs from Rs 5.77 crore to Rs 7.00 crore. These are base prices; IFMS, CAM, GST, stamp duty and any preferential location charge are additional.',
+    a: 'A 3 BHK starts at Rs 4.80 crore. The price for any other plan, and the final price on any plan, comes on the current cost sheet for the tower and floor you are looking at. That is a base price; IFMS, CAM, GST, stamp duty and any preferential location charge are additional.',
   },
   {
     q: 'How many towers and homes are there at Godrej Verano?',
-    a: 'Four towers, numbered 01 to 04, of G+39 and G+40 floors, with 630 homes in total and three separate club buildings. That works out at about 157 homes per tower.',
+    a: 'Four towers, numbered 01 to 04, of G+39 and G+40 floors, with 624 homes in total and three separate club buildings. That works out at about 156 homes per tower. A further low rise phase is planned on land held back beside the towers; it is not part of this registration.',
   },
   {
     q: 'What is the carpet area of a 3 BHK and a 4 BHK at Godrej Verano?',
@@ -348,7 +362,7 @@ export const FACT_BOOK_FAQS = [
 export const FACT_BOOK_CASUAL_FAQS = [
   {
     q: 'Godrej Verano ka price kya hai?',
-    a: 'A 3 BHK starts at Rs 4.80 crore. The 3 BHK with utility runs from Rs 5.77 crore to Rs 7.00 crore. That works out at an average of Rs 22,000 to Rs 22,499 per sq ft of saleable area. Yeh base price hai, so stamp duty, GST, IFMS, CAM and any preferential location charge are extra.',
+    a: 'A 3 BHK starts at Rs 4.80 crore. Baaki plans ka price aur kisi bhi plan ka final number current cost sheet pe aata hai, kyunki offers aur closing prices change hote rehte hain. Yeh base price hai, so stamp duty, GST, IFMS, CAM and any preferential location charge are extra.',
   },
   {
     q: 'Verano mein possession kab milega?',
@@ -356,7 +370,7 @@ export const FACT_BOOK_CASUAL_FAQS = [
   },
   {
     q: 'Loading kitni hai Godrej Verano mein?',
-    a: 'Around 80%. A 3 BHK has 1,184 sq ft of carpet area and is sold on roughly 2,150 sq ft of saleable area, so carpet is about 55% of what you pay for. Loading zyada isliye hai kyunki amenities bade hain: three clubs totalling 2,08,000 sq ft across 630 homes is about 330 sq ft of club per home, which is roughly a third of the loading on its own.',
+    a: 'Around 80%. A 3 BHK has 1,184 sq ft of carpet area and is sold on roughly 2,150 sq ft of saleable area, so carpet is about 55% of what you pay for. Loading zyada isliye hai kyunki amenities bade hain: three clubs totalling 2,08,000 sq ft across 624 homes is about 333 sq ft of club per home, which is roughly a third of the loading on its own.',
   },
   {
     q: 'Booking amount kitna lagta hai?',
