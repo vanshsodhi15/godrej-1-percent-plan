@@ -42,8 +42,25 @@ const F = {
   liftsT1: 10,
   liftsT2: 8,
   basements: 5,
-  threeBhk: ['1,960', '2,263', '2,302', '2,487', '2,704'],
-  fourBhk: ['3,148', '3,228'],
+  /* The twelve distinct unit plans, typed in from the unit plan independently
+     of the content module: [variant, carpet, saleable]. The gate recomputes the
+     carpet band from these, so a figure changed in one place and not the other
+     fails the build. */
+  variants: ['3 BHK Premium', '3 BHK Luxe', '3 BHK Grande', '4 BHK Luxe', '4 BHK Grande'],
+  plans: [
+    ['3 BHK Premium', 1235.36, 1960.0],
+    ['3 BHK Luxe', 1369.07, 2263.31],
+    ['3 BHK Luxe', 1383.44, 2268.95],
+    ['3 BHK Luxe', 1407.67, 2301.12],
+    ['3 BHK Luxe', 1407.67, 2302.44],
+    ['3 BHK Luxe', 1492.09, 2487.14],
+    ['3 BHK Grande', 1646.59, 2704.42],
+    ['4 BHK Luxe', 1893.04, 3147.79],
+    ['4 BHK Grande', 1983.33, 3208.13],
+    ['4 BHK Grande', 1987.86, 3222.03],
+    ['4 BHK Grande', 1993.46, 3227.97],
+    ['4 BHK Grande', 1997.34, 3236.03],
+  ],
   priceThree: 'Rs 2.99 Cr',
   priceFour: 'Rs 4.35 Cr',
   maintenance: 'Rs 6 per sq ft',
@@ -225,8 +242,9 @@ const must = [
   `${PER_ACRE} homes per acre`,
   'Survey No. 239 and 240',
   'Plot No. 16',
-  ...F.threeBhk,
-  ...F.fourBhk,
+  ...F.plans.map(([, carpet]) => carpet.toLocaleString('en-IN')),
+  ...F.plans.map(([, , saleable]) => saleable.toLocaleString('en-IN')),
+  ...F.variants,
 ];
 for (const m of must) {
   if (!flat.includes(m)) fail(`missing required figure: ${m}`);
@@ -252,6 +270,21 @@ for (const [name, launch, poss] of F.telangana) {
 if (!/handed over none of them|has not handed over any/.test(flat))
   fail('the page does not state plainly that no Telangana project has been handed over');
 if (!flat.includes('Not yet')) fail('the Telangana table has no handover column marked Not yet');
+
+/* The carpet band must match this file's own arithmetic on the plans above. */
+const pcts = F.plans.map(([, c, sale]) => (c / sale) * 100);
+const lo = Math.min(...pcts).toFixed(1);
+const hi = Math.max(...pcts).toFixed(1);
+if (!flat.includes(`${lo} to ${hi} per cent`))
+  fail(`the page does not state the carpet band as ${lo} to ${hi} per cent of saleable`);
+for (const [, carpet, saleable] of F.plans) {
+  const pct = ((carpet / saleable) * 100).toFixed(1);
+  if (!flat.includes(`${pct}%`)) fail(`carpet share ${pct}% missing for the ${saleable} sq ft plan`);
+}
+/* Saleable must never be presented as carpet, which is the error this whole
+   section exists to prevent. */
+if (!/RERA carpet/i.test(flat)) fail('the page never names the RERA carpet area');
+if (!/saleable/i.test(flat)) fail('the page never names the saleable area');
 
 /* The density figure must be the computed one and must disclose its inputs. */
 if (!/measures the plot|measures the plot rather than the building/.test(flat))
@@ -354,6 +387,10 @@ for (const [label, url] of [
   ['the project page', PROJECT_PAGE],
   ['the companion article', BLOG],
   ['the Telangana RERA portal', 'https://rera.telangana.gov.in/'],
+  [
+    'the unit plan it takes every area from',
+    'https://www.godrejproperties.com/digitalcollateral/hyderabad/godrej-epoque/pdf/unit_plan.pdf',
+  ],
 ]) {
   if (!exp.includes(`href="${url}"`)) fail(`no link to ${label} (${url})`);
 }
@@ -363,7 +400,7 @@ for (const m of exp.matchAll(/href="#([a-z-]+)"/g)) {
 }
 /* Tables must be real tables with scoped headers. */
 const tables = (exp.match(/<table/g) || []).length;
-if (tables < 4) fail(`expected at least 4 tables, found ${tables}`);
+if (tables < 5) fail(`expected at least 5 tables, found ${tables}`);
 const scoped = (exp.match(/<th scope=/g) || []).length;
 const ths = (exp.match(/<th\b/g) || []).length;
 if (scoped !== ths) fail(`${ths - scoped} of ${ths} table headers have no scope`);
@@ -388,7 +425,7 @@ if (problems.length) {
 }
 console.log(
   `Epoque fact book validation passed. ${PER_ACRE} homes per acre recomputed from ${F.units} over ${F.acres} acres, ` +
-    `${faqs.length} FAQs (${hinglish} Hinglish) matched in full to the visible page, all 4 Telangana projects with ` +
+    `${faqs.length} FAQs (${hinglish} Hinglish) matched in full to the visible page, ${F.plans.length} unit plans with carpet ${lo} to ${hi}% of saleable, all 4 Telangana projects with ` +
     `launch and registered possession dates and none handed over, ${tables} scoped tables, one canonical, preview ` +
     `noindex stripped from the production copy, and no broker source, withdrawn figure or internal material.`,
 );

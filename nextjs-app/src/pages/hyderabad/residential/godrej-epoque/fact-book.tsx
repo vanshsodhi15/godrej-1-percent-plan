@@ -4,11 +4,15 @@ import Layout from '@/components/Layout';
 import { VERANO_CSS } from '@/data/verano-ui';
 import {
   ACRES,
+  AREA_DEFINITIONS,
   BUILT_FORM,
   CASUAL_FAQS,
   COMMUTES,
+  CARPET_PCT_HIGH,
+  CARPET_PCT_LOW,
   COMMUTE_NOTE,
   DENSITY_NOTE,
+  FLOORS_NOTE,
   DISCLAIMER,
   EMPLOYERS,
   EMPLOYER_NOTE,
@@ -16,7 +20,6 @@ import {
   FACT_BOOK,
   FAQS,
   HEADLINES,
-  HOME_TYPES,
   HYDERABAD_LISTING,
   INTERCHANGE,
   MAINTENANCE,
@@ -38,6 +41,9 @@ import {
   SITE,
   SIZE_NOTE,
   SOURCES,
+  UNIT_PLANS,
+  VARIANTS,
+  carpetPct,
   TELANGANA,
   TRACK_RECORD_ANSWER,
   TRACK_RECORD_CAVEAT,
@@ -272,28 +278,75 @@ export default function EpoqueFactBook() {
           </section>
 
           <section className="vr-sec vr-num" id="homes">
-            <h2>Homes and sizes</h2>
+            <h2>Homes, and what the area figures actually mean</h2>
             <p className="lede">
-              Two configurations, 3 BHK and 4 BHK, across seven sizes.
+              Twelve distinct plans across five variants: {VARIANTS.join(', ')}. Every plan is
+              published with four separate area figures, and the one a home is priced on is the
+              largest of them. Both the carpet and the saleable area are below, for all twelve.
             </p>
-            <div className="vr-grid vr-g2">
-              {HOME_TYPES.map((h) => (
-                <div className="vr-card" key={h.name}>
-                  <h3>{h.name}</h3>
-                  <p>
-                    <strong>{h.sizes}</strong>
-                  </p>
-                  <p>
-                    {h.price}, {PRICING.basis}. {h.note}
-                  </p>
+            <div className="vr-scroll">
+              <table className="vr-tbl">
+                <caption>
+                  Every published unit plan at Godrej Epoque, with its four area figures in sq ft
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Variant</th>
+                    <th scope="col" className="n">
+                      RERA carpet
+                    </th>
+                    <th scope="col" className="n">
+                      Balcony
+                    </th>
+                    <th scope="col" className="n">
+                      Utility
+                    </th>
+                    <th scope="col" className="n">
+                      Saleable
+                    </th>
+                    <th scope="col" className="n">
+                      Carpet as % of saleable
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {UNIT_PLANS.map((u) => (
+                    <tr key={`${u.type}-${u.saleable}`}>
+                      <th scope="row">{u.type}</th>
+                      <td className="n">{u.carpet.toLocaleString('en-IN')}</td>
+                      <td className="n">{u.balcony.toLocaleString('en-IN')}</td>
+                      <td className="n">{u.utility.toLocaleString('en-IN')}</td>
+                      <td className="n">{u.saleable.toLocaleString('en-IN')}</td>
+                      <td className="n">{carpetPct(u).toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="vr-note">
+              <strong>
+                Carpet is {CARPET_PCT_LOW} to {CARPET_PCT_HIGH} per cent of saleable.
+              </strong>{' '}
+              {SIZE_NOTE}
+            </div>
+            <h3 style={{ fontSize: '1.2rem', margin: '2.4rem 0 .5rem' }}>
+              What each of the four figures means
+            </h3>
+            <dl className="vr-dl">
+              {AREA_DEFINITIONS.map((d) => (
+                <div key={d.term}>
+                  <dt>
+                    <strong>{d.term}</strong>
+                  </dt>
+                  <dd>{d.meaning}</dd>
                 </div>
               ))}
+            </dl>
+            <div className="vr-note">
+              <strong>Floors.</strong> {FLOORS_NOTE}
             </div>
             <div className="vr-note">
-              <strong>About the sizes.</strong> {SIZE_NOTE}
-            </div>
-            <div className="vr-note">
-              <strong>The configuration split.</strong> {UNIT_SPLIT_NOTE}
+              <strong>The variant split.</strong> {UNIT_SPLIT_NOTE}
             </div>
           </section>
 

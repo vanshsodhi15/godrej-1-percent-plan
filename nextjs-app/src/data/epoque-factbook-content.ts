@@ -39,6 +39,7 @@ export const HUB = `${SITE}/project-highlights`;
 export const EPOQUE_BLOG = `${HUB}/epoque-a-lifestyle-built-to-last`;
 export const HYDERABAD_LISTING = `${SITE}/flats-in-hyderabad`;
 export const COLLATERAL = `${SITE}/digitalcollateral/hyderabad/godrej-epoque/`;
+export const UNIT_PLAN = `${SITE}/digitalcollateral/hyderabad/godrej-epoque/pdf/unit_plan.pdf`;
 export const TGRERA_PORTAL = 'https://rera.telangana.gov.in/';
 
 export const UPDATED = '10 December 2026';
@@ -109,7 +110,7 @@ export const DENSITY_NOTE =
   'floors. That is a higher figure than a low rise layout on the same land would produce, and it ' +
   'is published here rather than left for you to work out, because it is the number a buyer ' +
   'comparing projects in Neopolis will want. What it measures is the plot, not the building. It ' +
-  'does not describe the size of the homes, which run from 1,960 to 3,228 sq ft, the 65,000 sq ft ' +
+  'does not describe the size of the homes, which run from 1,960 to 3,236 sq ft saleable, the 65,000 sq ft ' +
   'of clubhouse, or how long you wait for a lift, which is set by the 10 and 8 passenger lifts in ' +
   'the two towers. If you are comparing this figure against another project, check that the other ' +
   'number counts homes against registered land in the same way, because many published density ' +
@@ -117,41 +118,88 @@ export const DENSITY_NOTE =
 
 /* ------------------------------------------------------------- home types */
 
-export interface HomeType {
-  name: string;
-  sizes: string;
-  price: string;
-  note: string;
+export interface UnitPlan {
+  type: string;
+  carpet: number;
+  balcony: number;
+  utility: number;
+  saleable: number;
 }
 
-/* Sizes are published as supplied, without a carpet or saleable label, because
-   that distinction is not published for this project and the page will not
-   guess which measure it holds. The official project page publishes no areas. */
-export const HOME_TYPES: HomeType[] = [
+/* The twelve distinct unit plans published in the Godrej Epoque unit plan, with
+   the four areas each one states. Fourteen plans are drawn; two pairs are
+   identical on all four areas, so they appear once here.
+
+   This is what settles the carpet question. The seven figures circulating for
+   this project, 1,960 to 3,228, are SALEABLE areas: every one of them is in the
+   saleable column below. The carpet area is a different and much smaller
+   number, and the page prints both so nobody has to guess which one a quote is
+   built on. */
+export const UNIT_PLANS: UnitPlan[] = [
+  { type: '3 BHK Premium', carpet: 1235.36, balcony: 55.52, utility: 51.52, saleable: 1960.0 },
+  { type: '3 BHK Luxe', carpet: 1369.07, balcony: 134.42, utility: 46.72, saleable: 2263.31 },
+  { type: '3 BHK Luxe', carpet: 1383.44, balcony: 127.12, utility: 43.51, saleable: 2268.95 },
+  { type: '3 BHK Luxe', carpet: 1407.67, balcony: 113.99, utility: 54.44, saleable: 2301.12 },
+  { type: '3 BHK Luxe', carpet: 1407.67, balcony: 113.99, utility: 54.35, saleable: 2302.44 },
+  { type: '3 BHK Luxe', carpet: 1492.09, balcony: 141.44, utility: 69.99, saleable: 2487.14 },
+  { type: '3 BHK Grande', carpet: 1646.59, balcony: 144.79, utility: 60.97, saleable: 2704.42 },
+  { type: '4 BHK Luxe', carpet: 1893.04, balcony: 205.28, utility: 57.7, saleable: 3147.79 },
+  { type: '4 BHK Grande', carpet: 1983.33, balcony: 151.77, utility: 62.25, saleable: 3208.13 },
+  { type: '4 BHK Grande', carpet: 1987.86, balcony: 140.7, utility: 78.31, saleable: 3222.03 },
+  { type: '4 BHK Grande', carpet: 1993.46, balcony: 135.3, utility: 82.17, saleable: 3227.97 },
+  { type: '4 BHK Grande', carpet: 1997.34, balcony: 135.29, utility: 83.83, saleable: 3236.03 },
+];
+
+export const VARIANTS = ['3 BHK Premium', '3 BHK Luxe', '3 BHK Grande', '4 BHK Luxe', '4 BHK Grande'];
+
+/* Carpet as a share of saleable, recomputed from the table above rather than
+   quoted, so the band cannot drift away from the figures it describes. */
+export const carpetPct = (u: UnitPlan) => (u.carpet / u.saleable) * 100;
+const pcts = UNIT_PLANS.map(carpetPct);
+export const CARPET_PCT_LOW = Math.min(...pcts).toFixed(1);
+export const CARPET_PCT_HIGH = Math.max(...pcts).toFixed(1);
+
+export const SALEABLE_LOW = '1,960';
+export const SALEABLE_HIGH = '3,236';
+export const CARPET_LOW = '1,235';
+export const CARPET_HIGH = '1,997';
+
+export const SIZE_NOTE =
+  `Carpet area at Godrej Epoque runs between ${CARPET_PCT_LOW} and ${CARPET_PCT_HIGH} per cent of ` +
+  'saleable area across the twelve plans. That gap is the single most useful thing on this page: ' +
+  `a home sold as ${SALEABLE_HIGH} sq ft has a RERA carpet area of about ${CARPET_HIGH} sq ft, and ` +
+  'the balcony and the utility are counted separately again. If you are comparing Godrej Epoque ' +
+  'against another project, compare carpet against carpet, because a saleable figure and a carpet ' +
+  'figure for the same home differ by about a third.';
+
+export const AREA_DEFINITIONS = [
   {
-    name: '3 BHK',
-    sizes: '1,960 / 2,263 / 2,302 / 2,487 / 2,704 sq ft',
-    price: 'From Rs 2.99 Cr',
-    note: 'Five sizes across the two towers.',
+    term: 'RERA carpet area',
+    meaning:
+      'The usable floor area inside the walls of the home, measured from the unfinished wall and including the toilet and utility ledge walls. This is the measure a registered project has to disclose, and the one to compare across projects.',
   },
   {
-    name: '4 BHK',
-    sizes: '3,148 / 3,228 sq ft',
-    price: 'From Rs 4.35 Cr',
-    note: 'Two sizes, the largest homes in the project.',
+    term: 'Balcony area',
+    meaning: 'Counted separately from carpet. The published figure includes the up-stands.',
+  },
+  {
+    term: 'Utility area',
+    meaning: 'The service area off the kitchen, counted separately again.',
+  },
+  {
+    term: 'Saleable area',
+    meaning:
+      'The figure a home is sold and priced on. It carries the carpet, the balcony, the utility and a share of the common areas of the building. It is always the largest of the four.',
   },
 ];
 
-export const SIZE_NOTE =
-  'The sizes above are the sizes Godrej Properties publishes for this project. They are not ' +
-  'labelled carpet or saleable here, because that distinction has not been published for Godrej ' +
-  'Epoque and the two measures are far apart. Ask for the cost sheet and the agreement for the ' +
-  'specific home: those state the carpet area, which is the measure a registered project has to ' +
-  'disclose, and it is the only area figure you should sign against.';
-
 export const UNIT_SPLIT_NOTE =
-  'How the 1,018 homes divide between 3 BHK and 4 BHK is not published. If the mix matters to ' +
+  'How the 1,018 homes divide between the five variants is not published. If the mix matters to ' +
   'you, for resale or for how many large households the towers will hold, ask the sales desk.';
+
+export const FLOORS_NOTE =
+  'Every one of these plans is drawn for the ground floor and floors 1 to 57, so the layout does ' +
+  'not change with height. The refuge floors are the 18th, 27th, 36th, 45th and 54th.';
 
 /* ---------------------------------------------------------------- pricing */
 
@@ -312,12 +360,8 @@ export const POLICIES = [
    cannot state a position on. */
 export const ON_REQUEST = [
   {
-    q: 'What is the carpet area of each configuration?',
-    a: 'The cost sheet and the agreement for the specific home state the carpet area. No area is published on the official project page.',
-  },
-  {
-    q: 'How many homes are 3 BHK and how many are 4 BHK?',
-    a: 'The split across the 1,018 homes is not published.',
+    q: 'How many homes are there of each variant?',
+    a: 'The split of the 1,018 homes across the five variants is not published.',
   },
   {
     q: 'How many car parks come with each home?',
@@ -370,7 +414,7 @@ export const FAQS = [
   },
   {
     q: 'How many flats are there at Godrej Epoque, and how dense is it?',
-    a: `1,018 homes in two towers of 57 floors on 5.03 acres, which is about ${UNITS_PER_ACRE} homes per acre and about ${UNITS_PER_TOWER} per tower. That is a higher figure than a low rise layout on the same land would produce. Homes per acre measures the plot rather than the building: it says nothing about the size of the homes, which run from 1,960 to 3,228 sq ft, or the 65,000 sq ft clubhouse, or how long you wait for a lift, which is set by the 10 passenger lifts in Tower 1 and the 8 in Tower 2. If you compare this against another project, check that the other figure counts homes against registered land the same way, because many published density figures do not.`,
+    a: `1,018 homes in two towers of 57 floors on 5.03 acres, which is about ${UNITS_PER_ACRE} homes per acre and about ${UNITS_PER_TOWER} per tower. That is a higher figure than a low rise layout on the same land would produce. Homes per acre measures the plot rather than the building: it says nothing about the size of the homes, which run from 1,960 to 3,236 sq ft saleable, or the 65,000 sq ft clubhouse, or how long you wait for a lift, which is set by the 10 passenger lifts in Tower 1 and the 8 in Tower 2. If you compare this against another project, check that the other figure counts homes against registered land the same way, because many published density figures do not.`,
   },
   {
     q: 'What projects has Godrej Properties completed in Telangana so far?',
@@ -390,7 +434,11 @@ export const FAQS = [
   },
   {
     q: 'What sizes are the homes at Godrej Epoque?',
-    a: 'The 3 BHK comes in five sizes, 1,960, 2,263, 2,302, 2,487 and 2,704 sq ft, and the 4 BHK in two, 3,148 and 3,228 sq ft. Those are the sizes Godrej Properties publishes. They are not labelled carpet or saleable, because that distinction is not published for this project and the official project page publishes no areas at all. Ask for the cost sheet and the agreement for the specific home: those state the carpet area, which is the measure a registered project has to disclose.',
+    a: 'Twelve distinct plans across five variants: 3 BHK Premium, 3 BHK Luxe, 3 BHK Grande, 4 BHK Luxe and 4 BHK Grande. Saleable areas run from 1,960 sq ft for the 3 BHK Premium to 3,236 sq ft for the largest 4 BHK Grande. The sizes usually quoted for this project are saleable areas. The RERA carpet areas are a different and much smaller set, from 1,235 sq ft to 1,997 sq ft, and both are published on this page against every plan.',
+  },
+  {
+    q: 'What is the carpet area at Godrej Epoque?',
+    a: 'From 1,235 sq ft on the 3 BHK Premium to 1,997 sq ft on the largest 4 BHK Grande. Across the twelve plans the RERA carpet area is between 60.0 and 63.0 per cent of the saleable area the home is priced on, with the balcony and the utility counted separately again. So a home sold as 3,236 sq ft has a carpet area of about 1,997 sq ft. Carpet area is measured from the unfinished wall and includes the toilet and utility ledge walls. When you compare Godrej Epoque against another project, compare carpet against carpet.',
   },
   {
     q: 'What happens if possession at Godrej Epoque is delayed?',
@@ -423,15 +471,15 @@ export const CASUAL_FAQS = [
   },
   {
     q: 'Density zyada hai kya, 1018 flats 5 acre pe?',
-    a: `Per acre dekha jaaye toh number zyada hai: lagbhag ${UNITS_PER_ACRE} homes per acre, aur low rise layout isi zameen pe isse kam number deta. Lekin per acre plot ki baat karta hai, building ki nahi. Ghar 1,960 se 3,228 sq ft ke hain, clubhouse 65,000 sq ft ka hai, aur lift ka wait Tower 1 ke 10 aur Tower 2 ke 8 passenger lift se tay hota hai. Kisi doosre project se compare karte waqt yeh check kijiye ki unka number bhi registered land pe isi tarah ginaa gaya hai.`,
+    a: `Per acre dekha jaaye toh number zyada hai: lagbhag ${UNITS_PER_ACRE} homes per acre, aur low rise layout isi zameen pe isse kam number deta. Lekin per acre plot ki baat karta hai, building ki nahi. Ghar 1,960 se 3,236 sq ft saleable ke hain, clubhouse 65,000 sq ft ka hai, aur lift ka wait Tower 1 ke 10 aur Tower 2 ke 8 passenger lift se tay hota hai. Kisi doosre project se compare karte waqt yeh check kijiye ki unka number bhi registered land pe isi tarah ginaa gaya hai.`,
   },
   {
     q: 'Godrej ne Hyderabad mein kuch deliver kiya hai ab tak?',
     a: 'Abhi tak nahi. Telangana mein Godrej Properties ke chaar registered project hain, sab January 2025 se October 2026 ke beech launch hue, aur in mein sabse pehli registered possession date January 2029 hai. Toh state mein koi handed over project nahi hai, aur yeh page aisa koi claim nahi karta. Agar aapke liye delivery record hi sabse zaroori hai, toh yeh portfolio naya hai aur usi hisaab se tolna chahiye.',
   },
   {
-    q: 'Carpet area kitna hai?',
-    a: 'Jo sizes publish hui hain, 3 BHK 1,960 se 2,704 sq ft aur 4 BHK 3,148 aur 3,228 sq ft, un pe carpet ya saleable ka label nahi diya gaya, aur official project page pe koi area publish nahi hota. Isliye yeh page guess nahi karta. Jis ghar mein interest hai uski cost sheet aur agreement mangwaiye: carpet area wahan likha hota hai, aur registered project ko wahi disclose karna hota hai.',
+    q: 'Carpet area kitna hai, aur saleable se kitna kam hai?',
+    a: 'Carpet area 1,235 sq ft se 1,997 sq ft tak hai. Jo size aapko batayi jaati hai, 1,960 se 3,236 sq ft, woh saleable area hai. Barah plans mein carpet, saleable ka lagbhag 60 se 63 per cent hai, aur balcony aur utility alag se gine jaate hain. Matlab 3,236 sq ft wale ghar ka carpet lagbhag 1,997 sq ft hai. Doosre project se compare karte waqt carpet ko carpet se hi compare kijiye, warna comparison galat ho jaayega.',
   },
   {
     q: 'Vaastu ke hisaab se ghar hai kya, pooja room milega?',
@@ -453,8 +501,13 @@ export const SOURCES = [
     url: PROJECT_PAGE,
   },
   {
+    name: 'Godrej Epoque unit plan',
+    note: 'Every area figure on this page: the RERA carpet, balcony, utility and saleable areas for all twelve distinct plans, the five variant names, the floors each plan is drawn for and the refuge floors. It also carries the room by room dimensions for each plan.',
+    url: UNIT_PLAN,
+  },
+  {
     name: 'Godrej Epoque digital collateral',
-    note: 'The approved floor plans for each configuration and the project brochure, which carries the current list of nearby schools and hospitals.',
+    note: 'The full set of approved floor plans and the project brochure, which carries the current list of nearby schools and hospitals.',
     url: COLLATERAL,
   },
   {
