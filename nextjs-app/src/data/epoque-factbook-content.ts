@@ -58,8 +58,9 @@ export const PUBLISHER = {
    enquiry route, and a number that moves does not belong in a reference page. */
 export const SALES = {
   note:
-    'The sales desk carries the current cost sheet, the approved floor plans and anything this ' +
-    'page does not publish. The enquiry form on the project page reaches it.',
+    'The cost sheet and the agreement carry the figures for a specific home: the carpet area, ' +
+    'the payment milestones and what parking is allotted against it. The enquiry form on the ' +
+    'project page reaches the sales desk.',
 };
 
 /* ---------------------------------------------------------------- project */
@@ -293,10 +294,67 @@ export const METRO =
   'the commute table above depends on the metro. If you are shown a specific metro station or ' +
   'date for this micro market, treat it as unconfirmed until the authority publishes it.';
 
-export const NEIGHBOURHOOD_GAP =
-  'Schools and hospitals with distances and drive times are not published on this page, and this ' +
-  'page does not lift distances from a listing site. The project brochure carries the current ' +
-  'list, and it is in the digital collateral for Godrej Epoque.';
+export interface Destination {
+  need: string;
+  place: string;
+  area: string;
+  check: string;
+}
+
+/* The four destinations Godrej publishes in its own neighbourhood information
+   for this project. No distance or drive time is published against any of them,
+   and this page does not take distances from a listing site, so it names the
+   destination and tells the buyer what to verify instead of inventing a number. */
+export const NEIGHBOURHOOD: Destination[] = [
+  {
+    need: 'An international school option',
+    place: 'Oakridge International School',
+    area: 'Gachibowli',
+    check: 'Campus, curriculum, admissions and the school run route',
+  },
+  {
+    need: 'Another nearby school option',
+    place: 'Phoenix Greens School',
+    area: 'Kokapet',
+    check: 'Grade availability, transport and the actual gate to gate journey',
+  },
+  {
+    need: 'Hospital access',
+    place: 'Continental Hospitals',
+    area: 'Financial District',
+    check: 'Required services, emergency access and travel at the hours that matter',
+  },
+  {
+    need: 'Another healthcare option',
+    place: 'Star Hospitals',
+    area: 'Nanakramguda',
+    check: 'The right facility, the specialty you need and route reliability',
+  },
+];
+
+export const NEIGHBOURHOOD_NOTE =
+  'These are the destinations Godrej Properties names in its neighbourhood information for ' +
+  'Godrej Epoque. No distance or drive time is published against any of them, and this page does ' +
+  'not take distances from a listing site, so none is given here. Naming a school or a hospital ' +
+  'is not a quality ranking and it does not guarantee you a place, a consultation or an ' +
+  'emergency response time. Check admissions with the school and clinical services with the ' +
+  'hospital, and drive the route yourself on a weekday morning before you decide.';
+
+export const MULTIGEN =
+  'For a household with parents or grandparents living in, the shared spaces the brochure ' +
+  'supports are a reading lounge, a meditation room, an elderly sit out and a yoga lawn. Ask on ' +
+  'a site visit for the step free route from the car park through the lift to the apartment ' +
+  'door, because that journey, rather than the amenity list, is what decides whether a home ' +
+  'works for someone who cannot manage stairs.';
+
+/* Vastu, in the terms the project itself publishes. The second sentence is the
+   one that matters to a buyer and is routinely elided elsewhere. */
+export const VASTU =
+  'Godrej Epoque publishes its homes as fully Vastu compliant. Full Vastu compliance does not ' +
+  'mean every home has an east facing entrance, and those are two different questions. If an ' +
+  'east facing entrance is what you want, ask the project team for the plans and the units ' +
+  'currently available with that orientation rather than assuming the compliance claim covers ' +
+  'it. The orientation of any specific home is marked on its approved floor plan.';
 
 /* Kokapet rent and investment figures are deliberately absent. The numbers in
    circulation are market commentary with no citable source, and a return figure
@@ -351,37 +409,6 @@ export const POLICIES = [
   {
     q: 'Are there discounts?',
     a: 'Any discount or revised payment structure is settled at the sales office. None is published.',
-  },
-];
-
-/* Questions this page cannot answer, named rather than quietly left out. Each
-   routes to the sales desk. Title and approvals are not among them: nothing is
-   published on that subject, and a reference page does not raise a subject it
-   cannot state a position on. */
-export const ON_REQUEST = [
-  {
-    q: 'How many homes are there of each variant?',
-    a: 'The split of the 1,018 homes across the five variants is not published.',
-  },
-  {
-    q: 'How many car parks come with each home?',
-    a: 'Parking runs across five basement levels. What is allotted against a given configuration comes with the cost sheet.',
-  },
-  {
-    q: 'Which schools and hospitals are nearby, and how far?',
-    a: 'The brochure in the digital collateral carries the current list with distances.',
-  },
-  {
-    q: 'Are the layouts vaastu compliant, and is there a pooja space?',
-    a: 'Facing and vaastu are not published for this project. Ask for the approved floor plan of the configuration you want: the orientation and the room layout are on it, and the approved plans are in the digital collateral.',
-  },
-  {
-    q: 'What is the milestone schedule on each payment plan?',
-    a: 'It is not published. Ask for it in writing with the cost sheet.',
-  },
-  {
-    q: 'Can I see the approved floor plans?',
-    a: 'Yes. The approved plans for each configuration are published in the digital collateral for Godrej Epoque.',
   },
 ];
 
@@ -445,6 +472,18 @@ export const FAQS = [
     a: 'The rights in the Real Estate (Regulation and Development) Act, 2016 and the Telangana rules made under it apply, which is the floor for every registered project in the state. No separate delay commitment is published for this project, so do not rely on one described to you verbally. Get it in the agreement before you sign.',
   },
   {
+    q: 'Which schools and hospitals are near Godrej Epoque?',
+    a: 'Godrej Properties names four in its neighbourhood information for this project: Oakridge International School in Gachibowli, Phoenix Greens School in Kokapet, Continental Hospitals in the Financial District and Star Hospitals in Nanakramguda. No distance or drive time is published against any of them, so none is given here. Naming a school or hospital is not a quality ranking and does not guarantee a place, a consultation or an emergency response time. Check admissions with the school and clinical services with the hospital, and drive the route yourself on a weekday morning.',
+  },
+  {
+    q: 'Are the homes at Godrej Epoque Vastu compliant, and are they east facing?',
+    a: 'Godrej Epoque publishes its homes as fully Vastu compliant. Full Vastu compliance does not mean every home has an east facing entrance, and those are two separate questions worth asking separately. If an east facing entrance matters to you, ask the project team for the plans and the units currently available with that orientation rather than assuming the compliance claim covers it. The orientation of any specific home is marked on its approved floor plan, and the approved plans are published in the digital collateral.',
+  },
+  {
+    q: 'Is Godrej Epoque suitable for a joint family with parents living in?',
+    a: 'The homes run to five variants from a 3 BHK Premium at 1,960 sq ft saleable to a 4 BHK Grande at 3,236 sq ft, and the larger plans carry a separate family lounge alongside the living and dining, which is the layout feature that matters most when three generations share a home. The shared spaces the brochure supports include a reading lounge, a meditation room, an elderly sit out and a yoga lawn. On a site visit, walk the step free route from the car park through the lift to the apartment door, because that journey decides whether a home works for someone who cannot manage stairs.',
+  },
+  {
     q: 'Will there be a metro station near Godrej Epoque?',
     a: 'A corridor towards Kokapet Neopolis is part of the proposed Hyderabad Metro Phase 2 network, but it is not operating, and the alignment and the sanction position have both moved during 2026. No station, distance or opening date is published here for that reason, and none of the commute figures on this page depend on a metro. If you are shown a specific station or date for this micro market, treat it as unconfirmed until the authority publishes it.',
   },
@@ -482,8 +521,12 @@ export const CASUAL_FAQS = [
     a: 'Carpet area 1,235 sq ft se 1,997 sq ft tak hai. Jo size aapko batayi jaati hai, 1,960 se 3,236 sq ft, woh saleable area hai. Barah plans mein carpet, saleable ka lagbhag 60 se 63 per cent hai, aur balcony aur utility alag se gine jaate hain. Matlab 3,236 sq ft wale ghar ka carpet lagbhag 1,997 sq ft hai. Doosre project se compare karte waqt carpet ko carpet se hi compare kijiye, warna comparison galat ho jaayega.',
   },
   {
-    q: 'Vaastu ke hisaab se ghar hai kya, pooja room milega?',
-    a: 'Facing aur vaastu is project ke liye publish nahi kiye gaye hain, toh yeh page koi claim nahi karta. Jo configuration chahiye uska approved floor plan mangwaiye: orientation aur room layout usi pe hota hai, aur approved plans digital collateral mein publish hain.',
+    q: 'Vastu ke hisaab se ghar hai kya, east facing milega?',
+    a: 'Godrej Epoque apne homes ko fully Vastu compliant batata hai. Lekin dhyan rakhiye: fully Vastu compliant hone ka matlab yeh nahi ki har ghar ka entrance east facing hai. Yeh do alag sawaal hain. Agar aapko east facing entrance chahiye toh project team se seedha poochiye ki abhi kaun se units us orientation mein available hain, aur unka plan mangwaiye. Kisi bhi ghar ka orientation uske approved floor plan pe marked hota hai, aur woh plans digital collateral mein publish hain.',
+  },
+  {
+    q: 'Aas paas school aur hospital kaun se hain?',
+    a: 'Godrej Properties apni neighbourhood information mein chaar naam deti hai: Oakridge International School (Gachibowli), Phoenix Greens School (Kokapet), Continental Hospitals (Financial District) aur Star Hospitals (Nanakramguda). In ke against koi distance ya drive time publish nahi hui hai, isliye yahan bhi nahi di gayi. Naam hona quality ki guarantee nahi hai, na hi admission ya emergency response ki. Admission school se aur clinical services hospital se khud confirm kijiye, aur route weekday subah khud drive karke dekhiye.',
   },
 ];
 
@@ -517,7 +560,7 @@ export const SOURCES = [
   },
   {
     name: 'Godrej Epoque: a lifestyle built to last',
-    note: 'The companion article on Project Highlights, covering the architecture and the amenity plan rather than the commercial facts on this page.',
+    note: 'The named schools and hospitals in the neighbourhood table, the Vastu position and the shared spaces for a multigenerational household. It is the companion article on Project Highlights, and it also covers the architecture and the amenity plan rather than the commercial facts on this page.',
     url: EPOQUE_BLOG,
   },
 ];

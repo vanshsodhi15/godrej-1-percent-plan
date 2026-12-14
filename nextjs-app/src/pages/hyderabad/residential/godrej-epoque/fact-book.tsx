@@ -25,8 +25,9 @@ import {
   MAINTENANCE,
   MAINTENANCE_NOTE,
   METRO,
-  NEIGHBOURHOOD_GAP,
-  ON_REQUEST,
+  MULTIGEN,
+  NEIGHBOURHOOD,
+  NEIGHBOURHOOD_NOTE,
   PAYMENT_NOTE,
   PAYMENT_PLANS,
   POLICIES,
@@ -43,6 +44,7 @@ import {
   SOURCES,
   UNIT_PLANS,
   VARIANTS,
+  VASTU,
   carpetPct,
   TELANGANA,
   TRACK_RECORD_ANSWER,
@@ -68,10 +70,10 @@ const NAV: [string, string][] = [
   ['homes', 'Homes and sizes'],
   ['cost', 'Total cost'],
   ['around', 'Getting around'],
+  ['neighbourhood', 'The neighbourhood'],
   ['density', 'Building density'],
   ['record', 'Godrej in Telangana'],
   ['approvals', 'Approvals'],
-  ['request', 'On request'],
   ['faqs', 'FAQs'],
   ['sources', 'Sources'],
 ];
@@ -469,7 +471,55 @@ export default function EpoqueFactBook() {
               <strong>On the metro.</strong> {METRO}
             </div>
             <div className="vr-note">
-              <strong>Schools and hospitals.</strong> {NEIGHBOURHOOD_GAP}
+              <strong>Schools and hospitals.</strong> The destinations Godrej Properties names for
+              this project are in <a href="#neighbourhood">the neighbourhood section</a> below.
+            </div>
+          </section>
+
+          <section className="vr-sec vr-num" id="neighbourhood">
+            <h2>Schools, hospitals and a household with three generations</h2>
+            <p className="lede">
+              These are the destinations Godrej Properties names in its neighbourhood information
+              for Godrej Epoque. No distance or drive time is published against any of them, so
+              none is given here.
+            </p>
+            <div className="vr-scroll">
+              <table className="vr-tbl">
+                <caption>
+                  Schools and hospitals named for Godrej Epoque, and what to verify for each
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Family need</th>
+                    <th scope="col">Named destination</th>
+                    <th scope="col">Area</th>
+                    <th scope="col">What to check yourself</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {NEIGHBOURHOOD.map((d) => (
+                    <tr key={d.place}>
+                      <th scope="row">{d.need}</th>
+                      <td>{d.place}</td>
+                      <td>{d.area}</td>
+                      <td>{d.check}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="vr-note">
+              <strong>Read the table this way.</strong> {NEIGHBOURHOOD_NOTE}
+            </div>
+            <div className="vr-grid vr-g2">
+              <div className="vr-card">
+                <h3>Vastu and facing</h3>
+                <p>{VASTU}</p>
+              </div>
+              <div className="vr-card">
+                <h3>Parents or grandparents living in</h3>
+                <p>{MULTIGEN}</p>
+              </div>
             </div>
           </section>
 
@@ -589,25 +639,6 @@ export default function EpoqueFactBook() {
             </dl>
           </section>
 
-          <section className="vr-sec vr-num" id="request">
-            <h2>What this page does not answer</h2>
-            <p className="lede">
-              Seven questions buyers ask that are not published anywhere yet. They are listed here
-              rather than left out, so you know to ask rather than assume.
-            </p>
-            <div className="vr-grid vr-g2">
-              {ON_REQUEST.map((r) => (
-                <div className="vr-card vr-ask" key={r.q}>
-                  <h3>{r.q}</h3>
-                  <p>{r.a}</p>
-                </div>
-              ))}
-            </div>
-            <div className="vr-note">
-              <strong>Ask the sales desk.</strong> {SALES.note}
-            </div>
-          </section>
-
           <section className="vr-sec vr-num" id="faqs">
             <h2>Questions buyers ask</h2>
             {allFaqs.map((f) => (
@@ -627,6 +658,9 @@ export default function EpoqueFactBook() {
                 </li>
               ))}
             </ol>
+            <div className="vr-note">
+              <strong>What this page does not carry.</strong> {SALES.note}
+            </div>
             <div className="vr-note">
               <strong>About this page.</strong> {DISCLAIMER}
             </div>

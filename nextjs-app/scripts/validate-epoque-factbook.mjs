@@ -271,6 +271,34 @@ if (!/handed over none of them|has not handed over any/.test(flat))
   fail('the page does not state plainly that no Telangana project has been handed over');
 if (!flat.includes('Not yet')) fail('the Telangana table has no handover column marked Not yet');
 
+/* The four destinations Godrej names for this project, typed in independently.
+   No distance is published against any of them, so the gate also refuses a
+   drive time attached to one: inventing a number here is the exact failure this
+   section is most exposed to. */
+const DESTINATIONS = [
+  ['Oakridge International School', 'Gachibowli'],
+  ['Phoenix Greens School', 'Kokapet'],
+  ['Continental Hospitals', 'Financial District'],
+  ['Star Hospitals', 'Nanakramguda'],
+];
+for (const [place, area] of DESTINATIONS) {
+  if (!flat.includes(place)) fail(`neighbourhood destination missing: ${place}`);
+  if (!flat.includes(area)) fail(`area missing for ${place}: ${area}`);
+  const near = flat.slice(Math.max(0, flat.indexOf(place) - 120), flat.indexOf(place) + 200);
+  if (/\d+\s*(?:km|minutes|min\b)/i.test(near))
+    fail(`${place} carries a distance or drive time, and none is published for it`);
+}
+if (!/No distance or drive time is published against any of them/.test(flat))
+  fail('the neighbourhood section does not say that no distance is published');
+if (!/not a quality ranking/i.test(flat))
+  fail('the neighbourhood section makes no quality disclaimer');
+
+/* Vastu: the compliance claim is only publishable with the sentence that
+   qualifies it, which is the part routinely dropped elsewhere. */
+if (!/fully Vastu compliant/.test(flat)) fail('the Vastu position is missing');
+if (!/does not mean every home has an east facing entrance/.test(flat))
+  fail('the page claims Vastu compliance without the east facing qualification');
+
 /* The carpet band must match this file's own arithmetic on the plans above. */
 const pcts = F.plans.map(([, c, sale]) => (c / sale) * 100);
 const lo = Math.min(...pcts).toFixed(1);
@@ -377,7 +405,7 @@ for (const f of faqs) {
   const a = (f.acceptedAnswer?.text || '').replace(/\s+/g, ' ').trim();
   if (!flat.includes(q)) fail(`FAQ question not visible on the page: "${q.slice(0, 60)}"`);
   if (!flat.includes(a)) fail(`FAQ answer not visible in full on the page: "${q.slice(0, 60)}"`);
-  if (/\b(kya|kab|kitni|kitna|hai|milega|door)\b/.test(q)) hinglish += 1;
+  if (/\b(kya|kab|kitni|kitna|kitne|kaun|kaise|hai|hain|milega|milta|door)\b/.test(q)) hinglish += 1;
 }
 if (hinglish < 5) fail(`expected at least 5 Hinglish FAQs, found ${hinglish}`);
 
@@ -385,7 +413,7 @@ if (hinglish < 5) fail(`expected at least 5 Hinglish FAQs, found ${hinglish}`);
 
 for (const [label, url] of [
   ['the project page', PROJECT_PAGE],
-  ['the companion article', BLOG],
+  ['the companion article the neighbourhood data comes from', BLOG],
   ['the Telangana RERA portal', 'https://rera.telangana.gov.in/'],
   [
     'the unit plan it takes every area from',
@@ -400,7 +428,7 @@ for (const m of exp.matchAll(/href="#([a-z-]+)"/g)) {
 }
 /* Tables must be real tables with scoped headers. */
 const tables = (exp.match(/<table/g) || []).length;
-if (tables < 5) fail(`expected at least 5 tables, found ${tables}`);
+if (tables < 6) fail(`expected at least 6 tables, found ${tables}`);
 const scoped = (exp.match(/<th scope=/g) || []).length;
 const ths = (exp.match(/<th\b/g) || []).length;
 if (scoped !== ths) fail(`${ths - scoped} of ${ths} table headers have no scope`);
