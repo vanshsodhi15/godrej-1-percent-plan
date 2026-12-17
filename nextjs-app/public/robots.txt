@@ -1,3 +1,27 @@
+# Internal working document. Not for crawling, indexing or training.
+# The rest of this file opens the site to AI crawlers on purpose; this path
+# is the one exception and must stay excluded.
+User-agent: *
+Disallow: /geo-ontology/
+User-agent: GPTBot
+Disallow: /geo-ontology/
+User-agent: ChatGPT-User
+Disallow: /geo-ontology/
+User-agent: Google-Extended
+Disallow: /geo-ontology/
+User-agent: ClaudeBot
+Disallow: /geo-ontology/
+User-agent: Claude-Web
+Disallow: /geo-ontology/
+User-agent: PerplexityBot
+Disallow: /geo-ontology/
+User-agent: OAI-SearchBot
+Disallow: /geo-ontology/
+User-agent: CCBot
+Disallow: /geo-ontology/
+User-agent: Applebot-Extended
+Disallow: /geo-ontology/
+
 User-agent: *
 Allow: /
 
