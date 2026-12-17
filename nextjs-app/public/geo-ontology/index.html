@@ -51,7 +51,12 @@ button.c,button.t{background:var(--panel2);color:var(--mute);border:1px solid va
   border-radius:99px;padding:.22rem .6rem;cursor:pointer;font:inherit;font-size:.74rem}
 button.c[aria-pressed="true"]{background:#1d2a3d;border-color:#3a5578;color:#fff}
 button.t{border-radius:6px;flex:1}
-button.t:hover{color:var(--ink)}
+button.t:hover{color:var(--ink);border-color:#3a5578}
+button.t[disabled]{opacity:.38;cursor:default}
+button.t[disabled]:hover{color:var(--mute);border-color:var(--edge)}
+.crumb a{color:var(--mute);text-decoration:none;border-bottom:1px solid #3a4a60}
+.crumb a:hover{color:var(--ink)}
+.crumb b{color:var(--ink);font-weight:600}
 #ramp{display:flex;align-items:center;gap:.22rem;font-size:.68rem;color:var(--mute);flex-wrap:wrap}
 #ramp i{width:17px;height:9px;border-radius:2px;display:inline-block}
 main{position:relative;min-width:0;background:
@@ -133,10 +138,14 @@ footer{border-top:1px solid var(--edge);background:var(--panel);padding:.55rem 1
       <button class="c" data-c="persona">Persona</button>
       <button class="c" data-c="market">Market</button>
     </div></div>
-    <div class="sect"><h3>Tree</h3><div class="row">
+    <div class="sect"><h3>Navigate</h3><div class="row">
+      <button class="t" id="back" disabled>Back</button>
+      <button class="t" id="fit">Fit</button>
+    </div><div class="row" style="margin-top:.3rem">
       <button class="t" id="expand">Expand all</button>
       <button class="t" id="collapse">Collapse</button>
-    </div></div>
+    </div>
+    <p class="empty" style="font-size:.68rem;margin-top:.45rem">Click a node to open the level below, click it again to close it. Arrow keys work too, Esc resets.</p></div>
     <div class="sect"><h3>Colour</h3><div id="ramp"></div></div>
     <div class="sect"><h3>Reading it</h3>
       <p class="empty" style="font-size:.72rem">Bubble size is what is at stake. Colour is how we are doing. Big and red is where to look first. Hollow dashed nodes are questions this data cannot answer yet.</p>
@@ -438,7 +447,7 @@ function draw(fit){
      follow the radii. A fixed step collided the 30px theme bubbles while
      wasting space between 4px prompts. */
   const rad = d => (d.__r !== undefined ? d.__r : (d.__r = spec(d.data).r));
-  const layout = d3.tree().nodeSize([1, 320])
+  const layout = d3.tree().nodeSize([1, 248])
     .separation((a, b) => Math.max(26, rad(a) + rad(b) + 14)
       + (a.parent === b.parent ? 0 : 14));
   layout(hier);
@@ -458,33 +467,33 @@ function draw(fit){
   const N = gN.selectAll('g.n').data(nodes, d => d.uid);
   N.exit().remove();
   const en = N.enter().append('g').attr('class','n');
-  en.append('circle'); en.append('text').attr('class','nl');
+  en.append('rect').attr('class','hit').attr('fill','transparent').attr('stroke','none');
+  en.append('circle').attr('class','dot'); en.append('text').attr('class','nl');
   en.append('text').attr('class','nr');
   const all = en.merge(N).attr('transform', d => `translate(${d.y},${d.x})`);
   all.each(function(d){
     const s = spec(d.data), g = d3.select(this);
     const kids = (d.children || d._children || []).length;
-    g.select('circle').attr('r', s.r).attr('fill', s.fill)
+    /* The dot alone is a 6px target on group rows. Make the whole row, label
+       included, the hit area. */
+    const hw = Math.max(s.r * 2 + 18, 30);
+    g.select('rect.hit').attr('x', -s.r - 8).attr('y', -hw / 2)
+      .attr('width', s.r + 8 + 232).attr('height', hw);
+    g.select('circle.dot').attr('r', s.r).attr('fill', s.fill)
       .attr('fill-opacity', s.dim ? .9 : .92)
       .attr('stroke', s.stroke || 'rgba(255,255,255,.22)')
       .attr('stroke-width', s.sw || 1).attr('stroke-dasharray', s.dash || null);
     const txt = s.label || d.data.label || '';
     g.select('text.nl').attr('x', s.r + 7).attr('dy','.32em')
       .attr('class', 'nl' + (s.dim ? ' dim' : '') + (d.data.locked ? ' lk' : ''))
-      .html(esc(txt.length > 46 ? txt.slice(0, 44) + '...' : txt)
+      .html(esc(txt.length > 34 ? txt.slice(0, 32) + '...' : txt)
         + (kids && d._children ? ` <tspan class="cnt">+${kids}</tspan>` : ''));
     g.select('text.nr').attr('x', s.r + 7).attr('dy','1.55em').attr('class','nr')
       .html(s.right || '');
   });
   all.style('cursor','pointer').on('click', (e, d) => {
-    const opening = !d.children && d._children;
-    if (d.children){ d._children = d.children; d.children = null; }
-    else if (d._children){ d.children = d._children; d._children = null; }
-    picked = d; draw(false); detail(d);
-    /* Opening a node is useless if its children land off-canvas, so pan to put
-       the node on the left and its subtree in view. */
-    if (opening) setTimeout(() => follow(d), 0);
     e.stopPropagation();
+    if (!toggle(d)){ picked = d; detail(d); }   // leaf: just show it
   });
 
   if (fit){
@@ -504,25 +513,61 @@ function draw(fit){
     `${nodes.length} shown &middot; click to expand`.replace('&middot;','·');
 }
 
-function follow(d){
-  const kids = d.children || [];
-  if (!kids.length) return;
-  const box = document.querySelector('main').getBoundingClientRect();
-  const card = document.querySelector('.onc').getBoundingClientRect();
-  const xs = d3.extent(kids.concat([d]), n => n.x);
-  const span = (xs[1] - xs[0]) || 1;
-  const clear = (card.bottom - box.top) + 28;
-  const k = Math.min(1, Math.max(.45, (box.height - clear - 40) / span));
-  const ty = Math.max(clear - xs[0] * k, (box.height + clear) / 2 - ((xs[0] + xs[1]) / 2) * k);
-  svg.transition().duration(380).call(zoom.transform,
-    d3.zoomIdentity.translate(Math.max(80, card.width * 0.38) - d.y * k, ty).scale(k));
+/* Expanding used to re-centre the view, which slid the node you had just
+   clicked out from under the cursor, so the click that should collapse it
+   landed on empty canvas. Pin the clicked node instead: it stays exactly where
+   it is, and the view only slides left when its children would fall off the
+   right edge. */
+const history = [];
+function toggle(d){
+  const t0 = d3.zoomTransform(svg.node());
+  const x0 = d.x, y0 = d.y;
+  const opening = !d.children && !!d._children;
+  if (d.children){ d._children = d.children; d.children = null; }
+  else if (d._children){ d.children = d._children; d._children = null; }
+  else return false;
+  if (opening) history.push(d); else { const i = history.indexOf(d); if (i >= 0) history.splice(i, 1); }
+  picked = d; draw(false); detail(d);
+
+  /* Strict pin. Any auto-framing here moves the node out from under the
+     cursor, and the click that should close it then lands on empty canvas.
+     Use Fit, or pan, to reframe. */
+  let tx = t0.x + (y0 - d.y) * t0.k;
+  const ty = t0.y + (x0 - d.x) * t0.k;
+  /* Vertical is pinned absolutely: the node stays on its row, so clicking the
+     same place closes it again. Horizontally, slide left by the minimum needed
+     to bring the new column's labels on screen. The hit area spans the whole
+     row, so a shift this size still lands on the node. */
+  if (opening && d.children && d.children.length){
+    const box = document.querySelector('main').getBoundingClientRect();
+    const need = tx + (d.children[0].y + 238) * t0.k - box.width;
+    if (need > 0) tx -= need;
+  }
+  svg.interrupt().call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(t0.k));
+  updateNav();
+  return true;
+}
+function goBack(){
+  const d = history.pop();
+  if (!d) return;
+  if (d.children){ d._children = d.children; d.children = null; }
+  picked = d.parent || d; draw(false); detail(picked); updateNav();
+}
+function updateNav(){
+  const b = document.getElementById('back');
+  if (b){ b.disabled = !history.length; b.textContent = history.length ? 'Back' : 'Back'; }
 }
 
 /* --------------------------------------------------------- detail panel */
 const dl = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+const crumbMap = new Map();
 function detail(d){
   const o = d.data, r = o.ref;
-  const path = d.ancestors().reverse().map(a => esc(a.data.label)).join(' <i>&rsaquo;</i> ');
+  const anc = d.ancestors().reverse();
+  anc.forEach(a => { if (a.__ci === undefined) a.__ci = ++detail._n; crumbMap.set(a.__ci, a); });
+  const path = anc.map((a, i) => i === anc.length - 1
+    ? `<b>${esc(a.data.label)}</b>`
+    : `<a href="#" data-up="${a.__ci}">${esc(a.data.label)}</a>`).join(' <i>&rsaquo;</i> ');
   let h = `<div class="crumb">${path}</div><h2>${esc(o.label)}</h2>`;
   if (o.locked){
     h += `<div class="kind">Locked</div><div class="warn"><b>Not in this week's data.</b> ${esc(o.detail)}</div>`;
@@ -576,7 +621,25 @@ function detail(d){
   }
   const kids = d.children || d._children || [];
   if (kids.length) h += `<p class="empty" style="margin-top:.8rem">${kids.length} level${kids.length>1?'s':''} below. Click the node to ${d.children?'collapse':'expand'}.</p>`;
-  document.getElementById('detail').innerHTML = h;
+  const box = document.getElementById('detail');
+  box.innerHTML = h;
+  box.querySelectorAll('[data-up]').forEach(a => a.onclick = ev => {
+    ev.preventDefault();
+    const t = crumbMap.get(+a.dataset.up);
+    if (t){ picked = t; detail(t); centreOn(t); }
+  });
+}
+detail._n = 0;
+
+/* Bring a node into view without changing what is expanded. */
+function centreOn(d){
+  const t = d3.zoomTransform(svg.node());
+  const box = document.querySelector('main').getBoundingClientRect();
+  const card = document.querySelector('.onc').getBoundingClientRect();
+  const safeTop = (card.bottom - box.top) + 30;
+  svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity
+    .translate(Math.max(90, card.width * 0.35) - d.y * t.k,
+               Math.max(safeTop, box.height / 2) - d.x * t.k).scale(t.k));
 }
 
 /* --------------------------------------------------------------- chrome */
@@ -610,7 +673,7 @@ document.getElementById('ramp').innerHTML =
 document.getElementById('views').onclick = e => {
   const b = e.target.closest('button.v'); if (!b) return;
   document.querySelectorAll('button.v').forEach(x => x.setAttribute('aria-pressed', x === b));
-  view = b.dataset.v; picked = null;
+  view = b.dataset.v; picked = null; history.length = 0; crumbMap.clear(); updateNav();
   document.getElementById('detail').innerHTML =
     `<p class="empty">Click any node to inspect it, and to open the level below.</p>`;
   paintKey();
@@ -620,18 +683,27 @@ document.getElementById('views').onclick = e => {
 document.getElementById('cutRow').onclick = e => {
   const b = e.target.closest('button.c'); if (!b) return;
   document.querySelectorAll('button.c').forEach(x => x.setAttribute('aria-pressed', x === b));
-  cut = b.dataset.c; gL.selectAll('*').remove(); gN.selectAll('*').remove();
+  cut = b.dataset.c; history.length = 0; crumbMap.clear(); updateNav();
+  gL.selectAll('*').remove(); gN.selectAll('*').remove();
   buildHier(); paintKey();
 };
+document.getElementById('back').onclick = () => goBack();
+document.getElementById('fit').onclick = () => draw(true);
+addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA'].includes((e.target.tagName || ''))) return;
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); goBack(); }
+  if (e.key === 'ArrowRight' && picked){ e.preventDefault(); toggle(picked); }
+  if (e.key === 'Escape'){ e.preventDefault(); collapse(hier, 1); history.length = 0; updateNav(); draw(true); }
+});
 document.getElementById('expand').onclick = () => {
   hier.each(d => { if (d._children){ d.children = d._children; d._children = null; } });
-  draw(true);
+  history.length = 0; updateNav(); draw(true);
 };
-document.getElementById('collapse').onclick = () => { collapse(hier, 1); draw(true); };
+document.getElementById('collapse').onclick = () => { collapse(hier, 1); history.length = 0; updateNav(); draw(true); };
 document.getElementById('recon').textContent =
   `Reconciled to the workbook: ${num(M.nonBrandedAnswers)} answers, ${num(M.godrejNamed)} naming Godrej, 99 possession mentions.`;
 
-paintKey(); buildHier();
+paintKey(); buildHier(); updateNav();
 </script>
 </body>
 </html>
