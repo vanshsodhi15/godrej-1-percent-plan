@@ -515,7 +515,7 @@ function walk(dir, base = dir) {
 const files = walk(pkgDir).sort();
 const manifest = {
   generated: new Date().toISOString(),
-  note: 'Review copy. Not for production until the business approves the content and the indexing position.',
+  note: 'Content approved by the business on 18 December 2026. Confirm the indexing position with the publishing owner before upload.',
   site: SITE,
   hub: `${SITE}${HUB_ROUTE}`,
   pages: PAGES.map((p, i) => ({
@@ -538,5 +538,5 @@ fs.writeFileSync(path.join(pkgDir, 'release-manifest.json'), `${JSON.stringify(m
 
 console.log(
   `Verano blogs packaged: ${PAGES.length} posts, ${manifest.files.length} files; ` +
-    `review-only-not-for-production. Markdown: ${PAGES.map((p, i) => `${p.slug}.md (${packed[i].markdownBytes} bytes)`).join(', ')}.`,
+    `content approved by business 18 Dec 2026. Markdown: ${PAGES.map((p, i) => `${p.slug}.md (${packed[i].markdownBytes} bytes)`).join(', ')}.`,
 );

@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import SEO from '@/components/SEO';
 import Layout from '@/components/Layout';
-import { VERANO_CSS } from '@/data/verano-ui';
+import { VERANO_CSS, CRUMB_CSS } from '@/data/verano-ui';
 import {
   CORRIDOR_PAGE,
   DELAY_RIGHTS_PAGE,
@@ -135,10 +135,27 @@ export default function VeranoDeliveryRecord() {
     <Layout>
       <SEO title={TITLE} description={DESC} canonical={DELIVERY_RECORD} ogImage="" schema={[ld(graph)]} />
       <Head>
-        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS + CRUMB_CSS }} />
       </Head>
 
       <div className="vr">
+        <nav className="vr-crumb" aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href={`${SITE}/`}>Godrej Properties</a>
+            </li>
+            <li>
+              <a href={CORRIDOR_PAGE}>Golf Course Extension Road, Gurugram</a>
+            </li>
+            <li>
+              <a href={PROJECT_PAGE}>{PROJECT.name}</a>
+            </li>
+            <li>
+              <span aria-current="page">Delivery record</span>
+            </li>
+          </ol>
+        </nav>
+
         <header className="vr-hero">
           <p className="eyebrow">Gurugram</p>
           <h1>The Godrej Properties delivery record</h1>

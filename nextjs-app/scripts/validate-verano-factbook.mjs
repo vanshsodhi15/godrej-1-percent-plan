@@ -151,6 +151,23 @@ function checkPage({ route, file, label, minFaqs, ldTypes, links }) {
     if (it.position !== i + 1) fail(`${label}: breadcrumb position ${it.position} out of sequence`);
   });
 
+  /* Both pages once declared a BreadcrumbList while rendering no breadcrumb at
+     all, which is structured data describing content that is not on the page.
+     The trail has to be visible, mark the current page, and carry the same
+     names the schema claims. */
+  if (crumbs.length !== 4) fail(`${label}: expected 4 breadcrumbs, found ${crumbs.length}`);
+  if (!/aria-label="Breadcrumb"/.test(html)) {
+    fail(`${label}: schema declares a breadcrumb trail but the page renders no visible one`);
+  }
+  if (!/aria-current="page"/.test(html)) {
+    fail(`${label}: the visible breadcrumb does not mark the current page`);
+  }
+  for (const c of crumbs) {
+    if (c.name && !text.includes(visible(c.name))) {
+      fail(`${label}: breadcrumb "${c.name}" is in schema but not visible on the page`);
+    }
+  }
+
   /* Every FAQ answer has to be readable on the page, not only in the schema. */
   const qs = nodes.find((n) => n['@type'] === 'FAQPage')?.mainEntity || [];
   if (qs.length < minFaqs) fail(`${label}: only ${qs.length} FAQs, expected at least ${minFaqs}`);

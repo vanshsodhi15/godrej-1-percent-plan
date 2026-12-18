@@ -437,7 +437,7 @@ fs.writeFileSync(
     {
       pages: packed.map((p) => ({ route: p.route, canonical: `${SITE}${p.route}`, assets: p.assets })),
       parentPage: `${SITE}${PROJECT_ROUTE}`,
-      status: 'review-only-not-for-production',
+      status: 'content-approved-by-business-2026-12-18',
       generatedBy: 'scripts/package-verano-pages.mjs',
       files,
     },
@@ -448,5 +448,5 @@ fs.writeFileSync(
 );
 
 console.log(
-  `Verano pages packaged: ${PAGES.length} pages, ${files.length + 1} files; review-only-not-for-production.`,
+  `Verano pages packaged: ${PAGES.length} pages, ${files.length + 1} files; content approved by business 18 Dec 2026.`,
 );

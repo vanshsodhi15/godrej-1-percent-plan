@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import SEO from '@/components/SEO';
 import Layout from '@/components/Layout';
-import { VERANO_CSS } from '@/data/verano-ui';
+import { VERANO_CSS, CRUMB_CSS } from '@/data/verano-ui';
 import {
   APPROVALS_APPLIED,
   APPROVALS_OBTAINED,
@@ -145,10 +145,27 @@ export default function VeranoFactBook() {
     <Layout>
       <SEO title={TITLE} description={DESC} canonical={FACT_BOOK} ogImage="" schema={[ld(graph)]} />
       <Head>
-        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: VERANO_CSS + CRUMB_CSS }} />
       </Head>
 
       <div className="vr">
+        <nav className="vr-crumb" aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href={`${SITE}/`}>Godrej Properties</a>
+            </li>
+            <li>
+              <a href={CORRIDOR_PAGE}>Golf Course Extension Road, Gurugram</a>
+            </li>
+            <li>
+              <a href={PROJECT_PAGE}>{PROJECT.name}</a>
+            </li>
+            <li>
+              <span aria-current="page">Fact book</span>
+            </li>
+          </ol>
+        </nav>
+
         <header className="vr-hero">
           <p className="eyebrow">{PROJECT.location}</p>
           <h1>Godrej Verano fact book</h1>

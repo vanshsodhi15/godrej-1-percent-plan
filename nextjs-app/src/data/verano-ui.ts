@@ -266,3 +266,17 @@ export const VERANO_CSS = `
   .vr * { transition:none !important; animation:none !important; }
 }
 `;
+
+/* Visible breadcrumb for the Verano reference pages.
+   Both pages declared a BreadcrumbList in their JSON-LD while rendering no
+   breadcrumb at all, which is structured data describing content that is not
+   on the page. The names rendered here must stay identical to the names in
+   that schema; the release gate fails the build if they drift. */
+export const CRUMB_CSS = `
+.vr-crumb{max-width:1080px;margin:0 auto;padding:1.4rem 1.5rem 0}
+.vr-crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;font-size:.85rem;opacity:.75}
+.vr-crumb li+li::before{content:"/";margin-right:.45rem;opacity:.55}
+.vr-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.vr-crumb a:hover{opacity:.7}
+.vr-crumb [aria-current="page"]{font-weight:600;opacity:.9}
+`;
