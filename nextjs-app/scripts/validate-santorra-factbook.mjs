@@ -83,6 +83,21 @@ for (const [needle, why] of FORBIDDEN) {
   if (flat.toLowerCase().includes(needle.toLowerCase())) fail(`the page contains ${why}: "${needle}"`);
 }
 
+/* The possession date, settled.
+   The live project page shows "Possession July 2031" while the Karnataka RERA
+   record and the fact pack both give 31 December 2031. The business settled
+   this on 18 December 2026: the RERA date is the one this page carries,
+   because it is the date the Agreement for Sale is written against. The check
+   below stops anyone later "correcting" this page to match the project page.
+   If the project page is what changes, delete this check with that decision
+   recorded, do not just loosen it. */
+if (/July 2031/i.test(flat)) {
+  fail('the page states July 2031; the settled possession date is the RERA date, 31 December 2031');
+}
+if (!flat.includes('completion date registered with Karnataka RERA is 31 December 2031')) {
+  fail('the page does not say plainly that 31 December 2031 is the registered completion date');
+}
+
 /* An account number would be a long digit run next to the collection account. */
 if (/Collection Account[^.]{0,80}\d{8,}/i.test(flat)) {
   fail('a bank account number appears next to the collection account');
