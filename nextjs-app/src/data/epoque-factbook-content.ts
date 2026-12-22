@@ -81,7 +81,7 @@ export const PROJECT = {
 /* The Financial District figure is in the hero because it is the question this
    project is asked most and found against least. */
 export const HEADLINES = [
-  { value: 'Rs 2.99 Cr', label: 'Starting price', note: '3 BHK, all inclusive' },
+  { value: 'Rs 2.99 Cr', label: 'Starting price', note: '3 BHK' },
   { value: 'August 2031', label: 'Possession', note: 'the published date' },
   { value: '4.8 km', label: 'Financial District', note: 'about 11 minutes' },
   { value: '1,018 homes', label: '2 towers, 57 floors', note: 'on 5.03 acres' },
