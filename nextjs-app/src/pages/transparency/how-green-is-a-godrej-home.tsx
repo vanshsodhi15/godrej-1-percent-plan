@@ -140,7 +140,7 @@ export default function HowGreenIsAGodrejHome() {
           <ul style={{ lineHeight: 1.9, marginTop: '1rem' }}>
             {CERTIFICATION_ROWS.map((r) => (
               <li key={r}>
-                {r} &mdash; <Gap id="cert-table" />
+                {r}: <Gap id="cert-table" />
               </li>
             ))}
           </ul>
