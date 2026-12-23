@@ -246,11 +246,10 @@ export const PAYMENT_PLANS = [
     note: 'The plan Godrej Properties lists first for this project.',
   },
   { name: '20:20:60', note: 'Offered to international buyers.' },
-  { name: '90 per cent down payment', note: 'The larger share of the price paid up front.' },
 ];
 
 export const PAYMENT_NOTE =
-  'Three plans are offered. The milestone schedule behind each one is not published, so ask for ' +
+  'Two plans are listed here. The milestone schedule behind each one is not published, so ask for ' +
   'it in writing with the cost sheet and check what each stage triggers before you choose a ' +
   'plan. Any discount or revised structure is settled at the sales office rather than published.';
 
@@ -457,7 +456,7 @@ export const FAQS = [
   },
   {
     q: 'Which payment plans does Godrej Epoque offer?',
-    a: 'Three: a construction linked plan, a 20:20:60 plan offered to international buyers, and a 90 per cent down payment plan. The milestone schedule behind each one is not published, so ask for it in writing with the cost sheet and check what each stage triggers before you choose. Any discount or revised structure is settled at the sales office.',
+    a: 'Two are listed here: a construction linked plan, and a 20:20:60 plan offered to international buyers. The milestone schedule behind each one is not published, so ask for it in writing with the cost sheet and check what each stage triggers before you choose. Other structures, and any discount, are settled at the sales office rather than published.',
   },
   {
     q: 'What sizes are the homes at Godrej Epoque?',
