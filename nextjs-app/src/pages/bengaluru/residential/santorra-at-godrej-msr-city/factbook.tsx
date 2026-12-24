@@ -657,8 +657,9 @@ export default function SantorraFactBook() {
           <section className="vr-sec vr-num" id="amenities">
             <h2>Amenities</h2>
             <p className="lede">
-              Santorra has its own clubhouse of about 48,000 sq ft, separate from the one at
-              Barca. What follows is the amenity list as Godrej has published it for this phase.
+              Santorra has two clubhouses: its own, about 48,000 sq ft, and the clubhouse of
+              about 1.47 lakh sq ft at Godrej MSR City, which is shared across the township.
+              What follows is the amenity list as Godrej has published it for this phase.
             </p>
             <dl className="vr-dl">
               {AMENITIES.map(([t, d]) => (

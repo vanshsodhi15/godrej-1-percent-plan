@@ -104,6 +104,26 @@ if (/Collection Account[^.]{0,80}\d{8,}/i.test(flat)) {
 }
 
 /* No portal or broker is a source for anything here. */
+/* The fact pack of 18 December carried the township clubhouse as "1.5 lakh
+   sq ft" and attributed it to Barca alone. The business corrected both on
+   24 December: it is about 1.47 lakh sq ft, and it is shared across the
+   phases, Santorra included. The old figure and the old framing must not
+   return. */
+for (const [needle, why] of [
+  ['1.5 lakh', 'the superseded township clubhouse figure'],
+  ['1,5 lakh', 'the superseded township clubhouse figure'],
+]) {
+  if (flat.includes(needle)) fail(`${why} is back on the page ("${needle}")`);
+}
+if (/clubhouse[^.]{0,60}only at Barca|clubhouse[^.]{0,40}at Barca\b/i.test(flat)) {
+  fail('the township clubhouse is described as belonging to Barca');
+}
+
+/* Santorra has two clubhouses and the page must say so, not one. */
+if (!/two clubhouses/i.test(flat)) {
+  fail('the page does not state that Santorra has two clubhouses');
+}
+
 const BANNED_SOURCES = [
   '99acres',
   'housing.com',
@@ -265,6 +285,8 @@ const MUST_SAY = [
   ['rera.karnataka.gov.in', 'the portal a buyer verifies on'],
   ['Agreement for Sale', 'the document that governs'],
   ['Santorini', 'the design theme, which is the second search objective'],
+  ['48,000 sq ft', "the clubhouse inside Santorra"],
+  ['1.47 lakh sq ft', 'the township clubhouse at Godrej MSR City'],
 ];
 for (const [needle, why] of MUST_SAY) {
   if (!flat.includes(needle)) fail(`the page does not state ${why} ("${needle}")`);

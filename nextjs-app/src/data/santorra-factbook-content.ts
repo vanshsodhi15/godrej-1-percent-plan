@@ -136,7 +136,7 @@ export const SCALE: [string, Fact][] = [
   ['Height', f('Buildings 9 and 10: basement, stilt and 15 floors', 'godrej')],
   ['Height', f('Building 11: two basements, stilt and 13 floors', 'godrej')],
   ['Homes per typical floor', f('Building 9: 19 · Building 10: 18 · Building 11: 20', 'godrej')],
-  ['Clubhouse', f('About 48,000 sq ft', 'godrej')],
+  ['Clubhouses', f('Two: about 48,000 sq ft within Santorra, and about 1.47 lakh sq ft at Godrej MSR City, shared across the township', 'godrej')],
   ['Township', f('Godrej MSR City, about 62 acres, about 5.6 million sq ft developable', 'godrej')],
 ];
 
@@ -401,7 +401,8 @@ export const VS_BARCA: [string, string, string][] = [
   ],
   ['Price', '3 BHK from Rs 2.09 Cr', 'Launched from Rs 1.37 Cr, a past launch price'],
   ['RERA completion', '31 December 2031', 'March 2030'],
-  ['Clubhouse', 'About 48,000 sq ft', '1.5 lakh sq ft'],
+  ['Clubhouse within the phase', 'About 48,000 sq ft', 'Not published separately'],
+  ['Township clubhouse', 'About 1.47 lakh sq ft, shared', 'About 1.47 lakh sq ft, shared'],
 ];
 
 export const BARCA_LAUNCH =
@@ -462,8 +463,13 @@ export const METRO_NOTE =
 
 export const AMENITIES: [string, string][] = [
   [
-    'In the clubhouse, about 48,000 sq ft',
+    "In Santorra's clubhouse, about 48,000 sq ft",
     'Banquet hall, cafe, kids\' play arena, party terrace, auditorium and guest rooms',
+  ],
+  [
+    'In the township clubhouse, about 1.47 lakh sq ft',
+    'At Godrej MSR City and shared across its phases, Santorra included. Godrej has not ' +
+      'published a separate facility list for it.',
   ],
   [
     'Outdoors',
@@ -568,7 +574,8 @@ export const FAQS: Faq[] = [
       'PRM/KA/RERA/1250/303/PR/041226/009147 with a completion date of 31 December 2031. ' +
       'Santorra\'s 3 BHK homes start from Rs 2.09 Cr; Barca launched from Rs 1.37 Cr, which is ' +
       'a past launch price and not a guide to Santorra. Santorra has its own clubhouse of about ' +
-      '48,000 sq ft, against 1.5 lakh sq ft at Barca.',
+      '48,000 sq ft, and residents also use the clubhouse of about 1.47 lakh sq ft at Godrej ' +
+      'MSR City, which is shared across the township rather than belonging to either phase.',
   },
   {
     q: 'Are there Santorini-themed or Greek island inspired apartments in Bengaluru?',
@@ -725,8 +732,9 @@ export const FAQS: Faq[] = [
   {
     q: 'What amenities does Santorra at Godrej MSR City have?',
     a:
-      'A clubhouse of about 48,000 sq ft with a banquet hall, cafe, kids\' play arena, party ' +
-      'terrace, auditorium and guest rooms. Outdoors there is a lap pool, a kids\' pool and ' +
+      'Two clubhouses. Santorra\'s own is about 48,000 sq ft, with a banquet hall, cafe, ' +
+      'kids\' play arena, party terrace, auditorium and guest rooms. Residents also use the ' +
+      'clubhouse of about 1.47 lakh sq ft at Godrej MSR City, shared across the township. Outdoors there is a lap pool, a kids\' pool and ' +
       'jacuzzi, a pet park, futsal and tennis courts, a paddle court, mini golf, net cricket, a ' +
       'skating rink, wall climbing, a sand pit, cycle and jogging tracks, an outdoor gym, an ' +
       'amphitheatre and landscaped gardens. The towers add a gym, games room, co-working area, ' +
