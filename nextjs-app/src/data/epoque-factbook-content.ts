@@ -166,12 +166,10 @@ export const CARPET_LOW = '1,235';
 export const CARPET_HIGH = '1,997';
 
 export const SIZE_NOTE =
-  `Carpet area at Godrej Epoque runs between ${CARPET_PCT_LOW} and ${CARPET_PCT_HIGH} per cent of ` +
-  'saleable area across the twelve plans. That gap is the single most useful thing on this page: ' +
-  `a home sold as ${SALEABLE_HIGH} sq ft has a RERA carpet area of about ${CARPET_HIGH} sq ft, and ` +
-  'the balcony and the utility are counted separately again. If you are comparing Godrej Epoque ' +
-  'against another project, compare carpet against carpet, because a saleable figure and a carpet ' +
-  'figure for the same home differ by about a third.';
+  'The saleable area a home is priced on is not the space inside it. The table above gives the ' +
+  'RERA carpet area for every plan, and the balcony and the utility are counted separately ' +
+  'again. If you are comparing Godrej Epoque against another project, compare carpet against ' +
+  'carpet, and ask for the carpet area of the exact home you are considering.';
 
 export const AREA_DEFINITIONS = [
   {
@@ -464,7 +462,7 @@ export const FAQS = [
   },
   {
     q: 'What is the carpet area at Godrej Epoque?',
-    a: 'From 1,235 sq ft on the 3 BHK Premium to 1,997 sq ft on the largest 4 BHK Grande. Across the twelve plans the RERA carpet area is between 60.0 and 63.0 per cent of the saleable area the home is priced on, with the balcony and the utility counted separately again. So a home sold as 3,236 sq ft has a carpet area of about 1,997 sq ft. Carpet area is measured from the unfinished wall and includes the toilet and utility ledge walls. When you compare Godrej Epoque against another project, compare carpet against carpet.',
+    a: 'From 1,235 sq ft on the 3 BHK Premium to 1,997 sq ft on the largest 4 BHK Grande. The RERA carpet area is well below the saleable area the home is priced on, with the balcony and the utility counted separately again. So a home sold as 3,236 sq ft has a carpet area of about 1,997 sq ft. Carpet area is measured from the unfinished wall and includes the toilet and utility ledge walls. When you compare Godrej Epoque against another project, compare carpet against carpet.',
   },
   {
     q: 'What happens if possession at Godrej Epoque is delayed?',

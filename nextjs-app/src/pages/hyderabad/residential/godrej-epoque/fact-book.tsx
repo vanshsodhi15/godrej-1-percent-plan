@@ -8,8 +8,6 @@ import {
   BUILT_FORM,
   CASUAL_FAQS,
   COMMUTES,
-  CARPET_PCT_HIGH,
-  CARPET_PCT_LOW,
   COMMUTE_NOTE,
   DENSITY_NOTE,
   FLOORS_NOTE,
@@ -326,9 +324,7 @@ export default function EpoqueFactBook() {
               </table>
             </div>
             <div className="vr-note">
-              <strong>
-                Carpet is {CARPET_PCT_LOW} to {CARPET_PCT_HIGH} per cent of saleable.
-              </strong>{' '}
+              <strong>Carpet is smaller than saleable.</strong>{' '}
               {SIZE_NOTE}
             </div>
             <h3 style={{ fontSize: '1.2rem', margin: '2.4rem 0 .5rem' }}>

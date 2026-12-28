@@ -299,12 +299,20 @@ if (!/fully Vastu compliant/.test(flat)) fail('the Vastu position is missing');
 if (!/does not mean every home has an east facing entrance/.test(flat))
   fail('the page claims Vastu compliance without the east facing qualification');
 
-/* The carpet band must match this file's own arithmetic on the plans above. */
+/* The carpet band is no longer quoted in prose. Prerak asked on 28 December
+   for the summary note to carry no percentages, so the band now lives only in
+   the table's own column, one row per plan. The per-plan check below still
+   recomputes every one of those figures, so the disclosure is unchanged; what
+   went is the sentence that repeated it. These two assertions keep the prose
+   honest: the comparison instruction must survive, and no stray band may
+   reappear in the copy. */
 const pcts = F.plans.map(([, c, sale]) => (c / sale) * 100);
 const lo = Math.min(...pcts).toFixed(1);
 const hi = Math.max(...pcts).toFixed(1);
-if (!flat.includes(`${lo} to ${hi} per cent`))
-  fail(`the page does not state the carpet band as ${lo} to ${hi} per cent of saleable`);
+if (flat.includes(`${lo} to ${hi} per cent`) || flat.includes(`${lo} and ${hi} per cent`))
+  fail(`the carpet band is quoted in prose again (${lo} to ${hi} per cent); it belongs in the table only`);
+if (!flat.includes('compare carpet against carpet'))
+  fail('the page no longer tells a buyer to compare carpet against carpet');
 for (const [, carpet, saleable] of F.plans) {
   const pct = ((carpet / saleable) * 100).toFixed(1);
   if (!flat.includes(`${pct}%`)) fail(`carpet share ${pct}% missing for the ${saleable} sq ft plan`);
