@@ -16,7 +16,7 @@ export const VERANO_CSS = `
   --cream:#faf8f4; --white:#fff;
   --ok:#1d6b45; --ok-bg:#eef7f1;
   --wait:#8a6d1f; --wait-bg:#fdf7e9;
-  --display:Georgia,'Iowan Old Style','Times New Roman',serif;
+  --display:'GodrejSansDisplay','GodrejSansText',system-ui,sans-serif;
   --shadow-1:0 1px 2px rgba(22,32,42,.04),0 2px 8px rgba(22,32,42,.04);
   --shadow-2:0 2px 4px rgba(22,32,42,.05),0 12px 28px rgba(22,32,42,.08);
   --r:12px;
@@ -82,7 +82,7 @@ export const VERANO_CSS = `
 .vr-sec > h2 { font-family:var(--display); font-weight:400; color:var(--ink);
   font-size:clamp(1.65rem,3vw,2.3rem); line-height:1.15; letter-spacing:-.015em; margin:0 0 .6rem; }
 .vr-num > h2::before { counter-increment:vrsec; content:counter(vrsec,decimal-leading-zero);
-  display:block; font-family:system-ui,sans-serif; font-size:.7rem; font-weight:700; color:var(--brass);
+  display:block; font-family:'GodrejSansText',system-ui,sans-serif; font-size:.7rem; font-weight:700; color:var(--brass);
   letter-spacing:.18em; margin-bottom:.7rem; }
 .vr-sec > .lede { color:var(--mute); font-size:1.03rem; line-height:1.72; max-width:70ch; margin:0 0 1.7rem; }
 .vr h3 { color:var(--ink); }

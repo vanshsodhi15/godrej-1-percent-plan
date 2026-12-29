@@ -5,14 +5,17 @@
    FONT FACES
    =========================== */
 /* Godrej GiSans, the brand family, from the GPL brand pack (v1.000).
-   GiSans Text carries all copy here. Headings on the fact books stay on the
-   Georgia serif set in src/data/verano-ui.ts, which Prerak confirmed on
-   28 December 2026 so the approved and live pages keep their look; the
-   GiSans Display cut is therefore not shipped, though it is in the brand
-   pack at GEO Godrej/brand-assets if it is ever wanted. These are static
-   faces, so each weight is declared on its own. Weights below 400 used
-   anywhere in this sheet resolve to Regular, which is intended.
-   Until 28 December 2026 this family name was served by Inter, which was
+   GiSans Text carries all copy. GiSans Display carries every heading,
+   including the fact book and delivery record headings, which the GPL brand
+   team asked on 29 December 2026 to be moved off Georgia. Nothing on these
+   pages may use a non-brand family: no Georgia, no Iowan Old Style, no Times
+   New Roman and no Inter. src/data/verano-ui.ts sets --display to the
+   Display family; do not point it back at a serif stack.
+   These are static faces, so each weight is declared on its own. Every rule
+   that uses --display sets font-weight 400 or inherits 400, verified on the
+   built pages, so Regular is the only Display cut shipped. Weights below 400 used anywhere
+   in this sheet resolve to Regular, which is intended.
+   Until 28 December 2026 the Text family name was served by Inter, which was
    not a Godrej font. Do not point it back at inter-var-latin.woff2. */
 @font-face {
   font-family: 'GodrejSansText';
@@ -46,6 +49,13 @@
   font-family: 'GodrejSansText';
   src: url('/assets/GiSansText-Bold.woff2') format('woff2');
   font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GodrejSansDisplay';
+  src: url('/assets/GiSansDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
   font-style: normal;
 }
