@@ -2,7 +2,7 @@
  * Brookstead Estate by Godrej Properties fact book: the facts, in one place.
  *
  * Published at:
- *   /chennai/plotted/brookstead-estate/fact-book
+ *   /chennai/plotted/brookstead-estate/resources/fact-book
  *
  * The parent is the PLOTTED path, not the residential one. The business
  * confirmed on 22 December 2026 that two Brookstead pages exist on the site
@@ -55,7 +55,13 @@ const f = (value: string, from: Provenance): Fact => ({ value, from });
 export const SITE = 'https://www.godrejproperties.com';
 /* The plotted path, as the business confirmed. */
 export const PROJECT_PAGE = `${SITE}/chennai/plotted/brookstead-estate`;
-export const FACT_BOOK = `${PROJECT_PAGE}/fact-book`;
+/* The reference pages are served from our own origin behind a reverse proxy on
+   this one path segment. Godrej and Ethinos agreed on 31 December 2026 that every
+   fact book uses `/resources/fact-book`, so Verano, Epoque, Santorra and
+   Brookstead all share it. Changing it moves the page, its canonical, its
+   breadcrumb and every link that points at it. */
+export const REFERENCE_SEGMENT = 'resources';
+export const FACT_BOOK = `${PROJECT_PAGE}/${REFERENCE_SEGMENT}/fact-book`;
 export const CHENNAI_LISTING = `${SITE}/flats-in-chennai`;
 export const PLOTTED_LISTING = `${SITE}/property/plotted`;
 

@@ -32,9 +32,10 @@ const pkgDir = path.join(root, 'Deliverables_Santorra');
 
 const SITE = 'https://www.godrejproperties.com';
 const PROJECT_ROUTE = '/bengaluru/residential/santorra-at-godrej-msr-city';
-/* One segment, same as Verano, behind the reverse proxy. */
-
-const FACT_BOOK_ROUTE = `${PROJECT_ROUTE}/factbook`;
+/* One segment, same as Verano, behind the reverse proxy. Agreed with Ethinos on
+   31 December 2026: every fact book uses `/resources/fact-book`. */
+const REFERENCE_SEGMENT = 'resources';
+const FACT_BOOK_ROUTE = `${PROJECT_ROUTE}/${REFERENCE_SEGMENT}/fact-book`;
 
 const PAGES = [
   {

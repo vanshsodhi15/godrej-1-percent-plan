@@ -35,7 +35,7 @@ const failures = [];
 const fail = (m) => failures.push(m);
 
 const SITE = 'https://www.godrejproperties.com';
-const ROUTE = '/chennai/plotted/brookstead-estate/fact-book';
+const ROUTE = '/chennai/plotted/brookstead-estate/resources/fact-book';
 const FB = SITE + ROUTE;
 const PROJECT_PAGE = `${SITE}/chennai/plotted/brookstead-estate`;
 const RERA = 'TNRERA/35/LO/4155/2026';

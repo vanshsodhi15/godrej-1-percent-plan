@@ -27,7 +27,7 @@ const failures = [];
 const fail = (m) => failures.push(m);
 
 const SITE = 'https://www.godrejproperties.com';
-const ROUTE = '/bengaluru/residential/santorra-at-godrej-msr-city/factbook';
+const ROUTE = '/bengaluru/residential/santorra-at-godrej-msr-city/resources/fact-book';
 const FB = SITE + ROUTE;
 const PROJECT_PAGE = `${SITE}/bengaluru/residential/santorra-at-godrej-msr-city`;
 const RERA = 'PRM/KA/RERA/1250/303/PR/041226/009147';

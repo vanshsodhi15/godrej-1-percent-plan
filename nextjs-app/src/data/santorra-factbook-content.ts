@@ -2,7 +2,7 @@
  * Santorra at Godrej MSR City fact book: the facts, in one place.
  *
  * Published at:
- *   /bengaluru/residential/santorra-at-godrej-msr-city/factbook
+ *   /bengaluru/residential/santorra-at-godrej-msr-city/resources/fact-book
  *
  * Sourcing rules, same as the Verano and Epoque pages:
  *   - The project fact pack the business supplied on 18 December 2026 is the
@@ -42,9 +42,13 @@ const f = (value: string, from: Provenance): Fact => ({ value, from });
 
 export const SITE = 'https://www.godrejproperties.com';
 export const PROJECT_PAGE = `${SITE}/bengaluru/residential/santorra-at-godrej-msr-city`;
-/* One path segment under the project page, as the business specified. Changing
-   it moves the page, its canonical, its breadcrumb and every link to it. */
-export const FACT_BOOK = `${PROJECT_PAGE}/factbook`;
+/* The reference pages are served from our own origin behind a reverse proxy on
+   this one path segment. Godrej and Ethinos agreed on 31 December 2026 that every
+   fact book uses `/resources/fact-book`, so Verano, Epoque, Santorra and
+   Brookstead all share it. Changing it moves the page, its canonical, its
+   breadcrumb and every link that points at it. */
+export const REFERENCE_SEGMENT = 'resources';
+export const FACT_BOOK = `${PROJECT_PAGE}/${REFERENCE_SEGMENT}/fact-book`;
 export const BARCA_PAGE = `${SITE}/bengaluru/residential/barca-at-godrej-msr-city`;
 export const TOWNSHIP_PAGE = `${SITE}/bengaluru/residential/godrej-msr-city`;
 export const BENGALURU_LISTING = `${SITE}/flats-in-bangalore`;
